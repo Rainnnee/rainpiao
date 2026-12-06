@@ -158,3 +158,16 @@ At 320px, the theatre credit grid initially split Chinese play titles and the ac
 ## Feature proportions — November 12, 2026
 
 The ML feature's caption spacing and forced illustration minimum height made the card taller than the SVG's natural composition. This follow-up reduces caption padding, heading size, and paragraph spacing, and removes that minimum height. The complete vector drawing retains its proportions; the phone layout still stacks artwork above text. This adjustment follows the November 9 release.
+
+## Bold editorial redesign — December 6, 2026
+
+Rain asked for a bolder, more elegant site that keeps the palette (sky blue `#d8edfa`, pink `#efacd0`, navy) and all existing content. The redesign lives on `feat/bold-redesign` for local review.
+
+- **Type:** Instrument Serif for display and headings, Geist for body text, and Geist Mono for small labels and numbers, loaded from Google Fonts (all SIL OFL). Reading mode falls back to Georgia.
+- **Hero:** the supplied skyline now fills the first screen with a large navy “ℝain ℙiao” wordmark (pink double-struck initials) and the README’s “ℝ for the real numbers, ℙ for probability” gloss. The wordmark resolves from blur in about 1.6 seconds without blocking scrolling or input. A navy “Now” ticker lists current work; it pauses on hover and stops under reduced motion. The full PNG fades in over the preview.
+- **Structure:** About, a four-number highlights strip (GPA, NSDC first place, USACO Gold, Prosperity top 16%), Education, Work, Toolkit, Music, Personal, and a sky-framed “See you around.” ending. All copy from the previous version is retained.
+- **Work:** five lettered categories (Data science, ML projects, Research, Software projects, Competitions & distinctions) with a sticky section index. Data science uses wide feature cards with three headline numbers each; other categories use two- or three-column card grids with the original vector covers. Detail pages open in the existing project panel.
+- **Reading mode:** still a plain CV: white page, Georgia, no imagery except the golden-hour portrait, CV bullets in place of summaries, and no Music or Personal sections. The preference key (`rainpiao-mode`) is unchanged and shared with project pages.
+- **Files:** `assets/styles/site.css` and `assets/scripts/site.js` replace the previous six stylesheets, `main.js`, and `work-library.js`. All project pages now use `site.css`.
+
+New artwork: `assets/images/concepts/sleep.svg` (an overnight clock with planned and actual bedtime hands, a diary page, and nightly bars) and `assets/images/concepts/cs2.svg` (an abstract top-down tactical map, a probability bar, and a round tally) are original hand-written SVGs. They are decorative and do not plot study data; the CS2 map is generic and uses no game logos or real map layouts.

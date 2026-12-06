@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#d8edfa">
+    <meta name="description" content="Rain Piao led Part II modeling for a four-person DataLearn project predicting Tier 1 Counter-Strike 2 map results from pre-series information.">
+    <title>Calling a pro CS2 map before it starts — Rain Piao</title>
+    <script>
+      document.documentElement.classList.add("js");
+      try {
+        document.documentElement.dataset.mode = localStorage.getItem("rainpiao-mode") === "accessible" ? "accessible" : "animated";
+      } catch {
+        document.documentElement.dataset.mode = "animated";
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@300..700&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+    <link rel="stylesheet" href="../assets/styles/site.css?v=20261206-1">
+    <script type="module" src="../assets/scripts/project-detail.js?v=20261109-1"></script>
+  </head>
+  <body class="project-page" data-mode="animated">
+    <script>document.body.dataset.mode = document.documentElement.dataset.mode || "animated";</script>
+    <header class="project-detail-nav">
+      <a class="project-detail-nav__back" href="../index.html#data-science">← Back to Data science</a>
+      <a class="project-detail-nav__name" href="../index.html" aria-label="Rain Piao">ℝain ℙiao</a>
+      <button class="mode-toggle" type="button" role="switch" aria-checked="false" aria-label="Switch to Reading mode" hidden>
+        <span class="mode-toggle__option mode-toggle__option--immersive">Immersive</span>
+        <span class="mode-toggle__track" aria-hidden="true"><span class="mode-toggle__thumb"></span></span>
+        <span class="mode-toggle__option mode-toggle__option--reading">Reading</span>
+      </button>
+    </header>
+    <main class="project-detail content-width"><article><figure class="project-detail__art"><img src="../assets/images/concepts/cs2.svg" alt="An abstract top-down tactical map with rotation paths, beside a split probability bar and a tally of rounds." width="760" height="420" decoding="async" fetchpriority="high"></figure>
+      <div class="project-detail__hero"><div><p class="project-detail__eyebrow">DataLearn · Team research project · Fall 2026</p><h1><span class="immersive-title">Calling a pro CS2 map before it starts.</span><span class="reading-title">Pre-Match Win Prediction for Tier 1 Counter-Strike 2</span></h1><p class="project-detail__summary">Four of us turned a professional Counter-Strike 2 archive into reproducible, pre-series prediction data, then tested how far player history, team form, and map information can take a forecast. I led the modeling half and the shared data and evaluation interface.</p></div></div>
+      <dl class="project-detail__facts"><div><dt>My role</dt><dd>Part II modeling lead; shared data and evaluation template</dd></div><div><dt>Team</dt><dd>Rain, William, Bryan, and Ellie</dd></div><div><dt>Status</dt><dd>Development study complete; 623-map holdout not yet scored</dd></div><div><dt>Tools</dt><dd>Python, pandas, scikit-learn, Matplotlib, Colab</dd></div></dl>
+      <dl class="project-detail__numbers"><div><dt>Maps in the released dataset, with 35,690 player-map records</dt><dd>3,569</dd></div><div><dt>Ridge accuracy on 1,008 forward-validation maps</dt><dd>60.6%</dd></div><div><dt>Log loss, vs 0.693 for a coin flip and 0.669 for form alone</dt><dd>0.664</dd></div></dl>
+
+      <section class="project-detail__section" aria-labelledby="team"><h2 id="team">Who did what</h2><ul><li><strong>Rain:</strong> confirmed the research questions and sample; led Part II modeling and the shared template that integrates data, features, time splits, notebooks, baselines, and diagnostics.</li><li><strong>William:</strong> tournament and team filters, player and roster tables, role and nationality leads.</li><li><strong>Bryan:</strong> Tier 1 cleaning, score and format audits, unique keys, and stable team identifiers.</li><li><strong>Ellie:</strong> event-stage metadata for 47 events and the match-to-stage mapping.</li></ul></section>
+
+      <section class="project-detail__section" aria-labelledby="data"><h2 id="data">Data with a clock</h2><p>The source is the public Counter-Strike Pro Matches archive on Kaggle (version 10). Every feature is frozen at the start of the series: a past map counts only if it began more than 24 hours earlier, and the current series is always excluded. Across 9,108,401 historical roster links, the checks found no same-series or look-ahead leaks under that rule.</p><p>Player features (KD, APR, KAST, ADR) follow players across teams over a 90-day window, shrunk toward a Tier 1 prior. Team form is a smoothed 180-day win rate.</p></section>
+
+      <section class="project-detail__section" aria-labelledby="models"><h2 id="models">Seven model families, one fair test</h2><p>We trained on earlier maps and validated forward on the first two quarters of 2026, tuning each model only on its own training months.</p>
+        <div class="project-detail__table-wrap"><table class="project-detail__table"><caption>Forward validation, 1,008 maps across 468 series · log loss (lower is better)</caption><thead><tr><th scope="col">Model</th><th scope="col">Accuracy · Log loss</th></tr></thead><tbody><tr><td>Lasso logistic</td><td>59.82% · 0.6633</td></tr><tr><td>Ridge logistic (selected)</td><td>60.62% · 0.6641</td></tr><tr><td>Random forest</td><td>60.91% · 0.6651</td></tr><tr><td>Spline logistic</td><td>60.12% · 0.6665</td></tr><tr><td>Unpenalized logistic</td><td>60.12% · 0.6669</td></tr><tr><td>PCA + Ridge</td><td>60.12% · 0.6679</td></tr><tr><td>Gradient boosting</td><td>60.62% · 0.6682</td></tr><tr><td>Team form only</td><td>58.63% · 0.6691</td></tr><tr><td>Always 50%</td><td>— · 0.6931</td></tr></tbody></table></div>
+        <p>We chose Ridge under a simplicity rule: among candidates within 0.005 of the best log loss and Brier score, prefer the simpler model. Its edge over team form alone is small (0.005 in log loss) and its interval crosses zero, so the honest takeaway is to start from form and ask whether extra complexity earns its keep.</p></section>
+
+      <section class="project-detail__section" aria-labelledby="margins"><h2 id="margins">Beyond win or lose</h2><p>A 13–11 and a 16–14 have the same margin but very different stories, so the round-margin model first estimates the chance of overtime, then the regulation result. Against pooled history it lowered CRPS from 3.481 to 3.366 and raised the hit rate of a fixed four-round window from 33.4% to 37.6%.</p></section>
+
+      <section class="project-detail__section" aria-labelledby="status"><h2 id="status">Where it stands</h2><div class="project-detail__note"><p>The development study is finished and the final Ridge model is refit on 2,946 development maps. The 623 maps from July to November 2026 are held out for an independent evaluation that hasn’t been run yet, so the numbers above are development results, not a final test. No betting returns have been measured.</p></div><p><a href="https://github.com/Q1ngX1/26-fall-datalearn-cs2">Team repository on GitHub ↗</a></p></section>
+    </article><a class="project-detail__back-bottom" href="../index.html#data-science">← Back to Data science</a></main>
+  </body>
+</html>

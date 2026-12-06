@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#d8edfa">
+    <meta name="description" content="Rain Piao led the four-person time.sleep() team to first place in NSDC UCLA's Fall 2026 Open Project Competition with a reproducible sleep-diary study.">
+    <title>When bedtime slips — Rain Piao</title>
+    <script>
+      document.documentElement.classList.add("js");
+      try {
+        document.documentElement.dataset.mode = localStorage.getItem("rainpiao-mode") === "accessible" ? "accessible" : "animated";
+      } catch {
+        document.documentElement.dataset.mode = "animated";
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@300..700&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+    <link rel="stylesheet" href="../assets/styles/site.css?v=20261206-1">
+    <script type="module" src="../assets/scripts/project-detail.js?v=20261109-1"></script>
+  </head>
+  <body class="project-page" data-mode="animated">
+    <script>document.body.dataset.mode = document.documentElement.dataset.mode || "animated";</script>
+    <header class="project-detail-nav">
+      <a class="project-detail-nav__back" href="../index.html#data-science">← Back to Data science</a>
+      <a class="project-detail-nav__name" href="../index.html" aria-label="Rain Piao">ℝain ℙiao</a>
+      <button class="mode-toggle" type="button" role="switch" aria-checked="false" aria-label="Switch to Reading mode" hidden>
+        <span class="mode-toggle__option mode-toggle__option--immersive">Immersive</span>
+        <span class="mode-toggle__track" aria-hidden="true"><span class="mode-toggle__thumb"></span></span>
+        <span class="mode-toggle__option mode-toggle__option--reading">Reading</span>
+      </button>
+    </header>
+    <main class="project-detail content-width"><article><figure class="project-detail__art"><img src="../assets/images/concepts/sleep.svg" alt="A night sky over an overnight clock, with a planned and a later actual bedtime marked, beside a sleep diary." width="760" height="420" decoding="async" fetchpriority="high"></figure>
+      <div class="project-detail__hero"><div><p class="project-detail__eyebrow">NSDC at UCLA · Open Project Competition · Fall 2026 · First place</p><h1><span class="immersive-title">When bedtime slips, do we get the time back?</span><span class="reading-title">Sleep-Diary Analysis — “When bedtime slips”</span></h1><p class="project-detail__summary">I led time.sleep(), a four-person team, in NSDC’s Fall 2026 Open Project Competition. Our study of a student sleep diary won first place. The methods and deliverables below are the team’s shared work.</p></div></div>
+      <dl class="project-detail__facts"><div><dt>Role</dt><dd>Project lead</dd></div><div><dt>Team</dt><dd>time.sleep(), four people</dd></div><div><dt>Result</dt><dd>First place, Fall 2026 Open Project</dd></div><div><dt>Tools</dt><dd>R, Python, ggplot2, ranger</dd></div></dl>
+      <dl class="project-detail__numbers"><div><dt>Nights kept from 632 records, across 44 inferred histories</dt><dd>609</dd></div><div><dt>Later waking per hour of later bedtime (95% CI 14–28 min)</dt><dd>≈21 min</dd></div><div><dt>Lower forecast error from a personal baseline, 262 matched nights</dt><dd>−31%</dd></div></dl>
+
+      <section class="project-detail__section" aria-labelledby="question"><h2 id="question">The question</h2><p>When bedtime slips, do we recover the time the following morning? The diary made that harder than it sounds. Missing AM/PM markers could move a bedtime by twelve hours, reused identifiers could join unrelated histories, and different people could use the same quality rating differently. Before fitting anything, we had to decide what the records could reasonably measure.</p></section>
+
+      <section class="project-detail__section" aria-labelledby="cleaning"><h2 id="cleaning">Rebuilding the records</h2><p>We placed night times on a continuous overnight clock, repaired omitted AM/PM markers only where the context was clear, and separated reused identifiers into 44 inferred histories using date minus study-day offset. Missing values stayed missing: qualitative labels such as “Good” were never given invented scores, and screen times outside the questionnaire’s one-hour window were set aside.</p><p>Midway through, the organizers clarified that stress scores were already standardized to 1–10. We corrected the pipeline and reran every affected model, figure, and interpretation rather than patching the conclusion.</p></section>
+
+      <section class="project-detail__section" aria-labelledby="findings"><h2 id="findings">What we found</h2><ul><li>Bedtime was later than planned on 75.7% of nights; the median delay was an hour.</li><li>Within the same history, an hour of later bedtime came with about 21 minutes of later waking (0.346 hours; 95% clustered interval 0.228–0.465). The remaining 39 minutes follows from how time in bed is defined; it is not a separate measurement of sleep loss.</li><li>Time in bed had the clearest adjusted association with perceived quality, about +0.37 points per extra hour.</li><li>Habit and stress associations stayed uncertain. That leaves room for real effects; it does not show habits are irrelevant.</li></ul></section>
+
+      <section class="project-detail__section" aria-labelledby="forecasting"><h2 id="forecasting">Forecasting before sleep</h2><p>A forecast made before bed can’t use that night’s bedtime, waking, or duration, so we tested two settings separately: grouped validation for unfamiliar people, and chronological validation, using only earlier records, for returning people.</p>
+        <div class="project-detail__table-wrap"><table class="project-detail__table"><caption>Mean absolute error in rating points, same 262 future nights from 41 histories</caption><thead><tr><th scope="col">Forecast</th><th scope="col">MAE</th></tr></thead><tbody><tr><td>Pooled average of past ratings</td><td>1.851</td></tr><tr><td>The person’s own past average</td><td>1.285</td></tr><tr><td>Ridge with habits, stress, and timing</td><td>1.248</td></tr></tbody></table></div>
+        <p>Knowing someone’s usual rating cut error by about 31% (paired difference −0.57; trajectory-bootstrap interval −0.97 to −0.21). Adding measured daily habits improved on that by only about 0.04 points, with an interval that includes zero. For people the model had never seen, no feature model beat the pooled average.</p></section>
+
+      <section class="project-detail__section" aria-labelledby="checks"><h2 id="checks">Keeping it honest</h2><p>Uncertainty used trajectory fixed effects with cluster-robust CR1 errors, and Benjamini–Hochberg screening across 23 declared exploratory contrasts. One meal-timing result looked strong (q ≈ 0.013), but meal separation and bedtime delay shared an arithmetic term, so we kept it in the accounting and rejected it as evidence. The compensation estimate held across six alternative specifications.</p><div class="project-detail__note"><p>This is an exploratory, observational analysis of a volunteer diary. It doesn’t establish causal effects, prescribe sleep changes, or represent all UCLA students.</p></div></section>
+
+      <section class="project-detail__section" aria-labelledby="deliverables"><h2 id="deliverables">What we delivered</h2><p>A 24-slide research presentation with a consistent chart system and speaker notes, and a self-contained executed notebook that embeds the original 632-row input and regenerates every table and figure. A fresh-directory replay reproduced the core result tables exactly.</p></section>
+    </article><a class="project-detail__back-bottom" href="../index.html#data-science">← Back to Data science</a></main>
+  </body>
+</html>

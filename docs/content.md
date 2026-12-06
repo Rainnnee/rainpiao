@@ -2,8 +2,9 @@
 
 ## Projects and research
 
-Work has four visible categories, classified by the entry’s primary purpose:
+Work has five visible categories, classified by the entry’s primary purpose:
 
+- Data science (`#data-science`): the NSDC sleep-diary study and the DataLearn Tier 1 CS2 predictor. These are team analyses of real-world records, centered on measurement, validation, and fair baselines. NSDC’s first place lives here rather than being duplicated under Competitions.
 - Research (`#research`): the BruinML rollout-ranking study and completed CLIP detection study. These entries ask research questions and describe study or manuscript status.
 - ML projects (`#machine-learning`): Zisheng and PocketSolver. These are implemented model projects, with a pilot or evaluated scorer as the central artifact.
 - Software projects (`#software`): Pusheng and the LiDAR pipeline. These entries center on a usable workflow, system, or application.
@@ -70,3 +71,10 @@ Reading mode expands supported project work into professional bullets; Immersive
 ## Browsing behavior — November 9, 2026
 
 Each visible category has its own rail. Native swipe/trackpad scrolling, previous/next buttons, and focused-gallery arrow keys or Home/End operate only that row. Arrow navigation wraps at the ends; native scrolling and Home/End remain finite. Nothing auto-advances or intercepts vertical scrolling. Detail panels preserve each row’s position when closed. Reading retains the complete grouped list without gallery controls.
+
+## Data science entries — December 6, 2026
+
+Both entries follow the dossiers Rain supplied on December 2, 2026 (kept outside the repository).
+
+- NSDC “When bedtime slips”: Rain was project lead of the four-person time.sleep() team, which won first place in NSDC UCLA’s Fall 2026 Open Project Competition. Methods and deliverables are credited as team work. Numbers come from the final corrected release (after the organizers’ stress-scale clarification): 609 nights, 44 inferred trajectories, wake-time slope 0.346 h per hour (95% CI 0.228–0.465), personal-baseline MAE 1.285 vs pooled 1.851 on 262 nights (−31%), habits model 1.248 with an interval including zero. Keep the observational, non-causal framing. Do not link the private ChatGPT library files.
+- DataLearn CS2 predictor: four-person team (Rain, William, Bryan, Ellie). Rain led Part II modeling and the shared data/evaluation template; teammates’ contributions are listed on the detail page. Results are development validation on 1,008 maps (Ridge 60.62%, log loss 0.6641; 50% baseline 0.6931; form 0.6691). The 623-map holdout has not been scored; update the card status and detail page only when Rain supplies holdout results. The public team repository is https://github.com/Q1ngX1/26-fall-datalearn-cs2. No betting returns were measured.

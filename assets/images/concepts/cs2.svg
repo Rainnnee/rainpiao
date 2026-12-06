@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img" aria-labelledby="title desc"><title id="title">Pre-match map prediction</title><desc id="desc">An abstract top-down tactical map with corridors, two bomb sites, and dotted rotation paths, beside a split probability bar and a tally of rounds. It is a generic illustration, not a real game map, logo, or model output.</desc>
+<defs>
+<pattern id="cs-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d8edfa" stroke-opacity=".07" stroke-width="1"/></pattern>
+<radialGradient id="cs-glow" cx=".3" cy=".4" r=".7"><stop offset="0" stop-color="#1d4467"/><stop offset="1" stop-color="#0d2236"/></radialGradient>
+<filter id="cs-shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".35"/></filter>
+</defs>
+<rect width="760" height="420" fill="url(#cs-glow)"/>
+<rect width="760" height="420" fill="url(#cs-grid)"/>
+<g transform="translate(48 40)">
+<g fill="#d8edfa" fill-opacity=".06" stroke="#d8edfa" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round">
+<path d="M20 140h90v-60h70v-40h120v70h-60v50h80v70h-50v80h-90v-40h-70v40h-90z"/>
+<path d="M300 40h110v100h-40v60h60v120h-150v-60h40v-60h-20z"/>
+</g>
+<g fill="none" stroke="#d8edfa" stroke-opacity=".25" stroke-width="1.5"><path d="M110 140v80M180 40v40M240 120h60M380 200h-40M260 260h80"/></g>
+<g><rect x="190" y="52" width="60" height="44" rx="6" fill="#efacd0" fill-opacity=".22" stroke="#efacd0" stroke-width="2"/><rect x="322" y="236" width="70" height="56" rx="6" fill="#4ba3dc" fill-opacity=".22" stroke="#4ba3dc" stroke-width="2"/></g>
+<g fill="#efacd0" stroke="none"><circle cx="220" cy="74" r="6"/></g><g fill="#4ba3dc"><circle cx="357" cy="264" r="6"/></g>
+<g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 9"><path d="M50 200C90 190 120 160 150 120S200 80 216 76" stroke="#efacd0"/><path d="M60 300c60 10 120 0 170-30s80-10 110-8" stroke="#4ba3dc"/><path d="M380 70c-10 40-40 60-90 70s-60 50-56 90" stroke="#d8edfa" stroke-opacity=".7"/></g>
+<g fill="#fffdfb"><circle cx="50" cy="200" r="5"/><circle cx="60" cy="300" r="5"/><circle cx="380" cy="70" r="5"/></g>
+<g transform="translate(150 196)" stroke="#fffdfb" stroke-width="2" fill="none" stroke-linecap="round"><circle r="16" stroke-opacity=".8"/><path d="M0-26v8M0 18v8M-26 0h8M18 0h8"/></g>
+</g>
+<g transform="translate(520 70)" filter="url(#cs-shadow)">
+<rect width="196" height="280" rx="16" fill="#fffdfb" fill-opacity=".96"/>
+<g transform="translate(22 30)">
+<rect width="152" height="12" rx="6" fill="#d8edfa"/>
+<rect width="92" height="12" rx="6" fill="#efacd0"/>
+<g fill="#14324d" fill-opacity=".4"><rect y="30" width="64" height="7" rx="3.5"/><rect x="104" y="30" width="48" height="7" rx="3.5"/></g>
+<path d="M0 70H152" stroke="#14324d" stroke-opacity=".12"/>
+<g transform="translate(0 92)"><g fill="#efacd0"><rect width="8" height="26" rx="2"/><rect x="12" width="8" height="26" rx="2"/><rect x="24" width="8" height="26" rx="2"/><rect x="36" width="8" height="26" rx="2"/><rect x="48" width="8" height="26" rx="2"/><rect x="60" width="8" height="26" rx="2"/><rect x="72" width="8" height="26" rx="2"/><rect x="84" width="8" height="26" rx="2"/><rect x="96" width="8" height="26" rx="2"/><rect x="108" width="8" height="26" rx="2"/><rect x="120" width="8" height="26" rx="2"/><rect x="132" width="8" height="26" rx="2"/><rect x="144" width="8" height="26" rx="2"/></g></g>
+<g transform="translate(0 128)"><g fill="#4ba3dc"><rect width="8" height="26" rx="2"/><rect x="12" width="8" height="26" rx="2"/><rect x="24" width="8" height="26" rx="2"/><rect x="36" width="8" height="26" rx="2"/><rect x="48" width="8" height="26" rx="2"/><rect x="60" width="8" height="26" rx="2"/></g><g fill="#14324d" fill-opacity=".1"><rect x="72" width="8" height="26" rx="2"/><rect x="84" width="8" height="26" rx="2"/><rect x="96" width="8" height="26" rx="2"/><rect x="108" width="8" height="26" rx="2"/><rect x="120" width="8" height="26" rx="2"/><rect x="132" width="8" height="26" rx="2"/><rect x="144" width="8" height="26" rx="2"/></g></g>
+<path d="M0 176H152" stroke="#14324d" stroke-opacity=".12"/>
+<path d="M0 222c18-4 30-30 52-30s30 22 50 22 34-26 50-30" fill="none" stroke="#14324d" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M0 222c18-4 30-30 52-30s30 22 50 22 34-26 50-30V232H0z" fill="#d8edfa" fill-opacity=".6"/>
+</g>
+</g>
+</svg>
