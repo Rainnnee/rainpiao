@@ -171,3 +171,12 @@ Rain asked for a bolder, more elegant site that keeps the palette (sky blue `#d8
 - **Files:** `assets/styles/site.css` and `assets/scripts/site.js` replace the previous six stylesheets, `main.js`, and `work-library.js`. All project pages now use `site.css`.
 
 New artwork: `assets/images/concepts/sleep.svg` (an overnight clock with planned and actual bedtime hands, a diary page, and nightly bars) and `assets/images/concepts/cs2.svg` (an abstract top-down tactical map, a probability bar, and a round tally) are original hand-written SVGs. They are decorative and do not plot study data; the CS2 map is generic and uses no game logos or real map layouts.
+
+### Calmer pass — December 6, 2026
+
+Rain found the first version overly “interesting” and asked to tone it down while keeping a static background with content scrolling over it, plus an intro.
+
+- The skyline is again one fixed layer behind the whole page. Content sits on a single translucent paper sheet (rounded, lightly blurred) that scrolls over it; the sky stays clear above and below the sheet, ending on “See you around.” Project pages use the same sky and sheet.
+- Quieter type and colour: a smaller navy wordmark without pink initials, no kicker pill, smaller section headings, navy rather than pink italics, plainer category headings without letters, no hover lifts or zooms, pale tints instead of saturated personal tiles, and a flat navy music band. The moving “Now” ticker and scroll-reveal animations were removed.
+- Data science cards now use the same two-column grid as other work, so their SVG covers are shown whole.
+- Intro: a soft paper veil over the sky; “ℝain ℙiao” settles in letter by letter, a thin rule draws beneath it with “Los Angeles · UCLA”, and the veil lifts after about 3.3 seconds as the hero name appears. It is CSS-only, never blocks the page, fades out within 0.35 s on any key, wheel, touch or click, and is skipped in Reading mode, on Back/Forward, when returning from a project page, and for `?project=` links. Reduced motion shortens it to simple fades.

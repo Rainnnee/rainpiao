@@ -6,11 +6,26 @@
   const detailStates = new Map();
 
   /* Full-resolution sky fades in over the lightweight preview. */
-  const sky = document.querySelector(".hero__sky-image");
+  const sky = document.querySelector(".sky__image");
   if (sky) {
     const show = () => sky.classList.add("is-loaded");
     if (sky.complete && sky.naturalWidth > 0) show();
     else sky.addEventListener("load", () => (sky.decode ? sky.decode() : Promise.resolve()).catch(() => {}).finally(show), { once: true });
+  }
+
+  /* Opening intro: pure CSS, so it never blocks the page; any input skips it. */
+  if (root.dataset.intro === "play") {
+    const inputs = ["keydown", "wheel", "pointerdown", "touchstart"];
+    const finish = (skipped = true) => {
+      if (root.dataset.intro !== "play") return;
+      for (const type of inputs) window.removeEventListener(type, skip);
+      if (!skipped) { root.dataset.intro = "done"; return; }
+      root.dataset.intro = "skip";
+      setTimeout(() => { if (root.dataset.intro === "skip") root.dataset.intro = "done"; }, 400);
+    };
+    const skip = () => finish(true);
+    for (const type of inputs) window.addEventListener(type, skip, { passive: true });
+    document.querySelector(".intro")?.addEventListener("animationend", event => { if (event.animationName === "intro-out") finish(false); });
   }
 
   /* Immersive / Reading mode, shared with the project pages. */
@@ -21,6 +36,7 @@
   function setMode(mode, persist = false) {
     const accessible = mode === "accessible";
     root.dataset.mode = body.dataset.mode = accessible ? "accessible" : "animated";
+    if (accessible && root.dataset.intro === "play") root.dataset.intro = "done";
     toggle.setAttribute("aria-checked", String(accessible));
     toggle.setAttribute("aria-label", `Switch to ${accessible ? "Immersive" : "Reading"} mode`);
     for (const details of document.querySelectorAll(".skill-group, .coursework")) {
@@ -72,23 +88,6 @@
   window.addEventListener("scroll", scheduleCurrent, { passive: true });
   window.addEventListener("resize", scheduleCurrent, { passive: true });
   document.addEventListener("rainpiao:modechange", scheduleCurrent);
-
-  /* Gentle reveal on scroll; content is visible without JavaScript. */
-  if ("IntersectionObserver" in window) {
-    const targets = document.querySelectorAll(".section-heading, .about__portrait, .highlights__list > div, .education-card, .project-card, .toolkit-tile, .track-card, .interest-card");
-    const revealer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add("is-visible");
-        revealer.unobserve(entry.target);
-      }
-    }, { rootMargin: "0px 0px -8% 0px" });
-    for (const target of targets) {
-      if (target.getBoundingClientRect().top < window.innerHeight) continue;
-      target.classList.add("reveal");
-      revealer.observe(target);
-    }
-  }
 
   /* Employment stays hidden until real entries exist in #employment-data. */
   const employment = document.querySelector("#employment");

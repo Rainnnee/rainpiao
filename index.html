@@ -18,6 +18,10 @@
         sessionStorage.removeItem("rainpiao-project-return");
         if (returnedAt > 0 && Date.now() - returnedAt < 10000) document.documentElement.dataset.returning = "true";
       } catch { /* The page works the same without storage. */ }
+      const navigationType = performance.getEntriesByType("navigation")[0]?.type;
+      if (document.documentElement.dataset.mode === "animated" && !document.documentElement.dataset.returning && navigationType !== "back_forward" && !new URLSearchParams(location.search).has("project")) {
+        document.documentElement.dataset.intro = "play";
+      }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,6 +35,8 @@
   <body data-mode="animated">
     <script>document.body.dataset.mode = document.documentElement.dataset.mode || "animated";</script>
     <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="sky" aria-hidden="true"><img class="sky__image" src="./assets/images/sky-full.png?v=20261013-7" alt="" width="3344" height="1880" decoding="async" fetchpriority="low"></div>
+    <div class="intro" aria-hidden="true"><div class="intro__inner"><p class="intro__name"><span style="--i:0">ℝ</span><span style="--i:1">a</span><span style="--i:2">i</span><span style="--i:3">n</span><span class="intro__space"> </span><span style="--i:5">ℙ</span><span style="--i:6">i</span><span style="--i:7">a</span><span style="--i:8">o</span></p><span class="intro__rule"></span><p class="intro__place">Los Angeles · UCLA</p></div></div>
 
     <nav class="site-nav" aria-label="Main navigation">
       <a class="site-nav__home" href="#top" aria-label="Rain Piao, back to top"><span aria-hidden="true">ℝ<i>ℙ</i></span></a>
@@ -51,32 +57,10 @@
     </nav>
 
     <header class="hero" id="top">
-      <div class="hero__sky" aria-hidden="true"><img class="hero__sky-image" src="./assets/images/sky-full.png?v=20261013-7" alt="" width="3344" height="1880" decoding="async" fetchpriority="low"></div>
       <div class="hero__content">
         <p class="hero__kicker">Statistics &amp; Data Science <span aria-hidden="true">+</span> Applied Mathematics <span aria-hidden="true">·</span> UCLA</p>
         <h1 class="wordmark" aria-label="Rain Piao"><span aria-hidden="true"><span class="initial">ℝ</span>ain <span class="initial">ℙ</span>iao</span></h1>
         <p class="hero__gloss"><span aria-hidden="true">ℝ</span> for the real numbers. <span aria-hidden="true">ℙ</span> for probability.</p>
-      </div>
-      <div class="ticker" aria-label="What I’m working on now">
-        <p class="ticker__label">Now</p>
-        <div class="ticker__window">
-          <ul class="ticker__track">
-            <li>字生 · character diffusion</li>
-            <li>BruinML · demonstration rankings</li>
-            <li>ACM AI · PocketSolver</li>
-            <li>DataLearn · Tier 1 CS2 predictor</li>
-            <li>NSDC Fall 2026 · first place</li>
-            <li>CFan · composing for 《生死客》</li>
-          </ul>
-          <ul class="ticker__track" aria-hidden="true">
-            <li>字生 · character diffusion</li>
-            <li>BruinML · demonstration rankings</li>
-            <li>ACM AI · PocketSolver</li>
-            <li>DataLearn · Tier 1 CS2 predictor</li>
-            <li>NSDC Fall 2026 · first place</li>
-            <li>CFan · composing for 《生死客》</li>
-          </ul>
-        </div>
       </div>
     </header>
 
@@ -134,10 +118,10 @@
 
       <section class="work work-directory wrap" id="experience" aria-labelledby="experience-title"><span class="anchor-alias" id="projects" aria-hidden="true"></span>
         <div class="section-heading section-heading--wide"><p class="eyebrow"><span>03</span>Work</p><h2 id="experience-title"><span class="immersive-title">Selected <em>work.</em></span><span class="reading-title">Projects &amp; research</span></h2></div>
-        <nav class="work-index" aria-label="Work sections"><a href="#data-science"><span>A</span>Data science</a><a href="#machine-learning"><span>B</span>ML projects</a><a href="#research"><span>C</span>Research</a><a href="#software"><span>D</span>Software projects</a><a href="#competitions"><span>E</span>Competitions &amp; distinctions</a></nav>
+        <nav class="work-index" aria-label="Work sections"><a href="#data-science">Data science</a><a href="#machine-learning">ML projects</a><a href="#research">Research</a><a href="#software">Software projects</a><a href="#competitions">Competitions &amp; distinctions</a></nav>
 
         <section class="work-group work-group--data" id="data-science" aria-labelledby="data-science-title">
-          <header class="work-group__heading"><span class="work-group__letter" aria-hidden="true">A</span><h3 id="data-science-title">Data science</h3><p>Messy real-world records, careful comparisons, honest baselines.</p></header>
+          <header class="work-group__heading"><h3 id="data-science-title">Data science</h3><p>Messy real-world records, careful comparisons, honest baselines.</p></header>
           <div class="work-group__cards work-group__cards--feature">
             <article class="project-card project-card--feature project-card--sleep" data-project-id="nsdc-sleep" data-project-label="When bedtime slips" data-category="data-science">
               <a class="project-card__cover" href="./projects/nsdc-sleep.html" aria-label="Open the NSDC sleep-diary project"><img src="./assets/images/concepts/sleep.svg" alt="" width="760" height="420" loading="lazy" decoding="async"><span class="project-card__badge">1st place</span></a>
@@ -167,7 +151,7 @@
         </section>
 
         <section class="work-group work-group--machine-learning" id="machine-learning" aria-labelledby="machine-learning-title">
-          <header class="work-group__heading"><span class="work-group__letter" aria-hidden="true">B</span><h3 id="machine-learning-title">ML projects</h3><p>Working models you can poke at.</p></header>
+          <header class="work-group__heading"><h3 id="machine-learning-title">ML projects</h3><p>Working models you can poke at.</p></header>
           <div class="work-group__cards">
             <article class="project-card" data-project-id="zisheng" data-project-label="字生 · Zisheng" data-category="machine-learning">
               <a class="project-card__cover" href="./projects/zisheng.html" aria-label="Open the Zisheng character diffusion project"><img src="./assets/images/concepts/zisheng.svg" alt="" width="760" height="420" loading="lazy" decoding="async"><span class="project-card__badge project-card__badge--sky">Live demo</span></a>
@@ -181,7 +165,7 @@
         </section>
 
         <section class="work-group work-group--research" id="research" aria-labelledby="research-title">
-          <header class="work-group__heading"><span class="work-group__letter" aria-hidden="true">C</span><h3 id="research-title">Research</h3><p>Formal studies with BruinML.</p></header>
+          <header class="work-group__heading"><h3 id="research-title">Research</h3><p>Formal studies with BruinML.</p></header>
           <div class="work-group__cards">
             <article class="project-card" data-project-id="rollouts" data-project-label="Rollouts Needed to Rank" data-category="research">
               <a class="project-card__cover" href="./projects/rollouts-to-rank.html" aria-label="Open the BruinML demonstration-ranking research project"><img src="./assets/images/concepts/rollouts.svg" alt="" width="760" height="420" loading="lazy" decoding="async"><img class="project-card__mark" src="./assets/images/bruinml-logo.jpg" alt="" loading="lazy" decoding="async"></a>
@@ -195,7 +179,7 @@
         </section>
 
         <section class="work-group work-group--software" id="software" aria-labelledby="software-title">
-          <header class="work-group__heading"><span class="work-group__letter" aria-hidden="true">D</span><h3 id="software-title">Software projects</h3><p>Workflows and systems.</p></header>
+          <header class="work-group__heading"><h3 id="software-title">Software projects</h3><p>Workflows and systems.</p></header>
           <div class="work-group__cards">
             <article class="project-card" data-project-id="pusheng" data-project-label="Pusheng" data-category="software">
               <a class="project-card__cover" href="./projects/pusheng.html" aria-label="Open the Pusheng PDF-to-MIDI project"><img src="./assets/images/concepts/pusheng.svg" alt="" width="760" height="420" loading="lazy" decoding="async"></a>
@@ -209,7 +193,7 @@
         </section>
 
         <section class="work-group work-group--competitions" id="competitions" aria-labelledby="competitions-title">
-          <header class="work-group__heading"><span class="work-group__letter" aria-hidden="true">E</span><h3 id="competitions-title">Competitions &amp; distinctions</h3><p>Events, with their own clocks.</p></header>
+          <header class="work-group__heading"><h3 id="competitions-title">Competitions &amp; distinctions</h3><p>Events, with their own clocks.</p></header>
           <div class="work-group__cards work-group__cards--compact">
             <article class="project-card project-card--compact" data-project-id="usaco" data-project-label="USACO Gold" data-category="competitions">
               <a class="project-card__cover project-card__cover--usaco" href="./projects/usaco.html" aria-label="Open the USACO Gold achievement"><img class="usaco-mark" src="./assets/images/marks/usaco-official.png" alt="" loading="lazy" decoding="async"></a>
@@ -353,7 +337,6 @@
     </main>
 
     <footer class="outro" aria-labelledby="outro-title">
-      <div class="outro__sky" aria-hidden="true"></div>
       <div class="outro__inner wrap">
         <p class="eyebrow"><span>07</span>Elsewhere</p>
         <h2 id="outro-title">See you <em>around.</em></h2>
