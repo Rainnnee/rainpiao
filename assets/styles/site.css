@@ -38,7 +38,7 @@ a { color: inherit; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 4px; }
 [hidden] { display: none !important; }
-.r { display: none; }
+body:not([data-mode="accessible"]) .r { display: none !important; }
 .anchor-alias { position: relative; top: -5rem; display: block; height: 0; }
 .skip-link { position: fixed; top: .75rem; left: .75rem; z-index: 100; padding: .6rem 1rem; border-radius: 999px; background: var(--paper); transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
@@ -512,3 +512,17 @@ body[data-mode="accessible"] * { animation: none !important; transition: none !i
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after { animation: none !important; }
 .project-reader .project-detail__art img { width: 100%; height: auto; max-height: none; }
+
+/* Project link row: details plus outside links (code, writeup). */
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.3rem; }
+.links .more { margin-top: 0; }
+.more--ext { display: inline-flex; align-items: center; gap: .4rem; font-weight: 500; color: var(--ink-soft, var(--muted)); text-decoration-color: transparent; }
+.more--ext:hover { color: var(--ink); text-decoration-color: var(--pink); }
+.more--ext .ico { width: 1em; height: 1em; flex: none; }
+body[data-mode="accessible"] .more.more--ext { display: inline-flex; font-weight: 400; text-decoration-color: currentColor; }
+.demo-frame__start span { display: inline-block; margin-right: .35rem; font-size: .8em; transform: translateY(-.05em); }
+
+/* The Seyond mark stays a small corner badge, also inside the project reader. */
+.project-detail__art--lidar .art__mark,
+.project-reader .project-detail__art--lidar img.art__mark { position: absolute; right: .9rem; bottom: .9rem; width: 4.6rem; height: 2.4rem; max-height: none; object-fit: contain; padding: .25rem; border-radius: 10px; background: var(--paper); }
+.project-detail__links { margin-top: 1.1rem; }

@@ -62,3 +62,11 @@ The LiDAR project uses a canvas scene (`assets/scripts/lidar-car.js`) in the sam
 
 - A Day/Night button sits beside Motion and Explore/Reading. It overrides the clock and is remembered (`rainpiao-sky`); the hero crossfades between the two skies.
 - The hero note is now “Right now, I’m…” with three tabs: building (a tiny 永 resolving, and a button that opens the 字生 demo), researching (the BruinML question), and making music (plays Breath Away through the page's own player). Achievements stay in the work section and in Reading mode.
+
+## Fewer words (December 13)
+
+- The homepage shows a drawing or demo, a title, one line, and links. Longer copy lives on the project pages and in Reading mode.
+- Each project has a link row: Details, plus Code (GitHub) and Writeup where the work is public. Code links show in Reading mode too.
+- Probe readouts are short numbers, with one-line caveats kept where they limit the claim.
+- The NSDC slider glides from 0 to 1 h once on first view to show that it moves.
+- Fix: the Seyond mark filled the whole banner when the LiDAR project opened in the reader.

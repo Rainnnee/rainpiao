@@ -121,8 +121,8 @@
       const mins = v => Math.round(v * 60);
       out.textContent = fmt(d);
       text.textContent = d === 0
-        ? "Move the slider to push an example bedtime later."
-        : `Waking comes about ${mins(shift)} minutes later on average (95% interval ${mins(low)}–${mins(high)}). The other ${mins(d) - mins(shift)} minutes come out of time in bed.`;
+        ? "Drag to push bedtime later."
+        : `+${mins(shift)} min later waking (${mins(low)}–${mins(high)}) · −${mins(d) - mins(shift)} min in bed`;
       bar.replaceChildren();
       bar.append(el("path", { d: "M12 48H308", stroke: C.ink, "stroke-opacity": ".2", "stroke-width": "1.5" }));
       for (let h = 22; h <= 34; h += 2) {
@@ -137,15 +137,35 @@
     }
     input.addEventListener("input", render);
     render();
+    /* A one-time hint that the slider moves: it glides from 0 to 1 h when it first comes into view. */
+    if ("IntersectionObserver" in window && document.documentElement.dataset.motion !== "off") {
+      let touched = false;
+      input.addEventListener("pointerdown", () => { touched = true; }, { once: true });
+      input.value = 0; render();
+      const seen = new IntersectionObserver(entries => {
+        if (!entries.some(e => e.isIntersecting)) return;
+        seen.disconnect();
+        const start = performance.now();
+        const step = now => {
+          if (touched) return;
+          const t = Math.min(1, (now - start) / 1100);
+          input.value = String(Math.round((1 - Math.pow(1 - t, 3)) * 4) / 4);
+          render();
+          if (t < 1) requestAnimationFrame(step);
+        };
+        setTimeout(() => requestAnimationFrame(step), 350);
+      }, { threshold: 0.6 });
+      seen.observe(input);
+    }
   }
 
   /* Probe 2 — CS2: three forecasts on one log-loss scale. */
   const cs2 = document.querySelector("[data-probe='cs2']");
   if (cs2) {
     const models = {
-      coin: { name: "Coin flip", loss: 0.6931, text: "A 50% forecast for every map scores 0.6931. That is the line every model has to beat." },
-      form: { name: "Team form", loss: 0.6691, text: "Recent team form alone gets the log loss down to 0.6691." },
-      ridge: { name: "Ridge", loss: 0.6641, text: "Ridge logistic regression, the model we selected: 0.6641 log loss and 60.62% accuracy." },
+      coin: { name: "Coin flip", loss: 0.6931, text: "A 50/50 guess · the line to beat" },
+      form: { name: "Team form", loss: 0.6691, text: "Recent form alone" },
+      ridge: { name: "Ridge", loss: 0.6641, text: "Our pick · 60.6% accuracy on validation maps" },
     };
     const scale = cs2.querySelector("[data-loss-scale]");
     const text = cs2.querySelector("[data-cs2-text]");
@@ -179,7 +199,7 @@
       for (const other of clip.querySelectorAll("[data-scan]")) other.setAttribute("aria-pressed", String(other === button));
       const clipped = button.dataset.scan === "clipped";
       bar.style.setProperty("--v", clipped ? "97.7%" : "19.9%");
-      text.textContent = clipped ? "Detection power 97.7% with my clipped scan." : "Detection power 19.9% with the plain scan.";
+      text.textContent = clipped ? "97.7% detection power" : "19.9% detection power";
     });
   }
 
