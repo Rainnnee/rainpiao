@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#d8edfa">
-    <meta name="description" content="Rain Piao — UCLA Statistics &amp; Data Science and Applied Mathematics. Research, data science and ML projects, original music, and life outside class.">
+    <meta name="theme-color" content="#14324d">
+    <meta name="description" content="Rain Piao — UCLA Statistics &amp; Data Science and Applied Mathematics. Data science, research and ML projects you can try, original music, and life outside class.">
     <title>Rain Piao</title>
     <script>
       document.documentElement.classList.add("js");
@@ -13,261 +13,394 @@
       } catch {
         document.documentElement.dataset.mode = "animated";
       }
-      try {
-        const returnedAt = Number(sessionStorage.getItem("rainpiao-project-return"));
-        sessionStorage.removeItem("rainpiao-project-return");
-        if (returnedAt > 0 && Date.now() - returnedAt < 10000) document.documentElement.dataset.returning = "true";
-      } catch { /* The page works the same without storage. */ }
-      const navigationType = performance.getEntriesByType("navigation")[0]?.type;
-      if (document.documentElement.dataset.mode === "animated" && !document.documentElement.dataset.returning && navigationType !== "back_forward" && !new URLSearchParams(location.search).has("project")) {
-        document.documentElement.dataset.intro = "play";
-      }
+    </script>
+    <script>
+      /* Day or night: ?sky= in the URL, then the visitor's saved choice, then the local clock (06:00–17:59 is day). */
+      (function () {
+        var root = document.documentElement;
+        var asked = new URLSearchParams(location.search).get("sky");
+        var hour = new Date().getHours();
+        var saved = null;
+        try { saved = localStorage.getItem("rainpiao-sky"); } catch (e) {}
+        var sky = asked === "day" || asked === "night" ? asked : saved === "day" || saved === "night" ? saved : (hour >= 6 && hour < 18 ? "day" : "night");
+        root.dataset.sky = sky;
+        /* Drawings move unless the visitor turns Motion off (saved as rainpiao-motion); then still copies load. */
+        var still = false;
+        try { still = localStorage.getItem("rainpiao-motion") === "off"; } catch (e) {}
+        root.dataset.motion = still ? "off" : "on";
+        var folder = (sky === "day" ? "day/" : "") + (still ? "still/" : "");
+        if (!folder) return;
+        var swap = function (img) {
+          var src = img.getAttribute("src") || "";
+          if (/scenes\/[\w-]+\.svg/.test(src)) img.setAttribute("src", src.replace(/scenes\/([\w-]+)\.svg/, "scenes/" + folder + "$1.svg"));
+        };
+        new MutationObserver(function (records) {
+          records.forEach(function (record) {
+            record.addedNodes.forEach(function (node) {
+              if (node.nodeType !== 1) return;
+              if (node.tagName === "IMG") swap(node);
+              else node.querySelectorAll('img[src*="scenes/"]').forEach(swap);
+            });
+          });
+        }).observe(root, { childList: true, subtree: true });
+      })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@300..700&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&amp;family=Hanken+Grotesk:wght@400..700&amp;display=swap">
     <link rel="preload" as="image" href="./assets/images/sky-preview.jpg?v=20261013-7" fetchpriority="high">
-    <link rel="stylesheet" href="./assets/styles/site.css?v=20261206-1">
-    <link rel="stylesheet" href="./assets/styles/project-reader.css?v=20261206-1">
-    <script src="./assets/scripts/site.js?v=20261206-1" defer></script>
-    <script type="module" src="./assets/scripts/project-reader.js?v=20261109-1"></script>
+    <link rel="stylesheet" href="./assets/styles/project-reader.css?v=20261206-b1">
+    <link rel="stylesheet" href="./assets/styles/site.css?v=20261206-b1">
+    <script src="./assets/scripts/site.js?v=20261206-b1" defer></script>
+    <script type="module" src="./assets/scripts/project-reader.js?v=20261206-b1"></script>
+      <script src="./assets/scripts/lidar-car.js?v=20261206-b3" defer></script>
   </head>
   <body data-mode="animated">
     <script>document.body.dataset.mode = document.documentElement.dataset.mode || "animated";</script>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <div class="sky" aria-hidden="true"><img class="sky__image" src="./assets/images/sky-full.png?v=20261013-7" alt="" width="3344" height="1880" decoding="async" fetchpriority="low"></div>
-    <div class="intro" aria-hidden="true"><div class="intro__inner"><p class="intro__name"><span style="--i:0">ℝ</span><span style="--i:1">a</span><span style="--i:2">i</span><span style="--i:3">n</span><span class="intro__space"> </span><span style="--i:5">ℙ</span><span style="--i:6">i</span><span style="--i:7">a</span><span style="--i:8">o</span></p><span class="intro__rule"></span><p class="intro__place">Los Angeles · UCLA</p></div></div>
 
-    <nav class="site-nav" aria-label="Main navigation">
-      <a class="site-nav__home" href="#top" aria-label="Rain Piao, back to top"><span aria-hidden="true">ℝ<i>ℙ</i></span></a>
-      <div class="site-nav__links">
-        <a href="#about">About</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="nav__home" href="#top" aria-label="Rain Piao, back to top"><span aria-hidden="true">ℝℙ</span></a>
+      <div class="nav__links">
+        <a href="#work">Work</a>
         <a href="#education">Education</a>
-        <a href="#employment" data-employment-nav hidden>Work</a>
-        <a href="#experience">Projects</a>
-        <a href="#skills">Toolkit</a>
-        <a href="#music">Music</a>
-        <a href="#interests">Personal</a>
+        <a href="#toolkit">Toolkit</a>
+        <a href="#music" class="x">Music</a>
+        <a href="#life" class="x">Life</a>
       </div>
-      <button class="mode-toggle" type="button" role="switch" aria-checked="false" aria-label="Switch to Reading mode" hidden>
-        <span class="mode-toggle__option mode-toggle__option--immersive">Immersive</span>
-        <span class="mode-toggle__track" aria-hidden="true"><span class="mode-toggle__thumb"></span></span>
-        <span class="mode-toggle__option mode-toggle__option--reading">Reading</span>
-      </button>
+      <button class="sky-toggle x" type="button" aria-pressed="false" hidden><svg class="sky-toggle__sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><path d="M8 1.2v1.8M8 13v1.8M1.2 8H3M13 8h1.8M3.2 3.2l1.3 1.3M11.5 11.5l1.3 1.3M3.2 12.8l1.3-1.3M11.5 4.5l1.3-1.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><svg class="sky-toggle__moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.2a6 6 0 1 0 3.3 9.6 5 5 0 0 1-3.3-9.6z" fill="currentColor"/></svg><span class="sky-toggle__label">Day</span></button>
+      <button class="motion-toggle x" type="button" aria-pressed="true" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="motion-toggle__on" d="M5 3.5v9l7.5-4.5z" fill="currentColor"/><path class="motion-toggle__off" d="M4.5 3.5h2.5v9H4.5zM9 3.5h2.5v9H9z" fill="currentColor"/></svg><span>Motion</span></button>
+      <div class="mode-switch" role="group" aria-label="Page style" hidden>
+        <button type="button" data-set-mode="animated" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.6 4.9 4.9 1.6-4.9 1.6L8 14.5l-1.6-4.9L1.5 8l4.9-1.6z" fill="currentColor"/></svg>Explore</button>
+        <button type="button" data-set-mode="accessible" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h10v11H3z M5.5 5.5h5M5.5 8h5M5.5 10.5h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Reading</button>
+      </div>
     </nav>
 
     <header class="hero" id="top">
-      <div class="hero__content">
-        <p class="hero__kicker">Statistics &amp; Data Science <span aria-hidden="true">+</span> Applied Mathematics <span aria-hidden="true">·</span> UCLA</p>
-        <h1 class="wordmark" aria-label="Rain Piao"><span aria-hidden="true"><span class="initial">ℝ</span>ain <span class="initial">ℙ</span>iao</span></h1>
-        <p class="hero__gloss"><span aria-hidden="true">ℝ</span> for the real numbers. <span aria-hidden="true">ℙ</span> for probability.</p>
+      <div class="hero__backdrop" aria-hidden="true">
+        <!-- Swap the sky here: a 1600px preview and the full-resolution file. -->
+        <img class="hero__photo" src="./assets/images/sky-preview.jpg?v=20261013-7" data-full="./assets/images/sky-full.png?v=20261013-7" alt="" width="1600" height="899" decoding="async" fetchpriority="high">
+        <div class="hero__shade"></div>
+        <div class="hero__shade hero__shade--day"></div>
+        <svg class="hero__sky" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <g class="hero__stars" fill="#fffdfb"><circle cx="90" cy="120" r="1.6"/><circle cx="210" cy="64" r="1.1"/><circle cx="330" cy="180" r="1.3"/><circle cx="470" cy="92" r="1"/><circle cx="610" cy="40" r="1.6"/><circle cx="700" cy="150" r="1.1"/><circle cx="820" cy="84" r="1.3"/><circle cx="930" cy="200" r="1"/><circle cx="1040" cy="56" r="1.4"/><circle cx="1180" cy="132" r="1"/><circle cx="1300" cy="70" r="1.6"/><circle cx="1390" cy="190" r="1.1"/><circle cx="150" cy="270" r="1"/><circle cx="560" cy="250" r="1"/><circle cx="1240" cy="260" r="1.2"/><circle cx="40" cy="40" r="1.2"/></g>
+          <path class="hero__trail" d="M-20 720C260 690 420 735 700 712S1120 650 1460 690" fill="none" stroke="#efacd0" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 12"/>
+        </svg>
+      </div>
+      <div class="hero__inner">
+        <div class="hero__copy">
+                    <h1 class="hero__name" aria-label="Rain Piao"><span aria-hidden="true"><b>ℝ</b>ain <b>ℙ</b>iao</span></h1>
+          <p class="hero__lead">I’m a UCLA sophomore studying Statistics &amp; Data Science and Applied Mathematics.</p>
+          <p class="hero__now x">Right now I’m training 字生, a small diffusion model for Chinese characters; ranking robot demonstrations with BruinML; and scoring poker actions with ACM AI. Outside class, I make music, act with CFan, and beatbox with SouLA.</p>
+          <p class="hero__contact r">Los Angeles · <a href="https://github.com/Rainnnee">github.com/Rainnnee</a> · <a href="https://www.linkedin.com/in/its-rain-piao-yay/">linkedin.com/in/its-rain-piao-yay</a></p>
+          <div class="hero__links x"><a class="button button--pink" href="#work">See the work</a><a class="button button--ghost" href="https://github.com/Rainnnee">GitHub <span aria-hidden="true">↗</span></a><a class="button button--ghost" href="https://www.linkedin.com/in/its-rain-piao-yay/">LinkedIn <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="hero__desk x" aria-label="A photo and what I’m doing right now">
+          <figure class="photo-card">
+            <img src="./assets/images/rain-piao-pier-selfie.jpg?v=20261014-3" alt="Rain Piao at the beach, with the pier in the background" width="1200" height="900" decoding="async" fetchpriority="high">
+          </figure>
+          <div class="diary-card note" data-note>
+            <p class="diary-card__title">Right now, I’m…</p>
+            <div class="note__tabs" role="tablist" aria-label="What I’m doing right now">
+              <button type="button" role="tab" id="note-tab-build" aria-controls="note-build" aria-selected="true">building</button>
+              <button type="button" role="tab" id="note-tab-research" aria-controls="note-research" aria-selected="false" tabindex="-1">researching</button>
+              <button type="button" role="tab" id="note-tab-listen" aria-controls="note-listen" aria-selected="false" tabindex="-1">making music</button>
+            </div>
+            <div class="note__panel" role="tabpanel" id="note-build" aria-labelledby="note-tab-build">
+              <svg class="note__glyph" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><rect width="96" height="96" rx="10" fill="#f2f7fb"/><g class="note__noise" fill="#14324d"><circle cx="49.5" cy="68.0" r="1.6"/><circle cx="63.7" cy="38.9" r="2"/><circle cx="50.4" cy="49.0" r="1.6"/><circle cx="47.3" cy="59.7" r="2"/><circle cx="18.1" cy="53.7" r="1.6"/><circle cx="22.6" cy="67.1" r="1.2"/><circle cx="26.7" cy="23.9" r="2"/><circle cx="45.8" cy="49.8" r="1.2"/><circle cx="69.7" cy="81.9" r="1.2"/><circle cx="46.7" cy="51.8" r="1.6"/><circle cx="22.9" cy="52.3" r="1.6"/><circle cx="39.9" cy="12.9" r="1.6"/><circle cx="45.1" cy="27.2" r="1.2"/><circle cx="53.2" cy="43.0" r="1.2"/><circle cx="35.6" cy="48.4" r="2"/><circle cx="27.3" cy="56.8" r="1.6"/><circle cx="21.3" cy="62.4" r="2"/><circle cx="35.4" cy="65.1" r="2"/><circle cx="49.6" cy="62.4" r="1.2"/><circle cx="78.4" cy="9.5" r="2"/><circle cx="39.7" cy="24.7" r="1.6"/><circle cx="81.8" cy="40.4" r="2"/><circle cx="66.5" cy="62.2" r="2"/><circle cx="58.2" cy="29.8" r="1.6"/><circle cx="61.0" cy="60.9" r="2"/><circle cx="54.9" cy="47.6" r="1.2"/><circle cx="40.3" cy="52.9" r="1.6"/><circle cx="33.1" cy="55.3" r="1.2"/><circle cx="69.2" cy="54.1" r="1.2"/><circle cx="32.7" cy="62.8" r="2"/><circle cx="80.9" cy="17.4" r="2"/><circle cx="48.4" cy="52.3" r="1.2"/><circle cx="67.2" cy="58.1" r="1.2"/><circle cx="88.5" cy="34.5" r="1.6"/><circle cx="40.8" cy="42.0" r="1.2"/><circle cx="62.5" cy="46.2" r="1.6"/><circle cx="80.9" cy="39.2" r="1.6"/><circle cx="24.9" cy="70.6" r="1.6"/><circle cx="34.7" cy="31.1" r="2"/><circle cx="82.4" cy="73.8" r="2"/><circle cx="45.0" cy="70.5" r="2"/><circle cx="49.1" cy="61.5" r="1.6"/><circle cx="28.0" cy="45.3" r="1.2"/><circle cx="59.3" cy="2.0" r="1.6"/><circle cx="70.0" cy="50.8" r="2"/><circle cx="63.2" cy="64.8" r="1.6"/><circle cx="24.4" cy="53.1" r="1.6"/><circle cx="38.0" cy="39.8" r="1.6"/><circle cx="53.6" cy="48.8" r="2"/><circle cx="63.2" cy="50.0" r="2"/><circle cx="27.4" cy="53.8" r="1.6"/><circle cx="52.5" cy="57.2" r="1.6"/><circle cx="55.0" cy="37.6" r="1.6"/><circle cx="71.2" cy="65.9" r="2"/><circle cx="44.6" cy="40.2" r="2"/><circle cx="53.0" cy="76.4" r="1.2"/><circle cx="36.7" cy="69.3" r="2"/><circle cx="45.6" cy="41.0" r="1.6"/><circle cx="70.8" cy="40.5" r="1.2"/><circle cx="18.9" cy="59.9" r="1.2"/><circle cx="71.1" cy="60.7" r="1.2"/><circle cx="61.1" cy="36.4" r="1.2"/><circle cx="49.0" cy="43.9" r="1.2"/><circle cx="35.9" cy="75.9" r="2"/><circle cx="53.2" cy="59.8" r="2"/><circle cx="67.1" cy="59.4" r="2"/><circle cx="57.1" cy="57.7" r="1.6"/><circle cx="25.9" cy="53.0" r="1.6"/><circle cx="33.6" cy="55.9" r="1.6"/><circle cx="48.9" cy="49.3" r="2"/></g><path class="note__yong" d="M277 777C404 745 565 685 648 639L686 710C601 755 437 810 314 838ZM56 440V368H294C244 221 146 105 34 40C53 28 82 -1 94 -17C222 65 338 216 390 421L341 443L327 440ZM861 562C803 496 708 411 629 352C593 415 565 485 543 559V634H186V562H463V18C463 1 457 -4 440 -5C423 -5 363 -5 303 -3C314 -24 326 -57 329 -78C413 -78 466 -77 499 -65C532 -52 543 -30 543 17V371C623 193 743 58 912 -15C924 6 948 36 965 51C839 99 739 184 664 295C747 353 850 439 930 513Z" transform="translate(12 82) scale(.083 -.083)" fill="#14324d"/></svg>
+              <div><p>字生, a small model that turns random noise into a Chinese character.</p><button type="button" class="note__action" data-note-demo>Watch it draw one</button></div>
+            </div>
+            <div class="note__panel" role="tabpanel" id="note-research" aria-labelledby="note-tab-research" hidden>
+              <div><p>How many robot rollouts does it take before a ranking of demonstrations can be trusted? I’m studying that with BruinML.</p><a class="note__action" href="#research">See the research</a></div>
+            </div>
+            <div class="note__panel" role="tabpanel" id="note-listen" aria-labelledby="note-tab-listen" hidden>
+              <div><p>“Breath Away”, a melodic dubstep track I produced. 73 BPM, B♭ major.</p><button type="button" class="note__action" data-note-play aria-pressed="false">Play a bit</button></div>
+            </div>
+          </div>
+        </div>
       </div>
     </header>
 
-    <main id="main-content" class="page-content">
-      <section class="about wrap" id="about" aria-labelledby="about-title">
-        <div class="about__copy">
-          <p class="eyebrow"><span>01</span>Hello · Los Angeles</p>
-          <h2 class="signature-name" id="about-title" aria-label="Rain Piao">
-            <svg viewBox="145 125 710 350" aria-hidden="true" focusable="false"><defs><filter id="signature-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.078 0 0 0 0 0.196 0 0 0 0 0.302 -0.3333 -0.3333 -0.3333 0 1"/></filter></defs><image href="./assets/images/rain-piao-signature.jpg" width="1035" height="645" filter="url(#signature-ink)"/></svg>
-            <span class="signature-name__plain" aria-hidden="true">Rain Piao</span>
-          </h2>
-          <p class="about__lead">I’m a UCLA sophomore studying <em>Statistics &amp; Data Science</em> and <em>Applied Mathematics.</em></p>
-          <p>Right now, I’m exploring character diffusion with 字生, studying demonstration rankings with BruinML, and building a poker-action scorer with ACM AI.</p>
-          <p>Outside class, I make music, act with CFan, and beatbox with SouLA.</p>
-          <div class="about__links"><a class="pill-link pill-link--solid" href="#experience">See my work <span aria-hidden="true">↘</span></a><a class="pill-link" href="https://www.linkedin.com/in/its-rain-piao-yay/">LinkedIn <span aria-hidden="true">↗</span></a><a class="pill-link" href="https://github.com/Rainnnee">GitHub <span aria-hidden="true">↗</span></a></div>
-        </div>
-        <figure class="about__portrait">
-          <img class="about__portrait-image about__portrait-image--immersive" src="./assets/images/rain-piao-pier-selfie.jpg?v=20261014-3" alt="Rain Piao at the beach, with the pier in the background" width="1200" height="900" loading="lazy" decoding="async">
-          <img class="about__portrait-image about__portrait-image--reading" src="./assets/images/rain-piao-sunset-portrait.jpg?v=20261014-3" alt="Rain Piao outdoors at golden hour" width="900" height="1200" loading="lazy" decoding="async">
-        </figure>
+    <main id="main-content">
+      <section class="honors r" aria-labelledby="honors-title">
+        <h2 id="honors-title">Honors</h2>
+        <ul>
+          <li>First place, NSDC at UCLA Open Project Competition, Fall 2026 (project lead)</li>
+          <li>USA Computing Olympiad, Gold Division, 2023</li>
+          <li>IMC Prosperity 4, top 16% qualification, Spring 2026</li>
+          <li>College Honors Program; Dean’s Honors List, Winter and Spring 2026</li>
+        </ul>
       </section>
 
-      <section class="highlights wrap" aria-label="Highlights">
-        <dl class="highlights__list">
-          <div><dt>UCLA GPA</dt><dd>3.983</dd></div>
-          <div><dt>NSDC Open Project, Fall 2026</dt><dd>1st <small>as team lead</small></dd></div>
-          <div><dt>USA Computing Olympiad, 2023</dt><dd>Gold <small>division</small></dd></div>
-          <div><dt>IMC Prosperity 4 qualification</dt><dd>Top 16%</dd></div>
-        </dl>
-      </section>
+      <section class="work work-directory" id="work" aria-labelledby="work-title"><span class="anchor-alias" id="experience" aria-hidden="true"></span><span class="anchor-alias" id="projects" aria-hidden="true"></span>
+        <header class="section-head">
+          <h2 id="work-title"><span class="x">Work you can poke at</span><span class="r">Projects &amp; research</span></h2>
+          <p class="section-head__note x">Every project has its own moving drawing. Five of them also let you try something: two live demos and three small controls built from the published results.</p>
+          <nav class="work-index" aria-label="Work categories">
+            <a href="#data-science"><i class="key key--pink"></i>Data science</a>
+            <a href="#machine-learning"><i class="key key--blue"></i>ML projects</a>
+            <a href="#research"><i class="key key--sky"></i>Research</a>
+            <a href="#software"><i class="key key--navy"></i>Software</a>
+            <a href="#competitions"><i class="key key--ring"></i>Competitions</a>
+          </nav>
+        </header>
 
-      <section class="education wrap" id="education" aria-labelledby="education-title">
-        <div class="section-heading"><p class="eyebrow"><span>02</span>Education</p><h2 id="education-title"><span class="immersive-title">Where I’m <em>learning.</em></span><span class="reading-title">Education</span></h2></div>
-        <div class="education-record">
-          <article class="education-card">
-            <div class="education-card__details">
-              <p class="education-card__meta">2025–2028 <span>·</span> Expected June 2028</p>
-              <h3>University of California, <br>Los Angeles</h3>
-              <div class="education-degrees"><p><span>B.S.</span>Statistics and Data Science</p><p><span>B.S.</span>Applied Mathematics</p></div>
-              <p class="education-card__note">Specialization in Computing · GPA 3.983 / 4.00</p><p class="education-card__note">College Honors Program · Dean’s Honors List, Winter &amp; Spring 2026</p>
-              <details class="coursework"><summary>Selected coursework <span aria-hidden="true">+</span></summary><p>Data Mining, Probability, Regression Analysis, Experimental Design, R Programming, C++ Programming, Linear Algebra, Discrete Structures, Multivariable Calculus, and Differential Equations.</p></details>
+        <!-- Data science -->
+        <section class="group group--pink" id="data-science" aria-labelledby="ds-title">
+          <header class="group__head"><h3 id="ds-title">Data science</h3><p class="x">Messy real-world records, careful comparisons, honest baselines.</p></header>
+
+          <article class="case" data-project-id="nsdc-sleep" data-project-label="When bedtime slips">
+            <div class="case__figure x">
+              <a class="art" href="./projects/nsdc-sleep.html" aria-label="Open the NSDC sleep-diary study"><img src="./assets/images/scenes/sleep.svg" alt="" width="760" height="420" loading="lazy" decoding="async"><span class="art__badge">1st place</span></a>
+              <div class="probe probe--sleep" data-probe="sleep">
+                <div class="probe__row"><label for="slip">If bedtime slips by</label><output for="slip" data-slip-out>1 h</output></div>
+                <input id="slip" type="range" min="0" max="3" step="0.25" value="1">
+                <svg class="night-bar" viewBox="0 0 320 64" aria-hidden="true" focusable="false" data-night-bar></svg>
+                <p class="probe__result" data-slip-text aria-live="polite">Waking comes about 21 minutes later on average (95% interval 14–28). The other 39 minutes come out of time in bed.</p>
+                <p class="probe__note">From our team’s within-person estimate across 609 diary nights: 0.346 h later waking per hour of later bedtime. Observational, not causal.</p>
+              </div>
             </div>
-            <svg class="education-card__logo" viewBox="350 185 840 430" aria-hidden="true" focusable="false"><defs><filter id="ucla-paper" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -1 -1 -1 0 3"/></filter></defs><image href="./assets/images/ucla-script-wordmark.png" width="1536" height="800" filter="url(#ucla-paper)"/></svg>
+            <div class="case__body">
+              <p class="meta">NSDC at UCLA, Open Project Competition · Project lead · Fall 2026</p>
+              <h4><a href="./projects/nsdc-sleep.html"><span class="x">When bedtime slips, do we get the time back?</span><span class="r">Sleep-Diary Analysis: “When bedtime slips”</span></a></h4>
+              <p class="status">Completed · first place, Fall 2026</p>
+              <p class="x">I led time.sleep(), a four-person team, through a messy student sleep diary: rebuilding overnight clocks and identities, then separating what explains a finished night from what can be forecast before it.</p>
+              <dl class="figures x"><div><dt>Nights after cleaning</dt><dd>609</dd></div><div><dt>Later waking per hour of later bedtime</dt><dd>≈21 min</dd></div><div><dt>Forecast error with a personal baseline</dt><dd>−31%</dd></div></dl>
+              <ul class="cv r"><li>Led the four-person time.sleep() team to first place in NSDC UCLA’s Fall 2026 Open Project Competition with a reproducible study of 609 diary nights across 44 inferred participant histories.</li><li>Estimated partial wake-time compensation (about 21 minutes later waking per hour of later bedtime; 95% interval 14–28 minutes) using trajectory fixed effects with cluster-robust CR1 errors and Benjamini–Hochberg screening across 23 exploratory contrasts.</li><li>Built leakage-aware grouped and chronological forecasts with Ridge and random-forest benchmarks; a personal-history baseline cut rating MAE by 31% on 262 matched future nights, while daily habits added only an uncertain 0.04 points.</li></ul>
+              <p class="tags">R · Python · Fixed effects · Forecast validation</p>
+              <a class="more" href="./projects/nsdc-sleep.html">Read the study</a>
+            </div>
           </article>
-          <p class="education-earlier"><span>Before UCLA</span><strong>The Pennington School</strong><span>2022–2025</span></p>
-        </div>
-      </section>
 
-      <section class="employment wrap" id="employment" aria-labelledby="employment-title" hidden>
-        <div class="section-heading"><p class="eyebrow"><span>—</span>Work</p><h2 id="employment-title">Professional experience.</h2></div>
-        <div class="employment-list" data-employment-list></div>
-      </section>
-      <script type="application/json" id="employment-data">[]</script>
-      <template id="employment-entry-template"><article class="employment-entry"><div class="employment-entry__date"><time data-employment-date></time></div><div class="employment-entry__body"><h3 data-employment-role></h3><p class="employment-entry__organization" data-employment-organization></p><ul data-employment-highlights></ul><a class="text-link" data-employment-link hidden>More details ↗</a></div></article></template>
-
-      <section class="work work-directory wrap" id="experience" aria-labelledby="experience-title"><span class="anchor-alias" id="projects" aria-hidden="true"></span>
-        <div class="section-heading section-heading--wide"><p class="eyebrow"><span>03</span>Work</p><h2 id="experience-title"><span class="immersive-title">Selected <em>work.</em></span><span class="reading-title">Projects &amp; research</span></h2></div>
-        <nav class="work-index" aria-label="Work sections"><a href="#data-science">Data science</a><a href="#machine-learning">ML projects</a><a href="#research">Research</a><a href="#software">Software projects</a><a href="#competitions">Competitions &amp; distinctions</a></nav>
-
-        <section class="work-group work-group--data" id="data-science" aria-labelledby="data-science-title">
-          <header class="work-group__heading"><h3 id="data-science-title">Data science</h3><p>Messy real-world records, careful comparisons, honest baselines.</p></header>
-          <div class="work-group__cards work-group__cards--feature">
-            <article class="project-card project-card--feature project-card--sleep" data-project-id="nsdc-sleep" data-project-label="When bedtime slips" data-category="data-science">
-              <a class="project-card__cover" href="./projects/nsdc-sleep.html" aria-label="Open the NSDC sleep-diary project"><img src="./assets/images/concepts/sleep.svg" alt="" width="760" height="420" loading="lazy" decoding="async"><span class="project-card__badge">1st place</span></a>
-              <div class="project-card__body">
-                <p class="project-card__meta">NSDC at UCLA · Open Project<span>Team lead · Fall 2026</span></p>
-                <h4><span class="immersive-title">When bedtime slips, do we get the time back?</span><span class="reading-title">Sleep-Diary Analysis — “When bedtime slips”</span></h4>
-                <p class="research-card__status">Completed · first place, Fall 2026 Open Project Competition</p>
-                <p class="project-card__description">I led time.sleep(), a four-person team, through a messy student sleep diary: rebuilding overnight clocks and identities, then separating what explains a finished night from what can be forecast before it.</p>
-                <dl class="project-card__stats"><div><dt>Nights after cleaning</dt><dd>609</dd></div><div><dt>Later waking per hour of later bedtime</dt><dd>≈21 min</dd></div><div><dt>Forecast error from a personal baseline</dt><dd>−31%</dd></div></dl>
-                <ul class="project-card__cv"><li>Led the four-person time.sleep() team to first place in NSDC UCLA’s Fall 2026 Open Project Competition with a reproducible study of 609 diary nights across 44 inferred participant histories.</li><li>Estimated partial wake-time compensation (about 21 minutes later waking per hour of later bedtime; 95% interval 14–28 minutes) using trajectory fixed effects with cluster-robust CR1 errors and Benjamini–Hochberg screening across 23 exploratory contrasts.</li><li>Built leakage-aware grouped and chronological forecasts with Ridge and random-forest benchmarks; a personal-history baseline cut rating MAE by 31% on 262 matched future nights, while daily habits added only an uncertain 0.04 points.</li></ul>
-                <div class="project-card__footer"><div class="tag-row"><span>R</span><span>Python</span><span>Fixed effects</span><span>Forecast validation</span></div><a class="project-card__action" href="./projects/nsdc-sleep.html">Read the study <span aria-hidden="true">↗</span></a></div>
-              </div>
-            </article>
-            <article class="project-card project-card--feature project-card--cs2" data-project-id="cs2" data-project-label="Tier 1 CS2 predictor" data-category="data-science">
-              <a class="project-card__cover" href="./projects/cs2-predictor.html" aria-label="Open the Tier 1 CS2 match-prediction project"><img src="./assets/images/concepts/cs2.svg" alt="" width="760" height="420" loading="lazy" decoding="async"><span class="project-card__badge project-card__badge--sky">Modeling lead</span></a>
-              <div class="project-card__body">
-                <p class="project-card__meta">DataLearn · Team research project<span>Part II modeling lead · Fall 2026</span></p>
-                <h4><span class="immersive-title">Calling a pro CS2 map before it starts.</span><span class="reading-title">Pre-Match Win Prediction for Tier 1 Counter-Strike 2</span></h4>
-                <p class="research-card__status">Development study complete · 623-map holdout not yet scored</p>
-                <p class="project-card__description">With William, Bryan, and Ellie, I turned a pro-match archive into leakage-free, pre-series features. I led the prediction half: seven model families, chronological validation, and round-margin forecasts.</p>
-                <dl class="project-card__stats"><div><dt>Maps in the released dataset</dt><dd>3,569</dd></div><div><dt>Ridge accuracy on 1,008 validation maps</dt><dd>60.6%</dd></div><div><dt>Log loss, Ridge vs. a coin flip</dt><dd>0.664 <small>vs 0.693</small></dd></div></dl>
-                <ul class="project-card__cv"><li>Led Part II modeling for a four-person DataLearn project and helped integrate a reproducible dataset of 3,569 maps and 35,690 player-map records with pre-series features and chronological splits.</li><li>Benchmarked seven model families on 1,008 forward-validation maps across 468 series; selected Ridge logistic regression at 60.62% accuracy and 0.6641 log loss, against 0.6931 for a 50% forecast and 0.6691 for team form alone.</li><li>Built an overtime-aware round-margin model that reduced CRPS from 3.481 to 3.366 and raised the four-round-window hit rate from 33.4% to 37.6% against pooled history.</li></ul>
-                <div class="project-card__footer"><div class="tag-row"><span>Python</span><span>Logistic regression</span><span>Time-series validation</span><span>Calibration</span></div><a class="project-card__action" href="./projects/cs2-predictor.html">Read the study <span aria-hidden="true">↗</span></a></div>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section class="work-group work-group--machine-learning" id="machine-learning" aria-labelledby="machine-learning-title">
-          <header class="work-group__heading"><h3 id="machine-learning-title">ML projects</h3><p>Working models you can poke at.</p></header>
-          <div class="work-group__cards">
-            <article class="project-card" data-project-id="zisheng" data-project-label="字生 · Zisheng" data-category="machine-learning">
-              <a class="project-card__cover" href="./projects/zisheng.html" aria-label="Open the Zisheng character diffusion project"><img src="./assets/images/concepts/zisheng.svg" alt="" width="760" height="420" loading="lazy" decoding="async"><span class="project-card__badge project-card__badge--sky">Live demo</span></a>
-              <div class="project-card__body"><p class="project-card__meta">字生 · Zìshēng<span>STATS 100A Honors · October 2026–present</span></p><h4><span class="immersive-title">Watching noise turn into a character.</span><span class="reading-title">Class-Conditional Character Diffusion — 字生</span></h4><p class="research-card__status">Working pilot · interactive demo</p><p class="project-card__description">I trained a small conditional U-Net on 3,072 rendered glyphs. Pick a character and watch the reverse process in your browser.</p><ul class="project-card__cv"><li>Implemented a class-conditional DDPM in PyTorch, using learned character embeddings and sinusoidal timestep embeddings; trained on 3,072 synthetic 48 × 48 glyphs across 12 labels and two font families.</li><li>Used AdamW and EMA weights; built a seeded, checkpoint-backed sampler exposing 101 states of the original 1,000-step reverse chain. The website runs the same weights in-browser, with the original DDPM update and an optional faster DDIM sampler.</li></ul><div class="project-card__footer"><div class="tag-row"><span>PyTorch</span><span>Diffusion models</span><span>Probability</span></div><a class="project-card__action" href="./projects/zisheng.html">Try 字生 &amp; explore the project <span aria-hidden="true">↗</span></a></div></div>
-            </article>
-            <article class="project-card" data-project-id="poker" data-project-label="ACM AI Poker" data-category="machine-learning">
-              <a class="project-card__cover" href="./projects/acm-ai-poker.html" aria-label="Open the ACM AI poker project"><img src="./assets/images/concepts/poker.svg?v=20261024-2" alt="" width="760" height="420" loading="lazy" decoding="async"><img class="project-card__mark" src="./assets/images/acm-ai-logo.png" alt="" loading="lazy" decoding="async"></a>
-              <div class="project-card__body"><p class="project-card__meta">ACM AI at UCLA · PocketSolver<span>Student project · Fall 2026–present</span></p><h4><span class="immersive-title">Scoring the available poker actions.</span><span class="reading-title">Poker Decision Modeling</span></h4><p class="project-card__description">A MiniLM-based action scorer, plus model-engine integration for PocketSolver. My work covers candidate scoring, data audits, and scenario-grouped evaluation.</p><ul class="project-card__cv"><li>Implemented a PyTorch decision model with a 33M-parameter MiniLM encoder, candidate-token pooling, masking, and a shared head to score variable action menus in one batched forward pass.</li><li>Audited 563,200 PokerBench source records and evaluated a 10,000-example development pool with scenario-grouped five-fold cross-validation. MiniLM achieved 65.2% exact-action accuracy and 28.8% lower log loss than a linear baseline; the baseline had higher action accuracy.</li><li>Contributed to the team’s model-engine wrapper, comparing local-model and hosted-LLM probabilities and response times through a common interface.</li></ul><div class="project-card__footer"><div class="tag-row"><span>Machine learning</span><span>Transformers</span><span>Probability</span></div><a class="project-card__action" href="./projects/acm-ai-poker.html">Read about the project <span aria-hidden="true">↗</span></a></div></div>
-            </article>
-          </div>
-        </section>
-
-        <section class="work-group work-group--research" id="research" aria-labelledby="research-title">
-          <header class="work-group__heading"><h3 id="research-title">Research</h3><p>Formal studies with BruinML.</p></header>
-          <div class="work-group__cards">
-            <article class="project-card" data-project-id="rollouts" data-project-label="Rollouts Needed to Rank" data-category="research">
-              <a class="project-card__cover" href="./projects/rollouts-to-rank.html" aria-label="Open the BruinML demonstration-ranking research project"><img src="./assets/images/concepts/rollouts.svg" alt="" width="760" height="420" loading="lazy" decoding="async"><img class="project-card__mark" src="./assets/images/bruinml-logo.jpg" alt="" loading="lazy" decoding="async"></a>
-              <div class="project-card__body"><p class="project-card__meta">BruinML<span>Research · Fall 2026–present</span></p><h4><span class="immersive-title">How many rollouts make a ranking reliable?</span><span class="reading-title">Sample Complexity of Demonstration Influence Ranking</span></h4><p class="research-card__status">Ongoing · learning theory &amp; robotics</p><p class="project-card__description">Studying how many evaluation rollouts are needed to identify the most useful robot demonstrations, and how estimator variance affects confidence in that ranking.</p><div class="project-card__footer"><div class="tag-row"><span>Imitation learning</span><span>Influence functions</span><span>Statistical estimation</span></div><a class="project-card__action" href="./projects/rollouts-to-rank.html">About the research <span aria-hidden="true">↗</span></a></div></div>
-            </article>
-            <article class="project-card" data-project-id="bruinml" data-project-label="BruinML" data-category="research">
-              <a class="project-card__cover" href="./projects/bruinml.html" aria-label="Open the BruinML research project"><img src="./assets/images/concepts/bruinml.svg?v=20261024-2" alt="" width="760" height="420" loading="lazy" decoding="async"><img class="project-card__mark" src="./assets/images/bruinml-logo.jpg" alt="" loading="lazy" decoding="async"></a>
-              <div class="project-card__body"><p class="project-card__meta">BruinML<span>Research · July–October 2026</span></p><h4><span class="immersive-title">Finding unfamiliar regions in images.</span><span class="reading-title">CLIP-Based Out-of-Distribution Detection</span></h4><p class="research-card__status">Completed · ALT 2027 submission under review</p><p class="project-card__description">Three Monte Carlo studies of what makes small unfamiliar image regions hard to detect. I implemented a clipped scan and contributed experiments and figures to our ALT 2027 submission.</p><ul class="project-card__cv"><li>Designed three Python Monte Carlo studies, including a 225-configuration sweep of noise distributions, object geometry, and signal strength.</li><li>Implemented a clipped spatial scan that raised simulated detection power from 19.9% to 97.7% in one Gaussian-mixture setting at a 5% false-positive target.</li><li>Used separate fitting, calibration, and evaluation samples; examined uncertainty with Wilson intervals and paired bootstrap comparisons, and produced three manuscript figures. The manuscript was submitted to ALT 2027.</li></ul><div class="project-card__footer"><div class="tag-row"><span>Python</span><span>Computer vision</span><span>Statistical detection</span></div><a class="project-card__action" href="./projects/bruinml.html">Read about the project <span aria-hidden="true">↗</span></a></div></div>
-            </article>
-          </div>
-        </section>
-
-        <section class="work-group work-group--software" id="software" aria-labelledby="software-title">
-          <header class="work-group__heading"><h3 id="software-title">Software projects</h3><p>Workflows and systems.</p></header>
-          <div class="work-group__cards">
-            <article class="project-card" data-project-id="pusheng" data-project-label="Pusheng" data-category="software">
-              <a class="project-card__cover" href="./projects/pusheng.html" aria-label="Open the Pusheng PDF-to-MIDI project"><img src="./assets/images/concepts/pusheng.svg" alt="" width="760" height="420" loading="lazy" decoding="async"></a>
-              <div class="project-card__body"><p class="project-card__meta">谱生 · Pusheng<span>Independent project · Ongoing</span></p><h4><span class="immersive-title">Turning sheet music into MIDI.</span><span class="reading-title">PDF-to-MIDI Conversion — Pusheng</span></h4><p class="research-card__status">In development · recognition and evaluation</p><p class="project-card__description">An ongoing PDF-to-MIDI project. I’m evaluating recognition engines and note-level errors before building the musician review interface.</p><ul class="project-card__cv"><li>Developing a PDF-to-MIDI and MusicXML workflow, beginning with recognition-engine evaluation and note-level error analysis.</li><li>The musician-facing score review interface is still in development; the repository is not public yet.</li></ul><div class="project-card__footer"><div class="tag-row"><span>Python</span><span>Optical music recognition</span><span>MusicXML &amp; MIDI</span></div><a class="project-card__action" href="./projects/pusheng.html">Read about the project <span aria-hidden="true">↗</span></a></div></div>
-            </article>
-            <article class="project-card" data-project-id="lidar" data-project-label="LiDAR traffic" data-category="software">
-              <a class="project-card__cover" href="./projects/lidar-traffic.html" aria-label="Open the LiDAR traffic project"><img src="./assets/images/concepts/lidar.svg?v=20261024-2" alt="" width="760" height="420" loading="lazy" decoding="async"><img class="project-card__mark project-card__mark--wide" src="./assets/images/seyond-logo.png" alt="" loading="lazy" decoding="async"></a>
-              <div class="project-card__body"><p class="project-card__meta">Independent project<span>2025 · The Pennington School</span></p><h4><span class="immersive-title">From point clouds to passing cars.</span><span class="reading-title">LiDAR Traffic-Monitoring System</span></h4><p class="project-card__description">A C++ pipeline that groups LiDAR points into vehicles, tracks them across frames, and estimates traffic speed.</p><div class="project-card__footer"><div class="tag-row"><span>C++</span><span>3D breadth-first search</span><span>Object tracking</span></div><a class="project-card__action" href="./projects/lidar-traffic.html">Read about the project <span aria-hidden="true">↗</span></a></div></div>
-            </article>
-          </div>
-        </section>
-
-        <section class="work-group work-group--competitions" id="competitions" aria-labelledby="competitions-title">
-          <header class="work-group__heading"><h3 id="competitions-title">Competitions &amp; distinctions</h3><p>Events, with their own clocks.</p></header>
-          <div class="work-group__cards work-group__cards--compact">
-            <article class="project-card project-card--compact" data-project-id="usaco" data-project-label="USACO Gold" data-category="competitions">
-              <a class="project-card__cover project-card__cover--usaco" href="./projects/usaco.html" aria-label="Open the USACO Gold achievement"><img class="usaco-mark" src="./assets/images/marks/usaco-official.png" alt="" loading="lazy" decoding="async"></a>
-              <div class="project-card__body"><p class="project-card__meta">USA Computing Olympiad<span>Competitive programming · 2023</span></p><h4>USACO Gold Division</h4><p class="project-card__description">Reached the Gold Division of the USA Computing Olympiad in 2023.</p><div class="project-card__footer"><div class="tag-row"><span>Algorithms</span><span>Problem solving</span></div><a class="project-card__action" href="./projects/usaco.html">About the achievement <span aria-hidden="true">↗</span></a></div></div>
-            </article>
-            <article class="project-card project-card--compact" data-project-id="trading" data-project-label="IMC Prosperity 4" data-category="competitions">
-              <a class="project-card__cover" href="./projects/prosperity4.html" aria-label="Open the Prosperity trading project"><img src="./assets/images/concepts/trading.svg?v=20261024-2" alt="" width="760" height="420" loading="lazy" decoding="async"><img class="project-card__mark" src="./assets/images/prosperity4-official.png" alt="" loading="lazy" decoding="async"></a>
-              <div class="project-card__body"><p class="project-card__meta">IMC Prosperity 4<span>Trading competition · Spring 2026</span></p><h4><span class="immersive-title">Building a trading strategy.</span><span class="reading-title">Algorithmic Trading Strategies</span></h4><p class="project-card__description">Five rounds of trading bots: rolling regression, inventory-aware quotes, options, and basket spreads. I iterated 20+ backtest variants and learned to check signals against actual fills.</p><ul class="project-card__cv"><li>Built event-driven Python strategies with per-product modules, persistent JSON state, rolling OLS/EMA and z-score signals, and inventory-skewed quotes.</li><li>Extended the bot with Black–Scholes valuation, cross-strike volatility fitting, decaying counterparty-flow signals, and rolling pair/basket spreads.</li><li>Compared fill costs, inventory paths, and product-level PnL across 20+ backtest variants. Qualified in the top 16% on a four-person team and completed all five rounds.</li></ul><div class="project-card__footer"><div class="tag-row"><span>Python</span><span>Backtesting</span><span>Risk controls</span></div><a class="project-card__action" href="./projects/prosperity4.html">Read about the project <span aria-hidden="true">↗</span></a></div></div>
-            </article>
-            <article class="project-card project-card--compact" data-project-id="datafest" data-project-label="ASA DataFest" data-category="competitions">
-              <a class="project-card__cover" href="./projects/datafest.html" aria-label="Open the DataFest analysis project"><img src="./assets/images/concepts/datafest.svg?v=20261024-2" alt="" width="760" height="420" loading="lazy" decoding="async"><img class="project-card__mark" src="./assets/images/datafest-logo.png" alt="" loading="lazy" decoding="async"></a>
-              <div class="project-card__body"><p class="project-card__meta">ASA DataFest at UCLA<span>Team competition · May 2026</span></p><h4><span class="immersive-title">A dataset, five people, 48 hours.</span><span class="reading-title">Healthcare Data Analysis</span></h4><p class="project-card__description">I coordinated a five-person team and worked on the patient-level stress analysis: joining records, building care-journey features, and turning the findings into a five-minute presentation.</p><ul class="project-card__cv"><li>Joined survey, demographic, and encounter tables in R; aggregated repeated questionnaires into patient-level stress scores and derived encounter counts and gaps between distinct visit dates.</li><li>Applied Spearman correlation with Benjamini–Hochberg correction and cohort tests; explored age-bin-adjusted logistic models of screening and social needs by patient-portal status.</li><li>Coordinated five people through 48 hours of analysis. Built ggplot2/R Markdown reports and scripted a five-minute patient-journey presentation connecting four analyses.</li></ul><div class="project-card__footer"><div class="tag-row"><span>R</span><span>Data analysis</span><span>Team coordination</span></div><a class="project-card__action" href="./projects/datafest.html">Read about the project <span aria-hidden="true">↗</span></a></div></div>
-            </article>
-          </div>
-        </section>
-      </section>
-
-      <section class="skills wrap" id="skills" aria-labelledby="skills-title">
-        <div class="section-heading"><p class="eyebrow"><span>04</span>Toolkit</p><h2 id="skills-title"><span class="immersive-title">What I <em>work with.</em></span><span class="reading-title">Skills</span></h2></div>
-        <div class="toolkit-board">
-          <article class="toolkit-tile"><header class="toolkit-tile__heading"><span class="toolkit-tile__number" aria-hidden="true">01</span><h3>Programming</h3></header><ul class="toolkit-badges"><li><img src="./assets/images/toolkit/python.svg" alt="" loading="lazy" decoding="async"><span class="tool-label">Python</span></li><li><img src="./assets/images/toolkit/cpp.svg" alt="" loading="lazy" decoding="async"><span class="tool-label">C++</span></li><li><img src="./assets/images/toolkit/r.svg" alt="" loading="lazy" decoding="async"><span class="tool-label">R</span></li><li><img src="./assets/images/toolkit/java.svg" alt="" loading="lazy" decoding="async"><span class="tool-label">Java</span></li></ul><p class="toolkit-description">Implementation, data pipelines, and the small programs behind these projects.</p><ul class="toolkit-methods"><li>Algorithm design &amp; problem solving</li><li>Data pipelines &amp; event-driven programs</li><li>Input validation, batching &amp; masking</li></ul><a class="toolkit-evidence" href="./projects/acm-ai-poker.html"><span>In practice</span>PocketSolver <span aria-hidden="true">↗</span></a></article>
-          <article class="toolkit-tile"><header class="toolkit-tile__heading"><span class="toolkit-tile__number" aria-hidden="true">02</span><h3>Statistics &amp; data</h3></header><ul class="toolkit-badges"><li><img src="./assets/images/toolkit/numpy.svg" alt="" loading="lazy" decoding="async"><span class="tool-label">NumPy</span></li><li><img src="./assets/images/toolkit/pandas.svg" alt="" loading="lazy" decoding="async"><span class="tool-label">pandas</span></li><li><img src="./assets/images/toolkit/scipy.svg" alt="" loading="lazy" decoding="async"><span class="tool-label">SciPy</span></li><li><img src="./assets/images/toolkit/matplotlib.svg" alt="" loading="lazy" decoding="async"><span class="tool-label">Matplotlib</span></li><li><img src="./assets/images/toolkit/ggplot2.svg" alt="" loading="lazy" decoding="async"><span class="tool-label">ggplot2</span></li></ul><p class="toolkit-description">From patient-level data joins and sleep diaries to controlled Monte Carlo studies.</p><ul class="toolkit-methods"><li>dplyr, tidyr, data.table &amp; R Markdown</li><li>Spearman tests &amp; Benjamini–Hochberg correction</li><li>Regression, Wilson intervals &amp; paired bootstrap</li><li>Fixed effects &amp; cluster-robust inference</li></ul><a class="toolkit-evidence" href="./projects/nsdc-sleep.html"><span>In practice</span>When bedtime slips <span aria-hidden="true">↗</span></a></article>
-          <article class="toolkit-tile"><header class="toolkit-tile__heading"><span class="toolkit-tile__number" aria-hidden="true">03</span><h3>Machine learning</h3></header><ul class="toolkit-badges"><li><img src="./assets/images/toolkit/pytorch.svg" alt="" loading="lazy" decoding="async"><span class="tool-label">PyTorch</span></li><li><img src="./assets/images/toolkit/huggingface.svg" alt="" loading="lazy" decoding="async"><span class="tool-label">Hugging Face Transformers</span></li><li><img src="./assets/images/toolkit/sklearn.svg" alt="" loading="lazy" decoding="async"><span class="tool-label">scikit-learn</span></li></ul><p class="toolkit-description">Conditional diffusion, action scoring, match forecasting, and experiments with frozen image features.</p><ul class="toolkit-methods"><li>DDPM / DDIM &amp; conditional U-Nets</li><li>Transformer encoders &amp; candidate scoring</li><li>Grouped cross-validation &amp; baseline comparisons</li><li>Chronological validation &amp; probability scoring</li></ul><a class="toolkit-evidence" href="./projects/zisheng.html"><span>In practice</span>字生 · Zisheng <span aria-hidden="true">↗</span></a></article>
-          <article class="toolkit-tile"><header class="toolkit-tile__heading"><span class="toolkit-tile__number" aria-hidden="true">04</span><h3>Development &amp; publishing</h3></header><ul class="toolkit-badges"><li><img src="./assets/images/toolkit/git.svg" alt="" loading="lazy" decoding="async"><span class="tool-label">Git</span></li><li><img src="./assets/images/toolkit/linux.svg" alt="" loading="lazy" decoding="async"><span class="tool-label">Linux</span></li><li><img src="./assets/images/toolkit/jupyter.svg" alt="" loading="lazy" decoding="async"><span class="tool-label">Jupyter</span></li><li><img src="./assets/images/toolkit/latex.svg" alt="" loading="lazy" decoding="async"><span class="tool-label">LaTeX</span></li></ul><p class="toolkit-description">Reusable checkpoints, recorded experiments, and the website you’re reading.</p><ul class="toolkit-methods"><li>Version control &amp; experiment artifacts</li><li>HTML, CSS, JavaScript &amp; GitHub Pages</li><li>Reproducible configurations &amp; result records</li></ul><a class="toolkit-evidence" href="https://github.com/Rainnnee/rainpiao"><span>In practice</span>This website’s source <span aria-hidden="true">↗</span></a></article>
-        </div>
-        <details class="skill-group toolkit-foundations"><summary>Mathematical foundations<span aria-hidden="true">+</span></summary><div class="tag-row"><span>Applied mathematics</span><span>Linear algebra</span><span>Multivariable calculus</span><span>Differential equations</span></div></details>
-      </section>
-
-      <section class="music" id="music" aria-labelledby="music-title">
-        <div class="wrap music__inner">
-          <div class="section-heading section-heading--light">
-            <p class="eyebrow"><span>05</span>Music</p>
-            <h2 id="music-title">There’s music <em>here, too.</em></h2><p class="section-note">Two of my earlier tracks.</p>
-          </div>
-          <div class="music-grid" aria-label="Selected music tracks">
-            <article class="track-card">
-              <div class="track-card__heading"><div class="track-cover" aria-hidden="true"><span></span></div>
-                <div>
-                  <p class="track-card__eyebrow">01 / Original track</p>
-                  <h3>Breath Away</h3>
-                  <p class="track-card__genre">Melodic Dubstep</p>
-                  <p class="track-card__credit">Yufei Piao</p>
+          <article class="case case--flip" data-project-id="cs2" data-project-label="Tier 1 CS2 predictor">
+            <div class="case__figure x">
+              <a class="art" href="./projects/cs2-predictor.html" aria-label="Open the CS2 match-prediction study"><img src="./assets/images/scenes/cs2.svg" alt="" width="760" height="420" loading="lazy" decoding="async"><span class="art__badge art__badge--sky">Modeling lead</span></a>
+              <div class="probe probe--cs2" data-probe="cs2">
+                <div class="probe__row"><span id="cs2-label">Pick a forecast</span><span class="probe__hint">log loss on 1,008 validation maps, lower is better</span></div>
+                <div class="seg" role="group" aria-labelledby="cs2-label">
+                  <button type="button" data-model="coin" aria-pressed="false">Coin flip</button>
+                  <button type="button" data-model="form" aria-pressed="false">Team form</button>
+                  <button type="button" data-model="ridge" aria-pressed="true">Ridge</button>
                 </div>
+                <svg class="loss-scale" viewBox="0 0 320 70" aria-hidden="true" focusable="false" data-loss-scale></svg>
+                <p class="probe__result" data-cs2-text aria-live="polite">Ridge logistic regression, the model we selected: 0.6641 log loss and 60.62% accuracy.</p>
               </div>
-              <dl class="track-card__details"><div><dt>Tempo</dt><dd>73 <span>BPM</span></dd></div><div><dt>Key</dt><dd aria-label="B-flat major or G minor">B♭ major / G minor</dd></div></dl>
+            </div>
+            <div class="case__body">
+              <p class="meta">DataLearn team research project · Part II modeling lead · Fall 2026</p>
+              <h4><a href="./projects/cs2-predictor.html"><span class="x">Calling a pro CS2 map before it starts</span><span class="r">Pre-Match Win Prediction for Tier 1 Counter-Strike 2</span></a></h4>
+              <p class="status">Development study complete · 623-map holdout not yet scored</p>
+              <p class="x">With William, Bryan, and Ellie, I turned a pro-match archive into leakage-free, pre-series features. I led the prediction half: seven model families, chronological validation, and round-margin forecasts.</p>
+              <dl class="figures x"><div><dt>Maps in the released dataset</dt><dd>3,569</dd></div><div><dt>Ridge accuracy, validation maps</dt><dd>60.6%</dd></div><div><dt>Model families compared</dt><dd>7</dd></div></dl>
+              <ul class="cv r"><li>Led Part II modeling for a four-person DataLearn project and helped integrate a reproducible dataset of 3,569 maps and 35,690 player-map records with pre-series features and chronological splits.</li><li>Benchmarked seven model families on 1,008 forward-validation maps across 468 series; selected Ridge logistic regression at 60.62% accuracy and 0.6641 log loss, against 0.6931 for a 50% forecast and 0.6691 for team form alone.</li><li>Built an overtime-aware round-margin model that reduced CRPS from 3.481 to 3.366 and raised the four-round-window hit rate from 33.4% to 37.6% against pooled history.</li></ul>
+              <p class="tags">Python · Logistic regression · Time-series validation · Calibration</p>
+              <a class="more" href="./projects/cs2-predictor.html">Read the study</a>
+            </div>
+          </article>
+        </section>
+
+        <!-- ML -->
+        <section class="group group--blue" id="machine-learning" aria-labelledby="ml-title">
+          <header class="group__head"><h3 id="ml-title">ML projects</h3><p class="x">Working models. Both of them run right here.</p></header>
+
+          <article class="case case--demo" data-project-id="zisheng" data-project-label="字生 · Zisheng">
+            <div class="case__figure x">
+              <div class="demo-frame" data-demo-inline data-demo-src="./demos/zisheng/" data-demo-title="Try 字生: interactive Chinese character diffusion">
+                <a class="art" href="./projects/zisheng.html" aria-label="Open the Zisheng project"><img src="./assets/images/scenes/zisheng.svg" alt="" width="760" height="420" loading="lazy" decoding="async"><span class="art__badge art__badge--sky">Live demo</span></a>
+                <button class="button button--pink demo-frame__start" type="button" data-demo-start>Try 字生 here</button>
+              </div>
+            </div>
+            <div class="case__body">
+              <p class="meta">字生 · Zìshēng · STATS 100A Honors · October 2026 to now</p>
+              <h4><a href="./projects/zisheng.html"><span class="x">Watching noise turn into a character</span><span class="r">Class-Conditional Character Diffusion (字生)</span></a></h4>
+              <p class="status">Working pilot · interactive demo</p>
+              <p class="x">I trained a small conditional U-Net on 3,072 rendered glyphs. Pick a character and watch the reverse process run in your browser. Nothing downloads until you press Generate.</p>
+              <ul class="cv r"><li>Implemented a class-conditional DDPM in PyTorch, using learned character embeddings and sinusoidal timestep embeddings; trained on 3,072 synthetic 48 × 48 glyphs across 12 labels and two font families.</li><li>Used AdamW and EMA weights; built a seeded, checkpoint-backed sampler exposing 101 states of the original 1,000-step reverse chain. The website runs the same weights in-browser, with the original DDPM update and an optional faster DDIM sampler.</li></ul>
+              <p class="aside x">The demo runs the same 880,385-parameter U-Net I trained, exported to ONNX, with the original 1,000-step DDPM chain by default. It’s a 12-character pilot of printed glyphs; some samples come out malformed, and I haven’t measured recognition accuracy yet.</p>
+              <p class="tags">PyTorch · Diffusion models · ONNX in the browser</p>
+              <a class="more" href="./projects/zisheng.html">Explore the project</a>
+            </div>
+          </article>
+
+          <article class="case case--flip" data-project-id="poker" data-project-label="ACM AI Poker">
+            <div class="case__figure x">
+              <div class="demo-frame" data-demo-inline data-demo-src="https://nmokey-poker-decision-model-deploystreamlitapp-codexdepl-dhuhge.streamlit.app/?embed=true&amp;embed_options=light_theme" data-demo-external="https://nmokey-poker-decision-model-deploystreamlitapp-codexdepl-dhuhge.streamlit.app/" data-demo-title="PocketSolver: live held-out hand comparison" data-demo-height="820">
+                <a class="art" href="./projects/acm-ai-poker.html" aria-label="Open the ACM AI poker project"><img src="./assets/images/scenes/poker.svg" alt="" width="760" height="420" loading="lazy" decoding="async"><span class="art__badge art__badge--sky">Live demo</span><img class="art__mark" src="./assets/images/acm-ai-logo.png" alt="" loading="lazy" decoding="async"></a>
+                <button class="button button--pink demo-frame__start" type="button" data-demo-start>Try PocketSolver here</button>
+              </div>
+            </div>
+            <div class="case__body">
+              <p class="meta">ACM AI at UCLA · PocketSolver · Fall 2026 to now</p>
+              <h4><a href="./projects/acm-ai-poker.html"><span class="x">Scoring the available poker actions</span><span class="r">Poker Decision Modeling</span></a></h4>
+              <p class="x">A MiniLM-based action scorer, plus model-engine integration for PocketSolver. My part covers candidate scoring, data audits, and scenario-grouped evaluation.</p>
+              <ul class="cv r"><li>Implemented a PyTorch decision model with a 33M-parameter MiniLM encoder, candidate-token pooling, masking, and a shared head to score variable action menus in one batched forward pass.</li><li>Audited 563,200 PokerBench source records and evaluated a 10,000-example development pool with scenario-grouped five-fold cross-validation. MiniLM achieved 65.2% exact-action accuracy and 28.8% lower log loss than a linear baseline; the baseline had higher action accuracy.</li><li>Contributed to the team’s model-engine wrapper, comparing local-model and hosted-LLM probabilities and response times through a common interface.</li></ul>
+              <p class="aside x">The demo is the team’s live PocketSolver app, hosted on Streamlit from the team repository. It compares model choices on 256 held-out hands and reveals the reference action after each prediction. If it has been idle, it can take a minute to wake up.</p>
+              <p class="tags">Transformers · PyTorch · Probability</p>
+              <a class="more" href="./projects/acm-ai-poker.html">Read about it</a>
+              <a class="more more--quiet x" href="https://www.nmokey.com/poker/writeup/" target="_blank" rel="noopener noreferrer">Team writeup</a>
+            </div>
+          </article>
+        </section>
+
+        <!-- Research -->
+        <section class="group group--sky" id="research" aria-labelledby="research-title">
+          <header class="group__head"><h3 id="research-title">Research</h3><p class="x">Formal studies with BruinML.</p></header>
+          <div class="pair">
+            <article class="entry" data-project-id="rollouts" data-project-label="Rollouts Needed to Rank">
+              <a class="art x" href="./projects/rollouts-to-rank.html" aria-label="Open the demonstration-ranking research"><img src="./assets/images/scenes/rollouts.svg" alt="" width="760" height="420" loading="lazy" decoding="async"><img class="art__mark" src="./assets/images/bruinml-logo.jpg" alt="" loading="lazy" decoding="async"></a>
+              <p class="meta">BruinML · Research · Fall 2026 to now</p>
+              <h4><a href="./projects/rollouts-to-rank.html"><span class="x">How many rollouts make a ranking reliable?</span><span class="r">Sample Complexity of Demonstration Influence Ranking</span></a></h4>
+              <p class="status">Ongoing · learning theory and robotics</p>
+              <p>Studying how many evaluation rollouts are needed to identify the most useful robot demonstrations, and how estimator variance affects confidence in that ranking.</p>
+              <p class="tags">Imitation learning · Influence functions · Statistical estimation</p>
+              <a class="more" href="./projects/rollouts-to-rank.html">About the research</a>
+            </article>
+            <article class="entry" data-project-id="bruinml" data-project-label="BruinML">
+              <a class="art x" href="./projects/bruinml.html" aria-label="Open the CLIP detection research"><img src="./assets/images/scenes/bruinml.svg" alt="" width="760" height="420" loading="lazy" decoding="async"><img class="art__mark" src="./assets/images/bruinml-logo.jpg" alt="" loading="lazy" decoding="async"></a>
+              <p class="meta">BruinML · Research · July to October 2026</p>
+              <h4><a href="./projects/bruinml.html"><span class="x">Finding unfamiliar regions in images</span><span class="r">CLIP-Based Out-of-Distribution Detection</span></a></h4>
+              <p class="status">Completed · ALT 2027 submission under review</p>
+              <div class="probe probe--clip x" data-probe="clip">
+                <div class="seg" role="group" aria-label="Scan type">
+                  <button type="button" data-scan="plain" aria-pressed="false">Plain scan</button>
+                  <button type="button" data-scan="clipped" aria-pressed="true">Clipped scan</button>
+                </div>
+                <div class="meter" aria-hidden="true"><span data-power-bar style="--v:97.7%"></span></div>
+                <p class="probe__result" data-clip-text aria-live="polite">Detection power 97.7% with my clipped scan.</p>
+                <p class="probe__note">One simulated Gaussian-mixture setting at a 5% false-positive target, not a general accuracy score.</p>
+              </div>
+              <ul class="cv r"><li>Designed three Python Monte Carlo studies, including a 225-configuration sweep of noise distributions, object geometry, and signal strength.</li><li>Implemented a clipped spatial scan that raised simulated detection power from 19.9% to 97.7% in one Gaussian-mixture setting at a 5% false-positive target.</li><li>Used separate fitting, calibration, and evaluation samples; examined uncertainty with Wilson intervals and paired bootstrap comparisons, and produced three manuscript figures. The manuscript was submitted to ALT 2027.</li></ul>
+              <p class="tags">Python · Computer vision · Statistical detection</p>
+              <a class="more" href="./projects/bruinml.html">Read about it</a>
+            </article>
+          </div>
+        </section>
+
+        <!-- Software -->
+        <section class="group group--navy" id="software" aria-labelledby="software-title">
+          <header class="group__head"><h3 id="software-title">Software projects</h3><p class="x">Workflows and systems.</p></header>
+          <div class="pair">
+            <article class="entry" data-project-id="pusheng" data-project-label="Pusheng">
+              <a class="art x" href="./projects/pusheng.html" aria-label="Open the Pusheng PDF-to-MIDI project"><img src="./assets/images/scenes/pusheng.svg" alt="" width="760" height="420" loading="lazy" decoding="async"></a>
+              <p class="meta">谱生 · Pusheng · Independent project · Ongoing</p>
+              <h4><a href="./projects/pusheng.html"><span class="x">Turning sheet music into MIDI</span><span class="r">PDF-to-MIDI Conversion (Pusheng)</span></a></h4>
+              <p class="status">In development · recognition and evaluation</p>
+              <p class="x">I’m evaluating recognition engines and note-level errors before building the interface musicians will use to review a score.</p>
+              <ul class="cv r"><li>Developing a PDF-to-MIDI and MusicXML workflow, beginning with recognition-engine evaluation and note-level error analysis.</li><li>The musician-facing score review interface is still in development; the repository is not public yet.</li></ul>
+              <p class="tags">Python · Optical music recognition · MusicXML and MIDI</p>
+              <a class="more" href="./projects/pusheng.html">Read about it</a>
+            </article>
+            <article class="entry" data-project-id="lidar" data-project-label="LiDAR traffic">
+              <a class="art x" href="./projects/lidar-traffic.html" aria-label="Open the LiDAR traffic project"><span class="lidar-scene" role="img" aria-label="A car driving past a roadside LiDAR sensor, shown as a point cloud inside a 3D tracking box"><canvas data-lidar-car aria-hidden="true"></canvas></span><img class="art__mark art__mark--wide" src="./assets/images/seyond-logo.png" alt="" loading="lazy" decoding="async"></a>
+              <p class="meta">Independent project · The Pennington School · 2025</p>
+              <h4><a href="./projects/lidar-traffic.html"><span class="x">From point clouds to passing cars</span><span class="r">LiDAR Traffic-Monitoring System</span></a></h4>
+              <p>A C++ pipeline that groups LiDAR points into vehicles, tracks them across frames, and estimates traffic speed.</p>
+              <p class="tags">C++ · 3D breadth-first search · Object tracking</p>
+              <a class="more" href="./projects/lidar-traffic.html">Read about it</a>
+            </article>
+          </div>
+        </section>
+
+        <!-- Competitions -->
+        <section class="group group--ring" id="competitions" aria-labelledby="comp-title">
+          <header class="group__head"><h3 id="comp-title">Competitions &amp; distinctions</h3><p class="x">Events, with their own clocks.</p></header>
+          <div class="trio">
+            <article class="entry entry--small" data-project-id="usaco" data-project-label="USACO Gold">
+              <a class="art art--brand x" href="./projects/usaco.html" aria-label="Open the USACO Gold achievement"><span class="brand brand--usaco" role="img" aria-label="USA Computing Olympiad"><img src="./assets/images/marks/usaco-official.png" alt="" decoding="async"></span></a>
+              <p class="meta">USA Computing Olympiad · 2023</p>
+              <h4><a href="./projects/usaco.html">USACO Gold Division</a></h4>
+              <p>Reached the Gold Division of the USA Computing Olympiad in 2023.</p>
+              <p class="tags">Algorithms · Problem solving</p>
+            </article>
+            <article class="entry entry--small" data-project-id="trading" data-project-label="IMC Prosperity 4">
+              <a class="art art--brand x" href="./projects/prosperity4.html" aria-label="Open the Prosperity trading project"><span class="brand brand--imc" role="img" aria-label="IMC Prosperity 4, a global trading challenge"><img src="./assets/images/prosperity4-official.png" alt="" decoding="async"></span></a>
+              <p class="meta">IMC Prosperity 4 · Spring 2026</p>
+              <h4><a href="./projects/prosperity4.html"><span class="x">Building a trading strategy</span><span class="r">Algorithmic Trading Strategies</span></a></h4>
+              <p class="x">Five rounds of trading bots: rolling regression, inventory-aware quotes, options, and basket spreads, across 20+ backtest variants. Top 16% qualifier.</p>
+              <ul class="cv r"><li>Built event-driven Python strategies with per-product modules, persistent JSON state, rolling OLS/EMA and z-score signals, and inventory-skewed quotes.</li><li>Extended the bot with Black–Scholes valuation, cross-strike volatility fitting, decaying counterparty-flow signals, and rolling pair/basket spreads.</li><li>Compared fill costs, inventory paths, and product-level PnL across 20+ backtest variants. Qualified in the top 16% on a four-person team and completed all five rounds.</li></ul>
+              <p class="tags">Python · Backtesting · Risk controls</p>
+            </article>
+            <article class="entry entry--small" data-project-id="datafest" data-project-label="ASA DataFest">
+              <a class="art art--brand x" href="./projects/datafest.html" aria-label="Open the DataFest analysis project"><span class="brand brand--datafest" role="img" aria-label="ASA DataFest"><span class="brand__dots"></span><img src="./assets/images/datafest-logo.png" alt="" decoding="async"></span></a>
+              <p class="meta">ASA DataFest at UCLA · May 2026</p>
+              <h4><a href="./projects/datafest.html"><span class="x">A dataset, five people, 48 hours</span><span class="r">Healthcare Data Analysis</span></a></h4>
+              <p class="x">I coordinated a five-person team and worked on the patient-level stress analysis, from joining records to a five-minute presentation.</p>
+              <ul class="cv r"><li>Joined survey, demographic, and encounter tables in R; aggregated repeated questionnaires into patient-level stress scores and derived encounter counts and gaps between distinct visit dates.</li><li>Applied Spearman correlation with Benjamini–Hochberg correction and cohort tests; explored age-bin-adjusted logistic models of screening and social needs by patient-portal status.</li><li>Coordinated five people through 48 hours of analysis. Built ggplot2/R Markdown reports and scripted a five-minute patient-journey presentation connecting four analyses.</li></ul>
+              <p class="tags">R · Data analysis · Team coordination</p>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <div class="study">
+        <section class="education" id="education" aria-labelledby="education-title">
+          <header class="section-head section-head--small"><h2 id="education-title">Education</h2></header>
+          <article class="school">
+            <svg class="school__logo x" viewBox="350 185 840 430" aria-hidden="true" focusable="false"><defs><filter id="ucla-paper" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -1 -1 -1 0 3"/></filter></defs><image href="./assets/images/ucla-script-wordmark.png" width="1536" height="800" filter="url(#ucla-paper)"/></svg>
+            <h3>University of California, Los Angeles</h3>
+            <p class="school__when">2025 to 2028 · expected June 2028</p>
+            <p class="school__degree">B.S. Statistics and Data Science<br>B.S. Applied Mathematics</p>
+            <p>Specialization in Computing · GPA 3.983 / 4.00<br>College Honors Program · Dean’s Honors List, Winter and Spring 2026</p>
+            <details class="coursework"><summary>Selected coursework</summary><p>Data Mining, Probability, Regression Analysis, Experimental Design, R Programming, C++ Programming, Linear Algebra, Discrete Structures, Multivariable Calculus, and Differential Equations.</p></details>
+          </article>
+          <p class="school school--earlier"><strong>The Pennington School</strong> <span>2022 to 2025</span></p>
+        </section>
+
+        <section class="toolkit" id="toolkit" aria-labelledby="toolkit-title"><span class="anchor-alias" id="skills" aria-hidden="true"></span>
+          <header class="section-head section-head--small"><h2 id="toolkit-title"><span class="x">Toolkit</span><span class="r">Skills</span></h2></header>
+          <div class="tools">
+            <div class="tool">
+              <h3>Programming</h3>
+              <p class="tool__names">Python, C++, R, Java</p>
+              <p class="tool__methods">Algorithm design, data pipelines, event-driven programs, input validation, batching and masking.</p>
+              <a class="tool__proof x" href="./projects/acm-ai-poker.html">Seen in PocketSolver</a>
+            </div>
+            <div class="tool">
+              <h3>Statistics &amp; data</h3>
+              <p class="tool__names">NumPy, pandas, SciPy, Matplotlib, ggplot2, dplyr, tidyr, data.table, R Markdown</p>
+              <p class="tool__methods">Fixed effects and cluster-robust inference, regression, Spearman tests with Benjamini–Hochberg correction, Wilson intervals, paired bootstrap.</p>
+              <a class="tool__proof x" href="./projects/nsdc-sleep.html">Seen in When bedtime slips</a>
+            </div>
+            <div class="tool">
+              <h3>Machine learning</h3>
+              <p class="tool__names">PyTorch, Hugging Face Transformers, scikit-learn</p>
+              <p class="tool__methods">DDPM and DDIM with conditional U-Nets, transformer encoders for candidate scoring, grouped and chronological validation, probability scoring.</p>
+              <a class="tool__proof x" href="./projects/zisheng.html">Seen in 字生</a>
+            </div>
+            <div class="tool">
+              <h3>Development &amp; publishing</h3>
+              <p class="tool__names">Git, Linux, Jupyter, LaTeX, HTML, CSS, JavaScript</p>
+              <p class="tool__methods">Version control and experiment artifacts, reproducible configurations, GitHub Pages.</p>
+              <a class="tool__proof x" href="https://github.com/Rainnnee/rainpiao">Seen in this website’s source</a>
+            </div>
+          </div>
+          <p class="tool__foundations">Mathematical foundations: linear algebra, multivariable calculus, differential equations, probability.</p>
+        </section>
+      </div>
+
+      <section class="music x" id="music" aria-labelledby="music-title">
+        <div class="music__inner">
+          <header class="section-head section-head--light"><h2 id="music-title">There’s music here, too</h2><p class="section-head__note">Two of my earlier tracks, credited to Yufei Piao.</p></header>
+          <div class="tracks">
+            <article class="track">
+              <div class="track__cover" aria-hidden="true"></div>
+              <div class="track__info"><h3>Breath Away</h3><p>Melodic dubstep · 73 BPM · <span aria-label="B-flat major or G minor">B♭ major / G minor</span></p></div>
               <div class="track-player" data-track-player data-track-name="Breath Away" data-duration="280">
                 <button class="track-player__play" type="button" aria-label="Play Breath Away" aria-pressed="false" hidden><span aria-hidden="true"></span></button>
                 <input class="track-waveform" data-waveform="breath-away" type="range" min="0" max="280" step="0.1" value="0" aria-label="Seek through Breath Away" aria-valuetext="0:00 of 4:40" hidden>
-                <div class="track-player__time" aria-hidden="true" hidden><time class="track-player__current" datetime="PT0S">0:00</time><span>/</span><time datetime="PT4M40S">4:40</time></div>
-                <audio controls preload="none" aria-label="Play Breath Away by Yufei Piao">
-                  <source src="./assets/audio/breath-away.m4a" type="audio/mp4">
-                  Your browser does not support in-page audio playback.
-                </audio>
+                <div class="track-player__time" aria-hidden="true" hidden><time class="track-player__current" datetime="PT0S">0:00</time><time datetime="PT4M40S">4:40</time></div>
+                <audio controls preload="none" aria-label="Play Breath Away by Yufei Piao"><source src="./assets/audio/breath-away.m4a" type="audio/mp4">Your browser does not support in-page audio playback.</audio>
                 <span class="track-player__status" role="status" aria-live="polite" hidden></span>
               </div>
             </article>
-            <article class="track-card">
-              <div class="track-card__heading"><div class="track-cover track-cover--camelia" aria-hidden="true"><span></span></div>
-                <div>
-                  <p class="track-card__eyebrow">02 / Original track</p>
-                  <h3>Camelia Overdose</h3>
-                  <p class="track-card__genre">UK Hardcore</p>
-                  <p class="track-card__credit">Yufei Piao</p>
-                </div>
-              </div>
-              <dl class="track-card__details"><div><dt>Tempo</dt><dd>235 <span>BPM</span></dd></div><div><dt>Key</dt><dd aria-label="C minor or E-flat major">C minor / E♭ major</dd></div></dl>
+            <article class="track">
+              <div class="track__cover track__cover--camelia" aria-hidden="true"></div>
+              <div class="track__info"><h3>Camelia Overdose</h3><p>UK hardcore · 235 BPM · <span aria-label="C minor or E-flat major">C minor / E♭ major</span></p></div>
               <div class="track-player" data-track-player data-track-name="Camelia Overdose" data-duration="159.12">
                 <button class="track-player__play" type="button" aria-label="Play Camelia Overdose" aria-pressed="false" hidden><span aria-hidden="true"></span></button>
                 <input class="track-waveform" data-waveform="camelia-overdose" type="range" min="0" max="159.12" step="0.1" value="0" aria-label="Seek through Camelia Overdose" aria-valuetext="0:00 of 2:39" hidden>
-                <div class="track-player__time" aria-hidden="true" hidden><time class="track-player__current" datetime="PT0S">0:00</time><span>/</span><time datetime="PT2M39S">2:39</time></div>
-                <audio controls preload="none" aria-label="Play Camelia Overdose">
-                  <source src="./assets/audio/camelia-overdose.m4a" type="audio/mp4">
-                  Your browser does not support in-page audio playback.
-                </audio>
+                <div class="track-player__time" aria-hidden="true" hidden><time class="track-player__current" datetime="PT0S">0:00</time><time datetime="PT2M39S">2:39</time></div>
+                <audio controls preload="none" aria-label="Play Camelia Overdose by Yufei Piao"><source src="./assets/audio/camelia-overdose.m4a" type="audio/mp4">Your browser does not support in-page audio playback.</audio>
                 <span class="track-player__status" role="status" aria-live="polite" hidden></span>
               </div>
             </article>
@@ -275,73 +408,68 @@
         </div>
       </section>
 
-      <section class="interests wrap" id="interests" aria-labelledby="interests-title">
-        <div class="section-heading">
-          <p class="eyebrow"><span>06</span>Outside class</p>
-          <h2 id="interests-title">The rest of <em>the week.</em></h2>
-        </div>
-        <div class="interest-board" aria-label="Interests beyond coursework">
-          <article class="interest-card interest-card--theatre">
-            <span class="interest-card__symbol" aria-hidden="true"><img src="./assets/images/cfan-theatre-logo.jpg" alt="" width="100" height="100" loading="lazy" decoding="async"></span>
-            <h3>CFan Theatre</h3>
-            <p class="interest-card__eyebrow">Stage credits · Fall 2025–Fall 2026</p>
-            <ul class="interest-card__credits" aria-label="CFan productions and roles">
-              <li><span><span lang="zh">《井底天空》</span></span><span>毕宁</span></li>
-              <li><span><span lang="zh">《安可》</span><small>Winter skit</small></span><span>G</span></li>
-              <li><span><span lang="zh">《墙》</span><small>The Wall</small></span><span>No. 7</span></li>
-              <li><span><span lang="zh">《生死客》</span><small>Fall play</small></span><span>Kline</span></li>
-            </ul>
-            <p class="interest-card__note">Alongside acting, I worked on sound and wrote nine original cues for 《墙》. I also compose for 《生死客》.</p>
-            <a href="https://www.instagram.com/cfanucla/" target="_blank" rel="noopener noreferrer">CFan Theatre <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="interest-card interest-card--soula"><svg class="soula-staff" viewBox="0 0 480 130" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1" opacity=".4"><path d="M0 35H480M0 50H480M0 65H480M0 80H480M0 95H480"/></g><g fill="currentColor"><ellipse cx="95" cy="80" rx="8" ry="5" transform="rotate(-18 95 80)"/><ellipse cx="151" cy="65" rx="8" ry="5" transform="rotate(-18 151 65)"/><ellipse cx="224" cy="72" rx="8" ry="5" transform="rotate(-18 224 72)"/><ellipse cx="300" cy="57" rx="8" ry="5" transform="rotate(-18 300 57)"/><ellipse cx="356" cy="80" rx="8" ry="5" transform="rotate(-18 356 80)"/><path d="m102 30 56-15v7l-56 15zm205-22 56 23v7l-56-23z"/></g><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M102 80V30m56 35V15m73 57V20m76 37V8m56 72V31" stroke-linecap="round"/></g></svg>
-            <span class="interest-card__symbol" aria-hidden="true"><img src="./assets/images/soula-logo.jpg" alt="" width="100" height="100" loading="lazy" decoding="async"></span>
-            <h3>SouLA A Cappella</h3>
-            <p>I’m on vocal percussion and tenor. I’ve also arranged for our media projects and worked on recording, mixing, and video.</p>
-            <a href="https://www.instagram.com/soulaacappella/" target="_blank" rel="noopener noreferrer">SouLA <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="interest-card interest-card--running">
-            <div class="interest-card__running-copy">
-              <span class="interest-card__symbol interest-card__symbol--glyph" aria-hidden="true">
-                <svg viewBox="0 0 48 48" focusable="false"><circle cx="31" cy="8" r="4" fill="currentColor"/><path d="m21 17 8-3 6 7 6 2M21 17l-4 9 8 5 4-8m-4 8-8 8m8-8 8 8m-20-17-5 8m23-10 2 8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"/></svg>
-              </span>
-              <h3>Running</h3>
-              <p class="interest-card__running-route">Jersey City Half Marathon</p>
-              <dl class="running-stats">
-                <div><dt>Distance</dt><dd>21.25 km</dd></div>
-                <div><dt>Workout time</dt><dd>1:46:48</dd></div>
-                <div><dt>Avg. pace</dt><dd>5′02″ / km</dd></div>
-              </dl>
+      <section class="life" id="life" aria-labelledby="life-title"><span class="anchor-alias" id="interests" aria-hidden="true"></span>
+        <header class="section-head"><h2 id="life-title"><span class="x">The rest of the week</span><span class="r">Outside class</span></h2></header>
+        <p class="life__plain r">Acting and sound with CFan Theatre (four productions; nine original cues for 《墙》); vocal percussion and tenor with SouLA A Cappella; music production; half-marathon running; chess (about 1,755 blitz on Lichess).</p>
+        <div class="tiles x">
+          <article class="tile tile--wide">
+            <img class="tile__art" src="./assets/images/scenes/theatre.svg" alt="" width="480" height="260" loading="lazy" decoding="async">
+            <div class="tile__body">
+              <h3><img src="./assets/images/cfan-theatre-logo.jpg" alt="" width="28" height="28" loading="lazy">CFan Theatre</h3>
+              <p class="tile__sub">Acting and sound, Fall 2025 to Fall 2026</p>
+              <ul class="credits" aria-label="CFan productions and roles">
+                <li><span lang="zh">《井底天空》</span><span>毕宁</span></li>
+                <li><span><span lang="zh">《安可》</span> winter skit</span><span>G</span></li>
+                <li><span><span lang="zh">《墙》</span> The Wall</span><span>No. 7</span></li>
+                <li><span><span lang="zh">《生死客》</span> fall play</span><span>Kline</span></li>
+              </ul>
+              <p>I also worked on sound and wrote nine original cues for 《墙》, and I’m composing for 《生死客》.</p>
+              <a class="more" href="https://www.instagram.com/cfanucla/" target="_blank" rel="noopener noreferrer">CFan on Instagram</a>
             </div>
-            <a class="running-preview" href="./assets/images/jersey-city-run-record.jpg" target="_blank" rel="noopener" aria-label="View my full Jersey City run record">
-              <img src="./assets/images/jersey-city-run-record.jpg" alt="Apple Fitness summary for an outdoor Jersey City run: 21.25 kilometers, 1 hour 46 minutes 48 seconds of workout time, and an average pace of 5 minutes 2 seconds per kilometer." width="1080" height="2341" loading="lazy" decoding="async">
-              <span class="running-preview__caption">View run record ↗</span>
-            </a>
           </article>
-          <article class="interest-card interest-card--gaming">
-            <span class="interest-card__symbol interest-card__symbol--valorant" aria-hidden="true"><img src="./assets/images/valorant-logomark-red.png" alt="" width="4000" height="2251" loading="lazy" decoding="async"></span>
-            <h3>VALORANT</h3>
-            <dl class="interest-card__stats">
-              <div><dt>Current rank</dt><dd><img class="interest-card__rank-badge" src="./assets/images/valorant-rank-platinum-3.png" alt="" width="256" height="256" loading="lazy" decoding="async"><span>Platinum 3</span></dd></div>
-              <div><dt>Peak rank</dt><dd><img class="interest-card__rank-badge" src="./assets/images/valorant-rank-diamond-2.png" alt="" width="256" height="256" loading="lazy" decoding="async"><span>Diamond 2</span></dd></div>
-            </dl><p class="rank-updated">Last updated October 2026</p>
+          <article class="tile">
+            <img class="tile__art" src="./assets/images/scenes/soula.svg" alt="" width="480" height="260" loading="lazy" decoding="async">
+            <div class="tile__body">
+              <h3><img src="./assets/images/soula-logo.jpg" alt="" width="28" height="28" loading="lazy">SouLA A Cappella</h3>
+              <p>Vocal percussion and tenor. I’ve also arranged for our media projects and worked on recording, mixing, and video.</p>
+              <a class="more" href="https://www.instagram.com/soulaacappella/" target="_blank" rel="noopener noreferrer">SouLA on Instagram</a>
+            </div>
           </article>
-          <article class="interest-card interest-card--chess">
-            <span class="interest-card__symbol" aria-hidden="true"><img src="./assets/images/lichess-favicon-128.png" alt="" width="128" height="128" loading="lazy" decoding="async"></span>
-            <h3>Chess</h3>
-            <p class="chess-rating" aria-label="Approximate Lichess blitz rating 1755">~1,755</p><p class="chess-caption">Blitz on Lichess.</p>
-            <a href="https://lichess.org/" target="_blank" rel="noopener noreferrer">Lichess <span aria-hidden="true">↗</span></a>
+          <article class="tile">
+            <img class="tile__art" src="./assets/images/scenes/running.svg" alt="" width="480" height="260" loading="lazy" decoding="async">
+            <div class="tile__body">
+              <h3>Running</h3>
+              <p class="tile__sub">Jersey City Half Marathon</p>
+              <dl class="mini-stats"><div><dt>Distance</dt><dd>21.25 km</dd></div><div><dt>Time</dt><dd>1:46:48</dd></div><div><dt>Pace</dt><dd>5′02″/km</dd></div></dl>
+              <a class="more" href="./assets/images/jersey-city-run-record.jpg" target="_blank" rel="noopener">See the run record</a>
+            </div>
+          </article>
+          <article class="tile">
+            <img class="tile__art" src="./assets/images/scenes/ranks.svg" alt="" width="480" height="260" loading="lazy" decoding="async">
+            <div class="tile__body">
+              <h3><img src="./assets/images/valorant-logomark-red.png" alt="" width="28" height="16" loading="lazy" class="tile__wide-icon">VALORANT</h3>
+              <dl class="ranks"><div><dt>Current</dt><dd><img src="./assets/images/valorant-rank-diamond-2.png" alt="" width="36" height="36" loading="lazy">Diamond 2</dd></div><div><dt>Peak</dt><dd><img src="./assets/images/valorant-rank-diamond-2.png" alt="" width="36" height="36" loading="lazy">Diamond 2</dd></div></dl>
+              <p class="tile__sub">Last updated December 2026</p>
+            </div>
+          </article>
+          <article class="tile">
+            <img class="tile__art" src="./assets/images/scenes/chess.svg" alt="" width="480" height="260" loading="lazy" decoding="async">
+            <div class="tile__body">
+              <h3><img src="./assets/images/lichess-favicon-128.png" alt="" width="28" height="28" loading="lazy">Chess</h3>
+              <p><span class="big-number" aria-label="Approximate Lichess blitz rating 1755">~1,755</span> blitz on Lichess</p>
+              <a class="more" href="https://lichess.org/" target="_blank" rel="noopener noreferrer">Lichess</a>
+            </div>
           </article>
         </div>
       </section>
     </main>
 
-    <footer class="outro" aria-labelledby="outro-title">
-      <div class="outro__inner wrap">
-        <p class="eyebrow"><span>07</span>Elsewhere</p>
-        <h2 id="outro-title">See you <em>around.</em></h2>
-        <div class="outro__links" aria-label="Find Rain Piao elsewhere"><a href="https://github.com/Rainnnee">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/its-rain-piao-yay/">LinkedIn <span aria-hidden="true">↗</span></a></div>
-        <div class="outro__colophon"><p class="outro__name">Rain Piao · Los Angeles</p><p class="site-footer__credit">Visually inspired by <a href="https://x.com/wacca005">wacca_わっか</a>’s cover art for <a href="https://music.apple.com/us/album/piano-sessions-reflections/1700905900"><em>Piano Sessions: Reflections</em></a> (Xeuphoria × OneChilledPanda).</p></div>
+    <footer class="dawn" aria-labelledby="dawn-title">
+      <svg class="dawn__sky x" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><circle cx="1180" cy="330" r="90" fill="#fffdfb" fill-opacity=".9"/><circle cx="1180" cy="330" r="150" fill="#fffdfb" fill-opacity=".25"/><path d="M-20 330C300 300 520 345 800 318S1180 270 1460 300" fill="none" stroke="#efacd0" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 12"/></svg>
+      <div class="dawn__inner">
+        <h2 id="dawn-title"><span class="x">See you around</span><span class="r">Links</span></h2>
+        <p class="dawn__links"><a href="https://github.com/Rainnnee">GitHub</a><a href="https://www.linkedin.com/in/its-rain-piao-yay/">LinkedIn</a><a href="https://github.com/Rainnnee/rainpiao">This site’s source</a></p>
+        <p class="dawn__credit">Rain Piao · Los Angeles. Drawings are made for this site and don’t plot real data.</p>
       </div>
     </footer>
 

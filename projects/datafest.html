@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#d8edfa">
+    <meta name="theme-color" content="#f2f7fb">
     <meta name="description" content="Rain Piao coordinated a five-person team working with de-identified patient data at ASA DataFest.">
     <title>A dataset, five people, 48 hours — Rain Piao</title>
     <script>
@@ -14,24 +14,54 @@
         document.documentElement.dataset.mode = "animated";
       }
     </script>
+    <script>
+      /* Day or night: ?sky= in the URL, then the visitor's saved choice, then the local clock (06:00–17:59 is day). */
+      (function () {
+        var root = document.documentElement;
+        var asked = new URLSearchParams(location.search).get("sky");
+        var hour = new Date().getHours();
+        var saved = null;
+        try { saved = localStorage.getItem("rainpiao-sky"); } catch (e) {}
+        var sky = asked === "day" || asked === "night" ? asked : saved === "day" || saved === "night" ? saved : (hour >= 6 && hour < 18 ? "day" : "night");
+        root.dataset.sky = sky;
+        /* Drawings move unless the visitor turns Motion off (saved as rainpiao-motion); then still copies load. */
+        var still = false;
+        try { still = localStorage.getItem("rainpiao-motion") === "off"; } catch (e) {}
+        root.dataset.motion = still ? "off" : "on";
+        var folder = (sky === "day" ? "day/" : "") + (still ? "still/" : "");
+        if (!folder) return;
+        var swap = function (img) {
+          var src = img.getAttribute("src") || "";
+          if (/scenes\/[\w-]+\.svg/.test(src)) img.setAttribute("src", src.replace(/scenes\/([\w-]+)\.svg/, "scenes/" + folder + "$1.svg"));
+        };
+        new MutationObserver(function (records) {
+          records.forEach(function (record) {
+            record.addedNodes.forEach(function (node) {
+              if (node.nodeType !== 1) return;
+              if (node.tagName === "IMG") swap(node);
+              else node.querySelectorAll('img[src*="scenes/"]').forEach(swap);
+            });
+          });
+        }).observe(root, { childList: true, subtree: true });
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@300..700&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
-    <link rel="stylesheet" href="../assets/styles/site.css?v=20261206-1">
-    <script type="module" src="../assets/scripts/project-detail.js?v=20261109-1"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&amp;family=Hanken+Grotesk:wght@400..700&amp;display=swap">
+    <link rel="stylesheet" href="../assets/styles/site.css?v=20261206-b1">
+    <script type="module" src="../assets/scripts/project-detail.js?v=20261206-b1"></script>
   </head>
   <body class="project-page" data-mode="animated">
     <script>document.body.dataset.mode = document.documentElement.dataset.mode || "animated";</script>
     <header class="project-detail-nav">
       <a class="project-detail-nav__back" href="../index.html#competitions">← Back to Competitions</a>
       <a class="project-detail-nav__name" href="../index.html" aria-label="Rain Piao">ℝain ℙiao</a>
-      <button class="mode-toggle" type="button" role="switch" aria-checked="false" aria-label="Switch to Reading mode" hidden>
-        <span class="mode-toggle__option mode-toggle__option--immersive">Immersive</span>
-        <span class="mode-toggle__track" aria-hidden="true"><span class="mode-toggle__thumb"></span></span>
-        <span class="mode-toggle__option mode-toggle__option--reading">Reading</span>
-      </button>
+      <div class="mode-switch" role="group" aria-label="Page style" hidden>
+        <button type="button" data-set-mode="animated" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.2a6 6 0 1 0 3.3 9.6 5 5 0 0 1-3.3-9.6z" fill="currentColor"/></svg>Explore</button>
+        <button type="button" data-set-mode="accessible" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h10v11H3z M5.5 5.5h5M5.5 8h5M5.5 10.5h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Reading</button>
+      </div>
     </header>
-    <main class="project-detail content-width"><article><figure class="project-detail__art"><img src="../assets/images/concepts/datafest.svg" alt="Patient-data records organized into charts for healthcare analysis." width="760" height="420" decoding="async" fetchpriority="high"></figure><div class="project-detail__hero"><div><p class="project-detail__eyebrow">ASA DataFest at UCLA · May 2026</p><h1><span class="immersive-title">A dataset, five people, 48 hours.</span><span class="reading-title">Healthcare Data Analysis</span></h1><p class="project-detail__summary">I coordinated a five-person team working with de-identified patient data at ASA DataFest.</p></div><img class="project-detail__mark" src="../assets/images/datafest-logo.png" alt="" aria-hidden="true" loading="lazy"></div>
+    <main class="project-detail content-width"><article><figure class="project-detail__art project-detail__art--brand"><span class="brand brand--datafest" role="img" aria-label="ASA DataFest"><span class="brand__dots"></span><img src="../assets/images/datafest-logo.png" alt="" decoding="async"></span></figure><div class="project-detail__hero"><div><p class="project-detail__eyebrow">ASA DataFest at UCLA · May 2026</p><h1><span class="immersive-title">A dataset, five people, 48 hours.</span><span class="reading-title">Healthcare Data Analysis</span></h1><p class="project-detail__summary">I coordinated a five-person team working with de-identified patient data at ASA DataFest.</p></div></div>
       <dl class="project-detail__facts"><div><dt>Role</dt><dd>Team coordinator</dd></div><div><dt>Team</dt><dd>Five people</dd></div><div><dt>Tools</dt><dd>R, ggplot2, Spearman correlation</dd></div></dl>
       <section class="project-detail__section" aria-labelledby="context"><h2 id="context">48 hours, five people</h2><p>At ASA DataFest at UCLA, I coordinated a five-person team working on de-identified patient data. My work centered on stress correlations and on the presentation connecting our four analyses: geographic access, stress and social needs, care continuity, and patient-portal engagement.</p></section><section class="project-detail__section" aria-labelledby="pipeline"><h2 id="pipeline">From records to patients</h2><p>I joined survey, demographic, and encounter tables in R, reconciled identifiers and types, parsed dates, and aggregated repeated questionnaires before patient-level tests.</p><p>Features included ordinal stress scores, encounter counts, distinct visit days, and gaps between visit dates. Keeping question responses, encounters, and patients separate as units of analysis was important.</p></section><section class="project-detail__section" aria-labelledby="methods"><h2 id="methods">Statistical analysis</h2><p>I used Spearman rank correlation with Benjamini–Hochberg correction and nonparametric cohort comparisons. The work also included age-bin-adjusted logistic models exploring screening and social needs by patient-portal status.</p><p>These were exploratory associations in observational records, not causal effects or validated clinical predictions. The underlying data and unpublished patient-level results are not shared here.</p></section><section class="project-detail__section" aria-labelledby="communication"><h2 id="communication">Making the work legible</h2><p>I built ggplot2/R Markdown reports and scripted a five-minute patient-journey presentation synthesizing the team’s analyses. The coordination and communication work was part of the project, alongside the statistical pipeline.</p></section>
     </article><a class="project-detail__back-bottom" href="../index.html#competitions">← Back to Competitions</a></main>

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#d8edfa">
+    <meta name="theme-color" content="#f2f7fb">
     <meta name="description" content="Rain Piao developed and backtested Python strategies for the IMC Prosperity trading competition.">
     <title>Building a trading strategy — Rain Piao</title>
     <script>
@@ -14,24 +14,54 @@
         document.documentElement.dataset.mode = "animated";
       }
     </script>
+    <script>
+      /* Day or night: ?sky= in the URL, then the visitor's saved choice, then the local clock (06:00–17:59 is day). */
+      (function () {
+        var root = document.documentElement;
+        var asked = new URLSearchParams(location.search).get("sky");
+        var hour = new Date().getHours();
+        var saved = null;
+        try { saved = localStorage.getItem("rainpiao-sky"); } catch (e) {}
+        var sky = asked === "day" || asked === "night" ? asked : saved === "day" || saved === "night" ? saved : (hour >= 6 && hour < 18 ? "day" : "night");
+        root.dataset.sky = sky;
+        /* Drawings move unless the visitor turns Motion off (saved as rainpiao-motion); then still copies load. */
+        var still = false;
+        try { still = localStorage.getItem("rainpiao-motion") === "off"; } catch (e) {}
+        root.dataset.motion = still ? "off" : "on";
+        var folder = (sky === "day" ? "day/" : "") + (still ? "still/" : "");
+        if (!folder) return;
+        var swap = function (img) {
+          var src = img.getAttribute("src") || "";
+          if (/scenes\/[\w-]+\.svg/.test(src)) img.setAttribute("src", src.replace(/scenes\/([\w-]+)\.svg/, "scenes/" + folder + "$1.svg"));
+        };
+        new MutationObserver(function (records) {
+          records.forEach(function (record) {
+            record.addedNodes.forEach(function (node) {
+              if (node.nodeType !== 1) return;
+              if (node.tagName === "IMG") swap(node);
+              else node.querySelectorAll('img[src*="scenes/"]').forEach(swap);
+            });
+          });
+        }).observe(root, { childList: true, subtree: true });
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@300..700&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
-    <link rel="stylesheet" href="../assets/styles/site.css?v=20261206-1">
-    <script type="module" src="../assets/scripts/project-detail.js?v=20261109-1"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&amp;family=Hanken+Grotesk:wght@400..700&amp;display=swap">
+    <link rel="stylesheet" href="../assets/styles/site.css?v=20261206-b1">
+    <script type="module" src="../assets/scripts/project-detail.js?v=20261206-b1"></script>
   </head>
   <body class="project-page" data-mode="animated">
     <script>document.body.dataset.mode = document.documentElement.dataset.mode || "animated";</script>
     <header class="project-detail-nav">
       <a class="project-detail-nav__back" href="../index.html#competitions">← Back to Competitions</a>
       <a class="project-detail-nav__name" href="../index.html" aria-label="Rain Piao">ℝain ℙiao</a>
-      <button class="mode-toggle" type="button" role="switch" aria-checked="false" aria-label="Switch to Reading mode" hidden>
-        <span class="mode-toggle__option mode-toggle__option--immersive">Immersive</span>
-        <span class="mode-toggle__track" aria-hidden="true"><span class="mode-toggle__thumb"></span></span>
-        <span class="mode-toggle__option mode-toggle__option--reading">Reading</span>
-      </button>
+      <div class="mode-switch" role="group" aria-label="Page style" hidden>
+        <button type="button" data-set-mode="animated" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.2a6 6 0 1 0 3.3 9.6 5 5 0 0 1-3.3-9.6z" fill="currentColor"/></svg>Explore</button>
+        <button type="button" data-set-mode="accessible" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h10v11H3z M5.5 5.5h5M5.5 8h5M5.5 10.5h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Reading</button>
+      </div>
     </header>
-    <main class="project-detail content-width"><article><figure class="project-detail__art"><img src="../assets/images/concepts/trading.svg" alt="Price movements, trading signals, and portfolio positions." width="760" height="420" decoding="async" fetchpriority="high"></figure><div class="project-detail__hero"><div><p class="project-detail__eyebrow">IMC Prosperity 4 · Spring 2026</p><h1><span class="immersive-title">Building a trading strategy.</span><span class="reading-title">Algorithmic Trading Strategies</span></h1><p class="project-detail__summary">I developed and backtested Python strategies for the IMC Prosperity trading competition.</p></div><img class="project-detail__mark" src="../assets/images/prosperity4-official.png" alt="" aria-hidden="true" loading="lazy"></div>
+    <main class="project-detail content-width"><article><figure class="project-detail__art project-detail__art--brand"><span class="brand brand--imc" role="img" aria-label="IMC Prosperity 4, a global trading challenge"><img src="../assets/images/prosperity4-official.png" alt="" decoding="async"></span></figure><div class="project-detail__hero"><div><p class="project-detail__eyebrow">IMC Prosperity 4 · Spring 2026</p><h1><span class="immersive-title">Building a trading strategy.</span><span class="reading-title">Algorithmic Trading Strategies</span></h1><p class="project-detail__summary">I developed and backtested Python strategies for the IMC Prosperity trading competition.</p></div></div>
       <dl class="project-detail__facts"><div><dt>Tools</dt><dd>Python & backtesting</dd></div><div><dt>Qualification</dt><dd>Top 16% of 18,803 teams</dd></div><div><dt>Progress</dt><dd>All five rounds completed</dd></div></dl>
       <section class="project-detail__section" aria-labelledby="competition"><h2 id="competition">Five rounds</h2><p>On a four-person team, we qualified in the top 16% and completed all five rounds of IMC Prosperity 4. The top-16% figure refers to qualification, not our final standing.</p></section><section class="project-detail__section" aria-labelledby="implementation"><h2 id="implementation">An event-driven trading bot</h2><p>I built Python strategies with per-product modules, bounded rolling histories, persistent JSON state, and inventory-aware limit-order generation. Signals included rolling OLS, EMA, local z-scores, and persistent regime states.</p><p>Different products called for different behavior: trend carry, mean reversion, and inventory-skewed two-sided quotes were not interchangeable.</p></section><section class="project-detail__section" aria-labelledby="later-rounds"><h2 id="later-rounds">Options, flow, and spreads</h2><p>Later work added Black–Scholes option valuation, cross-strike volatility fitting, decaying counterparty-flow features, and pair/basket spreads. For basket signals, executable bids, asks, and unmatched inventory mattered more than an attractive midpoint relationship.</p></section><section class="project-detail__section" aria-labelledby="iteration"><h2 id="iteration">What I checked</h2><p>I iterated 20+ backtest variants, using fill prices, turnover, inventory paths, and product-level PnL to diagnose execution costs and model bias. Simulator results were useful for iteration, but did not establish consistent profitability or out-of-sample performance.</p></section>
     </article><a class="project-detail__back-bottom" href="../index.html#competitions">← Back to Competitions</a></main>

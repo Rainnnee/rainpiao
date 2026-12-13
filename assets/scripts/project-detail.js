@@ -3,7 +3,7 @@ import { mountProjectDemos, disposeProjectDemos } from './project-embeds.js';
 (() => {
   const body = document.body;
   const root = document.documentElement;
-  const toggle = document.querySelector(".mode-toggle");
+  const switcher = document.querySelector(".mode-switch");
 
   function currentMode() {
     try {
@@ -17,8 +17,7 @@ import { mountProjectDemos, disposeProjectDemos } from './project-embeds.js';
     const accessible = mode === "accessible";
     root.dataset.mode = accessible ? "accessible" : "animated";
     body.dataset.mode = root.dataset.mode;
-    toggle.setAttribute("aria-checked", String(accessible));
-    toggle.setAttribute("aria-label", `Switch to ${accessible ? "Immersive" : "Reading"} mode`);
+    for (const button of switcher.querySelectorAll("[data-set-mode]")) button.setAttribute("aria-pressed", String(button.dataset.setMode === root.dataset.mode));
     if (persist) {
       try {
         localStorage.setItem("rainpiao-mode", root.dataset.mode);
@@ -30,9 +29,11 @@ import { mountProjectDemos, disposeProjectDemos } from './project-embeds.js';
 
   setMode(currentMode());
   mountProjectDemos();
-  toggle.hidden = false;
-  toggle.addEventListener("click", () => {
-    setMode(body.dataset.mode === "accessible" ? "animated" : "accessible", true);
+  switcher.hidden = false;
+  switcher.addEventListener("click", event => {
+    const button = event.target.closest("[data-set-mode]");
+    if (!button || button.dataset.setMode === body.dataset.mode) return;
+    setMode(button.dataset.setMode, true);
     disposeProjectDemos(document);
     mountProjectDemos();
   });

@@ -1,136 +1,285 @@
 (() => {
   const root = document.documentElement;
   const body = document.body;
-  const toggle = document.querySelector(".mode-toggle");
-  const nav = document.querySelector(".site-nav");
-  const detailStates = new Map();
+  const nav = document.querySelector(".nav");
+  const switcher = document.querySelector(".mode-switch");
+  const SVG = "http://www.w3.org/2000/svg";
 
-  /* Full-resolution sky fades in over the lightweight preview. */
-  const sky = document.querySelector(".sky__image");
-  if (sky) {
-    const show = () => sky.classList.add("is-loaded");
-    if (sky.complete && sky.naturalWidth > 0) show();
-    else sky.addEventListener("load", () => (sky.decode ? sky.decode() : Promise.resolve()).catch(() => {}).finally(show), { once: true });
-  }
-
-  /* Opening intro: pure CSS, so it never blocks the page; any input skips it. */
-  if (root.dataset.intro === "play") {
-    const inputs = ["keydown", "wheel", "pointerdown", "touchstart"];
-    const finish = (skipped = true) => {
-      if (root.dataset.intro !== "play") return;
-      for (const type of inputs) window.removeEventListener(type, skip);
-      if (!skipped) { root.dataset.intro = "done"; return; }
-      root.dataset.intro = "skip";
-      setTimeout(() => { if (root.dataset.intro === "skip") root.dataset.intro = "done"; }, 400);
-    };
-    const skip = () => finish(true);
-    for (const type of inputs) window.addEventListener(type, skip, { passive: true });
-    document.querySelector(".intro")?.addEventListener("animationend", event => { if (event.animationName === "intro-out") finish(false); });
-  }
-
-  /* Immersive / Reading mode, shared with the project pages. */
+  /* Explore / Reading, shared with the project pages through the same storage key. */
   function readMode() {
     try { return localStorage.getItem("rainpiao-mode") === "accessible" ? "accessible" : "animated"; }
     catch { return "animated"; }
   }
   function setMode(mode, persist = false) {
-    const accessible = mode === "accessible";
-    root.dataset.mode = body.dataset.mode = accessible ? "accessible" : "animated";
-    if (accessible && root.dataset.intro === "play") root.dataset.intro = "done";
-    toggle.setAttribute("aria-checked", String(accessible));
-    toggle.setAttribute("aria-label", `Switch to ${accessible ? "Immersive" : "Reading"} mode`);
-    for (const details of document.querySelectorAll(".skill-group, .coursework")) {
-      if (accessible) {
-        if (!detailStates.has(details)) detailStates.set(details, details.open);
-        details.open = true;
-      } else if (detailStates.has(details)) {
-        details.open = detailStates.get(details);
-        detailStates.delete(details);
-      }
+    const reading = mode === "accessible";
+    root.dataset.mode = body.dataset.mode = reading ? "accessible" : "animated";
+    for (const button of switcher.querySelectorAll("[data-set-mode]")) button.setAttribute("aria-pressed", String(button.dataset.setMode === body.dataset.mode));
+    for (const details of document.querySelectorAll(".coursework")) {
+      if (reading) { details.dataset.wasOpen = String(details.open); details.open = true; }
+      else if (details.dataset.wasOpen) { details.open = details.dataset.wasOpen === "true"; delete details.dataset.wasOpen; }
     }
+    if (reading) closeDemo();
     document.dispatchEvent(new CustomEvent("rainpiao:modechange", { detail: { mode: body.dataset.mode } }));
-    if (persist) {
-      try { localStorage.setItem("rainpiao-mode", root.dataset.mode); }
-      catch { /* The switch still works for this visit. */ }
+    if (persist) { try { localStorage.setItem("rainpiao-mode", body.dataset.mode); } catch { /* Works for this visit. */ } }
+  }
+  switcher.hidden = false;
+  switcher.addEventListener("click", event => {
+    const button = event.target.closest("[data-set-mode]");
+    if (button && button.dataset.setMode !== body.dataset.mode) setMode(button.dataset.setMode, true);
+  });
+
+  /* Point every drawing at the set for the current sky and motion setting. */
+  function swapScenes() {
+    const folder = (root.dataset.sky === "day" ? "day/" : "") + (root.dataset.motion === "off" ? "still/" : "");
+    for (const img of document.querySelectorAll('img[src*="scenes/"]')) {
+      const src = img.getAttribute("src");
+      const next = src.replace(/scenes\/(?:day\/)?(?:still\/)?([\w-]+)\.svg/, `scenes/${folder}$1.svg`);
+      if (next !== src) img.setAttribute("src", next);
     }
   }
-  setMode(readMode());
-  toggle.hidden = false;
-  toggle.addEventListener("click", () => setMode(body.dataset.mode === "accessible" ? "animated" : "accessible", true));
 
-  /* Navigation state. */
-  const onScroll = () => nav.dataset.scrolled = String(window.scrollY > 40);
+  /* Day / night switch: overrides the clock and is remembered (rainpiao-sky). */
+  const skyToggle = document.querySelector(".sky-toggle");
+  function setSky(sky, persist = false) {
+    root.dataset.sky = sky;
+    const day = sky === "day";
+    skyToggle?.setAttribute("aria-pressed", String(!day));
+    skyToggle?.setAttribute("aria-label", day ? "Switch to the night sky" : "Switch to the day sky");
+    const label = skyToggle?.querySelector(".sky-toggle__label");
+    if (label) label.textContent = day ? "Day" : "Night";
+    swapScenes();
+    if (persist) { try { localStorage.setItem("rainpiao-sky", sky); } catch { /* Works for this visit. */ } }
+  }
+  if (skyToggle) {
+    skyToggle.hidden = false;
+    setSky(root.dataset.sky === "day" ? "day" : "night");
+    skyToggle.addEventListener("click", () => setSky(root.dataset.sky === "day" ? "night" : "day", true));
+  }
+
+  /* Motion on/off for the drawings; off swaps in their still copies. */
+  const motion = document.querySelector(".motion-toggle");
+  function setMotion(on, persist = false) {
+    root.dataset.motion = on ? "on" : "off";
+    motion?.setAttribute("aria-pressed", String(on));
+    motion?.setAttribute("aria-label", on ? "Pause the moving drawings" : "Play the moving drawings");
+    swapScenes();
+    if (persist) { try { localStorage.setItem("rainpiao-motion", on ? "on" : "off"); } catch { /* Works for this visit. */ } }
+  }
+  if (motion) {
+    motion.hidden = false;
+    setMotion(root.dataset.motion !== "off");
+    motion.addEventListener("click", () => setMotion(root.dataset.motion === "off", true));
+  }
+
+  /* Navigation: light over the night hero, paper once scrolled. */
+  const onScroll = () => { nav.dataset.scrolled = String(window.scrollY > window.innerHeight * 0.12); };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  /* Mark the section under a reading line a quarter of the way down the viewport. */
-  const trackers = [".site-nav__links a[href^='#']", ".work-index a[href^='#']"].map(selector =>
+  const trackers = [".nav__links a[href^='#']", ".work-index a[href^='#']"].map(selector =>
     [...document.querySelectorAll(selector)].map(link => ({ link, section: document.querySelector(link.getAttribute("href")) })).filter(item => item.section));
   let frame = 0;
   function updateCurrent() {
     frame = 0;
-    const line = window.innerHeight * 0.28;
+    const line = window.innerHeight * 0.3;
     for (const items of trackers) {
       let active = null;
       for (const item of items) {
-        if (item.section.hidden || !item.section.offsetParent) continue;
+        if (!item.section.offsetParent) continue;
         const { top, bottom } = item.section.getBoundingClientRect();
         if (top <= line && bottom > line) active = item;
       }
-      for (const item of items) {
-        if (item === active) item.link.setAttribute("aria-current", "location");
-        else item.link.removeAttribute("aria-current");
-      }
+      for (const item of items) item === active ? item.link.setAttribute("aria-current", "location") : item.link.removeAttribute("aria-current");
     }
   }
   const scheduleCurrent = () => { if (!frame) frame = requestAnimationFrame(updateCurrent); };
-  updateCurrent();
   window.addEventListener("scroll", scheduleCurrent, { passive: true });
   window.addEventListener("resize", scheduleCurrent, { passive: true });
   document.addEventListener("rainpiao:modechange", scheduleCurrent);
 
-  /* Employment stays hidden until real entries exist in #employment-data. */
-  const employment = document.querySelector("#employment");
-  const employmentList = document.querySelector("[data-employment-list]");
-  const employmentTemplate = document.querySelector("#employment-entry-template");
-  try {
-    const entries = JSON.parse(document.querySelector("#employment-data")?.textContent || "[]");
-    if (employment && employmentList && employmentTemplate && Array.isArray(entries)) {
-      const valid = entries.filter(entry => entry && typeof entry.role === "string" && entry.role.trim() && typeof entry.organization === "string" && entry.organization.trim() && typeof entry.period === "string");
-      valid.sort((a, b) => String(b.startDate || "").localeCompare(String(a.startDate || "")));
-      for (const entry of valid) {
-        const fragment = employmentTemplate.content.cloneNode(true);
-        fragment.querySelector("[data-employment-role]").textContent = entry.role;
-        fragment.querySelector("[data-employment-organization]").textContent = entry.organization;
-        const date = fragment.querySelector("[data-employment-date]");
-        date.textContent = entry.period;
-        if (/^\d{4}-\d{2}(-\d{2})?$/.test(entry.startDate || "")) date.dateTime = entry.startDate;
-        const highlights = fragment.querySelector("[data-employment-highlights]");
-        for (const line of Array.isArray(entry.highlights) ? entry.highlights : []) {
-          if (typeof line !== "string") continue;
-          const item = document.createElement("li");
-          item.textContent = line;
-          highlights.append(item);
-        }
-        if (!highlights.childElementCount) highlights.remove();
-        if (entry.url) {
-          try {
-            const url = new URL(entry.url);
-            if (["https:", "http:"].includes(url.protocol)) {
-              const link = fragment.querySelector("[data-employment-link]");
-              link.href = url.href;
-              link.hidden = false;
-            }
-          } catch { /* An invalid optional link does not hide the role. */ }
-        }
-        employmentList.append(fragment);
+  const el = (name, attrs = {}, text) => {
+    const node = document.createElementNS(SVG, name);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const C = { ink: "#14324d", pink: "#efacd0", pinkInk: "#b4467f", sky: "#d8edfa", signal: "#4ba3dc", muted: "#557089" };
+
+  /* Probe 1 — NSDC: how much of a late bedtime comes back in the morning. */
+  const sleep = document.querySelector("[data-probe='sleep']");
+  if (sleep) {
+    const input = sleep.querySelector("input");
+    const out = sleep.querySelector("[data-slip-out]");
+    const text = sleep.querySelector("[data-slip-text]");
+    const bar = sleep.querySelector("[data-night-bar]");
+    const x = hour => 12 + (hour - 21) / 13 * 296; // 21:00 → 10:00
+    const label = h => { const whole = ((Math.floor(h) % 24) + 24) % 24; return `${String(whole).padStart(2, "0")}:00`; };
+    const fmt = hours => hours === 0 ? "0 h" : `${Number.isInteger(hours) ? hours : hours.toFixed(2).replace(/0$/, "")} h`;
+    function render() {
+      const d = Number(input.value);
+      const shift = d * 0.346, low = d * 0.228, high = d * 0.465;
+      const mins = v => Math.round(v * 60);
+      out.textContent = fmt(d);
+      text.textContent = d === 0
+        ? "Move the slider to push an example bedtime later."
+        : `Waking comes about ${mins(shift)} minutes later on average (95% interval ${mins(low)}–${mins(high)}). The other ${mins(d) - mins(shift)} minutes come out of time in bed.`;
+      bar.replaceChildren();
+      bar.append(el("path", { d: "M12 48H308", stroke: C.ink, "stroke-opacity": ".2", "stroke-width": "1.5" }));
+      for (let h = 22; h <= 34; h += 2) {
+        bar.append(el("path", { d: `M${x(h)} 45v6`, stroke: C.ink, "stroke-opacity": ".3" }));
+        bar.append(el("text", { x: x(h), y: 63, "text-anchor": "middle", "font-size": "9", fill: C.muted, "font-family": "Hanken Grotesk, sans-serif" }, label(h)));
       }
-      if (employmentList.childElementCount) {
-        employment.hidden = false;
-        document.querySelector("[data-employment-nav]").hidden = false;
+      bar.append(el("rect", { x: x(23), y: 8, width: x(31) - x(23), height: 12, rx: 6, fill: "none", stroke: C.ink, "stroke-opacity": ".45", "stroke-dasharray": "3 4" }));
+      bar.append(el("text", { x: x(23), y: 5, "font-size": "8.5", fill: C.muted, "font-family": "Hanken Grotesk, sans-serif" }, "planned 23:00–07:00"));
+      bar.append(el("rect", { x: x(23 + low * 0 + d), y: 26, width: Math.max(2, x(31 + shift) - x(23 + d)), height: 12, rx: 6, fill: C.pink }));
+      bar.append(el("rect", { x: x(31 + low), y: 30, width: Math.max(1, x(31 + high) - x(31 + low)), height: 4, rx: 2, fill: C.pinkInk, "fill-opacity": ".55" }));
+      bar.append(el("circle", { cx: x(23 + d), cy: 32, r: 4, fill: C.pinkInk }));
+    }
+    input.addEventListener("input", render);
+    render();
+  }
+
+  /* Probe 2 — CS2: three forecasts on one log-loss scale. */
+  const cs2 = document.querySelector("[data-probe='cs2']");
+  if (cs2) {
+    const models = {
+      coin: { name: "Coin flip", loss: 0.6931, text: "A 50% forecast for every map scores 0.6931. That is the line every model has to beat." },
+      form: { name: "Team form", loss: 0.6691, text: "Recent team form alone gets the log loss down to 0.6691." },
+      ridge: { name: "Ridge", loss: 0.6641, text: "Ridge logistic regression, the model we selected: 0.6641 log loss and 60.62% accuracy." },
+    };
+    const scale = cs2.querySelector("[data-loss-scale]");
+    const text = cs2.querySelector("[data-cs2-text]");
+    const x = v => 14 + (v - 0.66) / 0.036 * 292;
+    function render(selected) {
+      for (const button of cs2.querySelectorAll("[data-model]")) button.setAttribute("aria-pressed", String(button.dataset.model === selected));
+      text.textContent = models[selected].text;
+      scale.replaceChildren();
+      scale.append(el("path", { d: "M14 34H306", stroke: C.ink, "stroke-opacity": ".2", "stroke-width": "6", "stroke-linecap": "round" }));
+      for (const v of [0.66, 0.67, 0.68, 0.69]) scale.append(el("text", { x: x(v), y: 64, "text-anchor": "middle", "font-size": "9", fill: C.muted, "font-family": "Hanken Grotesk, sans-serif" }, v.toFixed(2)));
+      scale.append(el("text", { x: 14, y: 12, "font-size": "9", fill: C.muted, "font-family": "Hanken Grotesk, sans-serif" }, "better"));
+      scale.append(el("text", { x: 306, y: 12, "text-anchor": "end", "font-size": "9", fill: C.muted, "font-family": "Hanken Grotesk, sans-serif" }, "worse"));
+      for (const [key, model] of Object.entries(models)) {
+        const on = key === selected;
+        scale.append(el("circle", { cx: x(model.loss), cy: 34, r: on ? 9 : 5, fill: on ? C.pinkInk : "#fffdfb", stroke: on ? "#fffdfb" : C.ink, "stroke-width": on ? 3 : 1.5 }));
+        if (on) scale.append(el("text", { x: x(model.loss), y: 52, "text-anchor": "middle", "font-size": "10", "font-weight": "700", fill: C.ink, "font-family": "Hanken Grotesk, sans-serif" }, model.loss.toFixed(4)));
       }
     }
-  } catch { /* Projects do not depend on the optional employment data. */ }
+    cs2.addEventListener("click", event => { const button = event.target.closest("[data-model]"); if (button) render(button.dataset.model); });
+    render("ridge");
+  }
+
+  /* Probe 3 — CLIP: plain vs clipped scan in the one reported setting. */
+  const clip = document.querySelector("[data-probe='clip']");
+  if (clip) {
+    const bar = clip.querySelector("[data-power-bar]");
+    const text = clip.querySelector("[data-clip-text]");
+    clip.addEventListener("click", event => {
+      const button = event.target.closest("[data-scan]");
+      if (!button) return;
+      for (const other of clip.querySelectorAll("[data-scan]")) other.setAttribute("aria-pressed", String(other === button));
+      const clipped = button.dataset.scan === "clipped";
+      bar.style.setProperty("--v", clipped ? "97.7%" : "19.9%");
+      text.textContent = clipped ? "Detection power 97.7% with my clipped scan." : "Detection power 19.9% with the plain scan.";
+    });
+  }
+
+  /* Live demos (字生, PocketSolver), each swapped in for its drawing on request. */
+  const openDemos = new Map();
+  function closeDemo(host) {
+    for (const [box, parts] of openDemos) {
+      if (host && box !== host) continue;
+      parts.frame.contentWindow?.postMessage({ type: "zisheng:pause" }, "*");
+      box.replaceChildren(...parts.original);
+      openDemos.delete(box);
+    }
+  }
+  for (const box of document.querySelectorAll("[data-demo-inline]")) {
+    box.addEventListener("click", event => {
+      if (!event.target.closest("[data-demo-start]") || openDemos.has(box)) return;
+      const original = [...box.childNodes];
+      const frame = document.createElement("iframe");
+      frame.title = box.dataset.demoTitle || "Live demo";
+      frame.src = box.dataset.demoSrc;
+      frame.style.height = `${Number(box.dataset.demoHeight) || 640}px`;
+      if (box.dataset.demoExternal) {
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+      }
+      const bar = document.createElement("div");
+      bar.className = "demo-frame__bar";
+      const close = document.createElement("button");
+      close.type = "button";
+      close.className = "demo-frame__close";
+      close.textContent = "Close the demo";
+      close.addEventListener("click", () => { closeDemo(box); box.querySelector("[data-demo-start]")?.focus(); });
+      bar.append(close);
+      if (box.dataset.demoExternal) {
+        const out = document.createElement("a");
+        out.href = box.dataset.demoExternal;
+        out.target = "_blank";
+        out.rel = "noopener noreferrer";
+        out.textContent = "Open in a new tab";
+        bar.append(out);
+      }
+      box.replaceChildren(frame, bar);
+      openDemos.set(box, { frame, original });
+      frame.focus();
+    });
+  }
+  window.addEventListener("message", event => {
+    if (event.origin !== location.origin || event.data?.type !== "zisheng:height") return;
+    for (const { frame } of openDemos.values()) {
+      if (event.source !== frame.contentWindow) continue;
+      const height = Number(event.data.height);
+      if (Number.isFinite(height)) frame.style.height = `${Math.max(420, Math.min(1800, height + 8))}px`;
+    }
+  });
+
+  /* The "Right now" note: tabs, a jump into the 字生 demo, and a short listen. */
+  const note = document.querySelector("[data-note]");
+  if (note) {
+    const tabs = [...note.querySelectorAll('[role="tab"]')];
+    const select = tab => {
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      }
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(tab));
+      tab.addEventListener("keydown", event => {
+        const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+        if (!step) return;
+        const next = tabs[(i + step + tabs.length) % tabs.length];
+        select(next); next.focus();
+      });
+    });
+    note.querySelector("[data-note-demo]")?.addEventListener("click", () => {
+      const box = document.querySelector('[data-project-id="zisheng"] [data-demo-inline]');
+      box?.scrollIntoView({ behavior: "smooth", block: "center" });
+      box?.querySelector("[data-demo-start]")?.click();
+    });
+    const listen = note.querySelector("[data-note-play]");
+    const track = document.querySelector('[data-track-name="Breath Away"]');
+    const audio = track?.querySelector("audio");
+    if (listen && audio) {
+      listen.addEventListener("click", () => track.querySelector(".track-player__play")?.click());
+      const sync = () => { listen.setAttribute("aria-pressed", String(!audio.paused)); listen.textContent = audio.paused ? "Play a bit" : "Pause"; };
+      audio.addEventListener("play", sync); audio.addEventListener("pause", sync);
+    }
+  }
+
+  /* Full-resolution skyline on wide screens, once the preview is showing. */
+  const photo = document.querySelector(".hero__photo");
+  if (photo?.dataset.full && window.innerWidth > 900 && !navigator.connection?.saveData) {
+    const full = new Image();
+    full.src = photo.dataset.full;
+    (full.decode ? full.decode() : Promise.reject()).then(() => { photo.src = full.src; }).catch(() => {});
+  }
+
+  setMode(readMode());
+  updateCurrent();
 
   /* Waveform music players; native audio controls remain without JavaScript. */
   const formatTime = seconds => {
@@ -151,7 +300,6 @@
     let pendingSeek = null;
     let metadataRequested = false;
     const duration = () => Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : knownDuration;
-
     function render(seconds = audio.currentTime) {
       const length = duration();
       const position = Math.max(0, Math.min(length, Number.isFinite(seconds) ? seconds : 0));
@@ -167,33 +315,25 @@
       const target = Math.max(0, Math.min(duration(), seconds));
       pendingSeek = target;
       render(target);
-      if (audio.readyState >= 1 && Number.isFinite(audio.duration)) {
-        audio.currentTime = Math.min(target, audio.duration);
-        pendingSeek = null;
-      } else if (!metadataRequested) {
-        metadataRequested = true;
-        audio.load();
-      }
+      if (audio.readyState >= 1 && Number.isFinite(audio.duration)) { audio.currentTime = Math.min(target, audio.duration); pendingSeek = null; }
+      else if (!metadataRequested) { metadataRequested = true; audio.load(); }
     }
     const setPlaying = playing => {
       playButton.setAttribute("aria-pressed", String(playing));
       playButton.setAttribute("aria-label", `${playing ? "Pause" : "Play"} ${name}`);
     };
     const fail = message => { if (status) { status.textContent = message; status.hidden = false; } };
-
     playButton.hidden = waveform.hidden = timeBox.hidden = false;
     player.classList.add("track-player--enhanced");
     audio.controls = false;
     audio.setAttribute("aria-hidden", "true");
     audio.tabIndex = -1;
     render(0);
-
     playButton.addEventListener("click", async () => {
       if (!audio.paused) return audio.pause();
       for (const other of document.querySelectorAll("[data-track-player] audio")) if (other !== audio) other.pause();
       if (status) status.hidden = true;
-      try { await audio.play(); }
-      catch { fail(`“${name}” could not be played. Try again in a moment.`); }
+      try { await audio.play(); } catch { fail(`“${name}” could not be played. Try again in a moment.`); }
     });
     audio.addEventListener("play", () => setPlaying(true));
     audio.addEventListener("pause", () => setPlaying(false));
@@ -207,5 +347,6 @@
     });
     audio.addEventListener("error", () => { metadataRequested = false; fail(`“${name}” could not be loaded. Please try again later.`); });
     waveform.addEventListener("input", () => seek(Number(waveform.value)));
+    document.addEventListener("rainpiao:modechange", () => { if (body.dataset.mode === "accessible") audio.pause(); });
   }
 })();

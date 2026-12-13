@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-labelledby="title desc"><title id="title">Running route</title><desc id="desc">A winding dotted pink route across a pale grid from a start dot to a finish flag.</desc>
+<defs>
+<linearGradient id="ru-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14324d"/><stop offset=".55" stop-color="#3c5f8f"/><stop offset=".86" stop-color="#c98bb6"/><stop offset="1" stop-color="#efacd0"/></linearGradient>
+<radialGradient id="ru-night" cx=".3" cy=".4" r=".75"><stop offset="0" stop-color="#1d4467"/><stop offset="1" stop-color="#0d2236"/></radialGradient>
+<linearGradient id="ru-day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0f6"/><stop offset=".7" stop-color="#d8edfa"/><stop offset="1" stop-color="#f4f9fd"/></linearGradient>
+<pattern id="ru-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d8edfa" stroke-opacity="0.07" stroke-width="1"/></pattern>
+<pattern id="ru-gridd" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#14324d" stroke-opacity=".06" stroke-width="1"/></pattern>
+<filter id="ru-sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0d2236" flood-opacity=".3"/></filter>
+<filter id="ru-shl" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#14324d" flood-opacity=".16"/></filter>
+</defs>
+<rect width="480" height="260" fill="url(#ru-day)"/><rect width="480" height="260" fill="url(#ru-gridd)"/>
+<path d="M40 200C80 120 140 210 190 150S260 60 310 110 380 190 440 70" fill="none" stroke="#fffdfb" stroke-width="14" stroke-linecap="round"/>
+<path d="M40 200C80 120 140 210 190 150S260 60 310 110 380 190 440 70" fill="none" stroke="#efacd0" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/>
+<circle cx="40" cy="200" r="9" fill="#14324d"/><circle cx="40" cy="200" r="3.5" fill="#fffdfb"/>
+<g transform="translate(440 70)"><path d="M0 0V-40" stroke="#14324d" stroke-width="3" stroke-linecap="round"/><path d="M0-40h26l-6 9 6 9H0z" fill="#efacd0"/><circle r="6" fill="#14324d"/></g>
+</svg>

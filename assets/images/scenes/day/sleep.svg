@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img" aria-labelledby="sl-t sl-d"><title id="sl-t">When bedtime slips</title><desc id="sl-d">A night sky over an overnight clock dial. A dashed hand marks a planned bedtime while a solid hand slips later, shading the gap; a wake-time hand moves only part of the way. Beside it, a diary page and nightly bars. Decorative illustration, not recorded data.</desc>
+<defs>
+<linearGradient id="sl-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4f0"/><stop offset=".55" stop-color="#b9e0f7"/><stop offset=".85" stop-color="#f4d2e4"/><stop offset="1" stop-color="#efacd0"/></linearGradient>
+<radialGradient id="sl-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#d8edfa" stop-opacity=".55"/><stop offset="1" stop-color="#d8edfa" stop-opacity="0"/></radialGradient>
+<radialGradient id="sl-pglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#efacd0" stop-opacity=".7"/><stop offset="1" stop-color="#efacd0" stop-opacity="0"/></radialGradient>
+<filter id="sl-sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#0d2236" flood-opacity=".3"/></filter>
+</defs>
+<style>
+.tw{animation:tw 5s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.2}}
+.drift{animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(26px)}}
+.still{display:none}
+.hand{transform-origin:470px 238px;animation:slip 9s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes slip{0%,12%{transform:rotate(-41.6deg)}45%,85%{transform:rotate(0)}100%{transform:rotate(-41.6deg)}}
+.gap{animation:gap 9s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes gap{0%,15%{opacity:0}45%,85%{opacity:1}100%{opacity:0}}
+.wake{transform-origin:470px 238px;animation:wake 9s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes wake{0%,20%{transform:rotate(-14deg)}50%,85%{transform:rotate(0)}100%{transform:rotate(-14deg)}}
+.bar{transform-box:fill-box;transform-origin:50% 100%;animation:bar 9s ease-in-out infinite}
+@keyframes bar{0%,10%{transform:scaleY(.25)}40%,88%{transform:scaleY(1)}100%{transform:scaleY(.25)}}
+.tick{animation:tick 9s steps(1) infinite}
+@keyframes tick{0%,30%{opacity:0}31%,88%{opacity:1}89%{opacity:0}}
+</style>
+<rect width="760" height="420" fill="url(#sl-sky)"/>
+<circle cx="640" cy="96" r="78" fill="url(#sl-glow)"/><path d="M664 70a34 34 0 1 0 6 52 28 28 0 1 1-6-52z" fill="#fffdfb"/><g class="drift" fill="#fffdfb" fill-opacity=".55"><ellipse cx="120" cy="392" rx="150" ry="26"/><ellipse cx="330" cy="406" rx="190" ry="24"/><ellipse cx="610" cy="396" rx="170" ry="28"/></g><g transform="translate(70 150)" filter="url(#sl-sh)">
+<g transform="rotate(-5 110 120)"><rect x="0" y="0" width="220" height="250" rx="10" fill="#e9dff0"/></g>
+<rect x="12" y="-6" width="220" height="250" rx="10" fill="#fffdfb"/>
+<path d="M12 28V4a10 10 0 0 1 10-10h200a10 10 0 0 1 10 10v24z" fill="#d8edfa"/>
+<g stroke="#14324d" stroke-opacity=".14" stroke-width="2" stroke-linecap="round"><path d="M34 58H210M34 86H210M34 114H210M34 142H210M34 170H210M34 198H210"/></g>
+<g fill="#14324d" fill-opacity=".55"><rect x="34" y="51" width="62" height="8" rx="4"/><rect x="34" y="79" width="88" height="8" rx="4"/><rect x="34" y="107" width="48" height="8" rx="4"/><rect x="34" y="135" width="74" height="8" rx="4"/><rect x="34" y="163" width="56" height="8" rx="4"/><rect x="34" y="191" width="96" height="8" rx="4"/></g>
+<g fill="#efacd0"><circle cx="196" cy="55" r="7"/><circle cx="182" cy="83" r="7"/><circle cx="200" cy="139" r="7"/></g>
+<g fill="none" stroke="#4ba3dc" stroke-width="2.5"><circle cx="176" cy="111" r="6.5"/><circle cx="190" cy="167" r="6.5"/><circle class="tick" cx="168" cy="195" r="6.5" stroke="#efacd0" fill="#efacd0"/></g>
+</g>
+<circle cx="470" cy="238" r="124" fill="#0d2236" fill-opacity=".55" stroke="#d8edfa" stroke-opacity=".35" stroke-width="2"/>
+<circle cx="470" cy="238" r="104" fill="none" stroke="#d8edfa" stroke-opacity=".15"/>
+<g stroke="#d8edfa" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"><path d="M470 126v14M470 336v14M358 238h14M568 238h14"/></g>
+<g stroke="#d8edfa" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"><path d="M526 141l-6 10M567 182l-10 6M567 294l-10-6M526 335l-6-10M414 335l6-10M373 294l10-6M373 182l10 6M414 141l6 10"/></g>
+<path class="gap" d="M470 238L391.7 169A104 104 0 0 1 457 134.8Z" fill="#efacd0" fill-opacity=".35"/>
+<path d="M470 238 391.7 169" stroke="#d8edfa" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round"/>
+<path class="hand" d="M470 238 457 134.8" stroke="#efacd0" stroke-width="5" stroke-linecap="round"/>
+<path class="wake" d="M470 238 522 296" stroke="#fffdfb" stroke-width="4" stroke-linecap="round" stroke-opacity=".85"/>
+<circle cx="470" cy="238" r="9" fill="#fffdfb"/><circle cx="470" cy="238" r="3.5" fill="#14324d"/>
+<path d="M352 208A122 122 0 0 1 440 120" fill="none" stroke="#efacd0" stroke-width="2" stroke-opacity=".7" stroke-dasharray="2 6" stroke-linecap="round"/>
+<g transform="translate(640 270)">
+<g fill="#d8edfa" fill-opacity=".85"><rect class="bar" x="0" y="20" width="12" height="90" rx="6"/><rect class="bar" style="animation-delay:-.4s" x="20" y="40" width="12" height="70" rx="6"/><rect class="bar" style="animation-delay:-.8s" x="40" y="8" width="12" height="102" rx="6"/><rect class="bar" style="animation-delay:-1.2s" x="60" y="50" width="12" height="60" rx="6"/></g>
+<rect class="bar" style="animation-delay:-1.6s" x="80" y="30" width="12" height="80" rx="6" fill="#efacd0"/>
+<path d="M-6 120H100" stroke="#fffdfb" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+</g></svg>
