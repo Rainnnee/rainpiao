@@ -70,3 +70,4 @@ The LiDAR project uses a canvas scene (`assets/scripts/lidar-car.js`) in the sam
 - Probe readouts are short numbers, with one-line caveats kept where they limit the claim.
 - The NSDC slider glides from 0 to 1 h once on first view to show that it moves.
 - Fix: the Seyond mark filled the whole banner when the LiDAR project opened in the reader.
+- Each project carries one highlight line (pink rule, serif): the single thing to remember. Interactive controls use verb-first labels: "Slide bedtime later", "Compare forecasts", "Compare scans".

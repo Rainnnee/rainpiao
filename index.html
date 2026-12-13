@@ -50,7 +50,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&amp;family=Hanken+Grotesk:wght@400..700&amp;display=swap">
     <link rel="preload" as="image" href="./assets/images/sky-preview.jpg?v=20261013-7" fetchpriority="high">
     <link rel="stylesheet" href="./assets/styles/project-reader.css?v=20261206-b1">
-    <link rel="stylesheet" href="./assets/styles/site.css?v=20261213-1">
+    <link rel="stylesheet" href="./assets/styles/site.css?v=20261213-2">
     <script src="./assets/scripts/site.js?v=20261213-1" defer></script>
     <script type="module" src="./assets/scripts/project-reader.js?v=20261206-b1"></script>
       <script src="./assets/scripts/lidar-car.js?v=20261206-b3" defer></script>
@@ -151,7 +151,7 @@
             <div class="case__figure x">
               <a class="art" href="./projects/nsdc-sleep.html" aria-label="Open the NSDC sleep-diary study"><img src="./assets/images/scenes/sleep.svg" alt="" width="760" height="420" loading="lazy" decoding="async"><span class="art__badge">1st place</span></a>
               <div class="probe probe--sleep" data-probe="sleep">
-                <div class="probe__row"><label for="slip">If bedtime slips by</label><output for="slip" data-slip-out>1 h</output></div>
+                <div class="probe__row"><label for="slip">Slide bedtime later</label><output for="slip" data-slip-out>1 h</output></div>
                 <input id="slip" type="range" min="0" max="3" step="0.25" value="1">
                 <svg class="night-bar" viewBox="0 0 320 64" aria-hidden="true" focusable="false" data-night-bar></svg>
                 <p class="probe__result" data-slip-text aria-live="polite">+21 min later waking (14–28) · −39 min in bed</p>
@@ -162,6 +162,7 @@
               <p class="meta">NSDC at UCLA · Project lead · Fall 2026</p>
               <h4><a href="./projects/nsdc-sleep.html"><span class="x">When bedtime slips, do we get the time back?</span><span class="r">Sleep-Diary Analysis: “When bedtime slips”</span></a></h4>
               <p class="status r">Completed · first place, Fall 2026</p>
+              <p class="highlight x">First place. A person’s own history beat daily habits at forecasting their sleep.</p>
               <p class="x">A messy student sleep diary, rebuilt. What explains a night, and what predicts it.</p>
               <ul class="cv r"><li>Led the four-person time.sleep() team to first place in NSDC UCLA’s Fall 2026 Open Project Competition with a reproducible study of 609 diary nights across 44 inferred participant histories.</li><li>Estimated partial wake-time compensation (about 21 minutes later waking per hour of later bedtime; 95% interval 14–28 minutes) using trajectory fixed effects with cluster-robust CR1 errors and Benjamini–Hochberg screening across 23 exploratory contrasts.</li><li>Built leakage-aware grouped and chronological forecasts with Ridge and random-forest benchmarks; a personal-history baseline cut rating MAE by 31% on 262 matched future nights, while daily habits added only an uncertain 0.04 points.</li></ul>
               <p class="tags">R · Python · Fixed effects · Forecast validation</p>
@@ -173,7 +174,7 @@
             <div class="case__figure x">
               <a class="art" href="./projects/cs2-predictor.html" aria-label="Open the CS2 match-prediction study"><img src="./assets/images/scenes/cs2.svg" alt="" width="760" height="420" loading="lazy" decoding="async"><span class="art__badge art__badge--sky">Modeling lead</span></a>
               <div class="probe probe--cs2" data-probe="cs2">
-                <div class="probe__row"><span id="cs2-label">Pick a forecast</span><span class="probe__hint">log loss · lower is better</span></div>
+                <div class="probe__row"><span id="cs2-label">Compare forecasts</span><span class="probe__hint">log loss · lower is better</span></div>
                 <div class="seg" role="group" aria-labelledby="cs2-label">
                   <button type="button" data-model="coin" aria-pressed="false">Coin flip</button>
                   <button type="button" data-model="form" aria-pressed="false">Team form</button>
@@ -187,6 +188,7 @@
               <p class="meta">DataLearn team research project · Part II modeling lead · Fall 2026</p>
               <h4><a href="./projects/cs2-predictor.html"><span class="x">Calling a pro CS2 map before it starts</span><span class="r">Pre-Match Win Prediction for Tier 1 Counter-Strike 2</span></a></h4>
               <p class="status">Validated · holdout not yet scored</p>
+              <p class="highlight x">Beat both team form and a coin flip on 1,008 future maps, using only what was known before each match.</p>
               <p class="x">Who wins a pro map, from what’s known before it starts. I led the modeling.</p>
               <ul class="cv r"><li>Led Part II modeling for a four-person DataLearn project and helped integrate a reproducible dataset of 3,569 maps and 35,690 player-map records with pre-series features and chronological splits.</li><li>Benchmarked seven model families on 1,008 forward-validation maps across 468 series; selected Ridge logistic regression at 60.62% accuracy and 0.6641 log loss, against 0.6931 for a 50% forecast and 0.6691 for team form alone.</li><li>Built an overtime-aware round-margin model that reduced CRPS from 3.481 to 3.366 and raised the four-round-window hit rate from 33.4% to 37.6% against pooled history.</li></ul>
               <p class="tags">Python · Logistic regression · Time-series validation · Calibration</p>
@@ -210,6 +212,7 @@
               <p class="meta">字生 · Zìshēng · STATS 100A Honors · October 2026 to now</p>
               <h4><a href="./projects/zisheng.html"><span class="x">Watching noise turn into a character</span><span class="r">Class-Conditional Character Diffusion (字生)</span></a></h4>
               <p class="status">Working pilot</p>
+              <p class="highlight x">The full 1,000-step diffusion runs in your browser, on weights I trained.</p>
               <p class="x">A small diffusion model I trained. Pick a character and watch it form, in your browser.</p>
               <ul class="cv r"><li>Implemented a class-conditional DDPM in PyTorch, using learned character embeddings and sinusoidal timestep embeddings; trained on 3,072 synthetic 48 × 48 glyphs across 12 labels and two font families.</li><li>Used AdamW and EMA weights; built a seeded, checkpoint-backed sampler exposing 101 states of the original 1,000-step reverse chain. The website runs the same weights in-browser, with the original DDPM update and an optional faster DDIM sampler.</li></ul>
               <p class="tags">PyTorch · Diffusion models · ONNX in the browser</p>
@@ -227,6 +230,7 @@
             <div class="case__body">
               <p class="meta">ACM AI at UCLA · PocketSolver · Fall 2026 to now</p>
               <h4><a href="./projects/acm-ai-poker.html"><span class="x">Scoring the available poker actions</span><span class="r">Poker Decision Modeling</span></a></h4>
+              <p class="highlight x">Scores any menu of actions in one pass, with 28.8% lower log loss than a linear baseline.</p>
               <p class="x">A language-model scorer that ranks every legal action at the table.</p>
               <ul class="cv r"><li>Implemented a PyTorch decision model with a 33M-parameter MiniLM encoder, candidate-token pooling, masking, and a shared head to score variable action menus in one batched forward pass.</li><li>Audited 563,200 PokerBench source records and evaluated a 10,000-example development pool with scenario-grouped five-fold cross-validation. MiniLM achieved 65.2% exact-action accuracy and 28.8% lower log loss than a linear baseline; the baseline had higher action accuracy.</li><li>Contributed to the team’s model-engine wrapper, comparing local-model and hosted-LLM probabilities and response times through a common interface.</li></ul>
               <p class="tags">Transformers · PyTorch · Probability</p>
@@ -244,6 +248,7 @@
               <p class="meta">BruinML · Research · Fall 2026 to now</p>
               <h4><a href="./projects/rollouts-to-rank.html"><span class="x">How many rollouts make a ranking reliable?</span><span class="r">Sample Complexity of Demonstration Influence Ranking</span></a></h4>
               <p class="status">Ongoing</p>
+              <p class="highlight x">The goal: know how many rollouts a trustworthy ranking needs.</p>
               <p class="r">Studying how many evaluation rollouts are needed to identify the most useful robot demonstrations, and how estimator variance affects confidence in that ranking.</p>
               <p class="tags">Imitation learning · Influence functions · Statistical estimation</p>
               <p class="links"><a class="more" href="./projects/rollouts-to-rank.html">Details</a></p>
@@ -253,8 +258,10 @@
               <p class="meta">BruinML · Research · July to October 2026</p>
               <h4><a href="./projects/bruinml.html"><span class="x">Finding unfamiliar regions in images</span><span class="r">CLIP-Based Out-of-Distribution Detection</span></a></h4>
               <p class="status">Under review · ALT 2027</p>
+              <p class="highlight x">My clipped scan lifted detection power from 19.9% to 97.7% in simulation.</p>
               <div class="probe probe--clip x" data-probe="clip">
-                <div class="seg" role="group" aria-label="Scan type">
+                <div class="probe__row"><span id="clip-label">Compare scans</span><span class="probe__hint">simulated detection power</span></div>
+                <div class="seg" role="group" aria-labelledby="clip-label">
                   <button type="button" data-scan="plain" aria-pressed="false">Plain scan</button>
                   <button type="button" data-scan="clipped" aria-pressed="true">Clipped scan</button>
                 </div>
@@ -278,6 +285,7 @@
               <p class="meta">谱生 · Pusheng · Independent project · Ongoing</p>
               <h4><a href="./projects/pusheng.html"><span class="x">Turning sheet music into MIDI</span><span class="r">PDF-to-MIDI Conversion (Pusheng)</span></a></h4>
               <p class="status">In development</p>
+              <p class="highlight x">Measuring note-level errors before trusting any recognition engine.</p>
               
               <ul class="cv r"><li>Developing a PDF-to-MIDI and MusicXML workflow, beginning with recognition-engine evaluation and note-level error analysis.</li><li>The musician-facing score review interface is still in development; the repository is not public yet.</li></ul>
               <p class="tags">Python · Optical music recognition · MusicXML and MIDI</p>
@@ -287,6 +295,7 @@
               <a class="art x" href="./projects/lidar-traffic.html" aria-label="Open the LiDAR traffic project"><span class="lidar-scene" role="img" aria-label="A car driving past a roadside LiDAR sensor, shown as a point cloud inside a 3D tracking box"><canvas data-lidar-car aria-hidden="true"></canvas></span><img class="art__mark art__mark--wide" src="./assets/images/seyond-logo.png" alt="" loading="lazy" decoding="async"></a>
               <p class="meta">Independent project · The Pennington School · 2025</p>
               <h4><a href="./projects/lidar-traffic.html"><span class="x">From point clouds to passing cars</span><span class="r">LiDAR Traffic-Monitoring System</span></a></h4>
+              <p class="highlight x">Raw 3D points in, vehicle speeds out, in C++. Mentored by a Seyond engineer.</p>
               <p class="r">A C++ pipeline that groups LiDAR points into vehicles, tracks them across frames, and estimates traffic speed.</p>
               <p class="tags">C++ · 3D breadth-first search · Object tracking</p>
               <p class="links"><a class="more" href="./projects/lidar-traffic.html">Details</a></p>
@@ -309,7 +318,7 @@
               <a class="art art--brand x" href="./projects/prosperity4.html" aria-label="Open the Prosperity trading project"><span class="brand brand--imc" role="img" aria-label="IMC Prosperity 4, a global trading challenge"><img src="./assets/images/prosperity4-official.png" alt="" decoding="async"></span></a>
               <p class="meta">IMC Prosperity 4 · Spring 2026</p>
               <h4><a href="./projects/prosperity4.html"><span class="x">Building a trading strategy</span><span class="r">Algorithmic Trading Strategies</span></a></h4>
-              <p class="x">Five rounds of trading bots. Top 16%.</p>
+              <p class="highlight x">Top 16% of 18,803 teams, through all five rounds.</p>
               <ul class="cv r"><li>Built event-driven Python strategies with per-product modules, persistent JSON state, rolling OLS/EMA and z-score signals, and inventory-skewed quotes.</li><li>Extended the bot with Black–Scholes valuation, cross-strike volatility fitting, decaying counterparty-flow signals, and rolling pair/basket spreads.</li><li>Compared fill costs, inventory paths, and product-level PnL across 20+ backtest variants. Qualified in the top 16% on a four-person team and completed all five rounds.</li></ul>
               <p class="tags">Python · Backtesting · Risk controls</p>
             </article>
@@ -317,7 +326,7 @@
               <a class="art art--brand x" href="./projects/datafest.html" aria-label="Open the DataFest analysis project"><span class="brand brand--datafest" role="img" aria-label="ASA DataFest"><span class="brand__dots"></span><img src="./assets/images/datafest-logo.png" alt="" decoding="async"></span></a>
               <p class="meta">ASA DataFest at UCLA · May 2026</p>
               <h4><a href="./projects/datafest.html"><span class="x">A dataset, five people, 48 hours</span><span class="r">Healthcare Data Analysis</span></a></h4>
-              <p class="x">Led a team of five through a healthcare dataset.</p>
+              <p class="highlight x">Led five people from raw patient records to a presentation in 48 hours.</p>
               <ul class="cv r"><li>Joined survey, demographic, and encounter tables in R; aggregated repeated questionnaires into patient-level stress scores and derived encounter counts and gaps between distinct visit dates.</li><li>Applied Spearman correlation with Benjamini–Hochberg correction and cohort tests; explored age-bin-adjusted logistic models of screening and social needs by patient-portal status.</li><li>Coordinated five people through 48 hours of analysis. Built ggplot2/R Markdown reports and scripted a five-minute patient-journey presentation connecting four analyses.</li></ul>
               <p class="tags">R · Data analysis · Team coordination</p>
             </article>
