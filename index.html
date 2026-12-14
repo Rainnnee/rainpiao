@@ -63,7 +63,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&amp;family=Hanken+Grotesk:wght@400..700&amp;display=swap">
     <link rel="preload" as="image" href="./assets/images/sky-preview.jpg?v=20261013-7" fetchpriority="high">
     <link rel="stylesheet" href="./assets/styles/project-reader.css?v=20261206-b1">
-    <link rel="stylesheet" href="./assets/styles/site.css?v=20261214-3">
+    <link rel="stylesheet" href="./assets/styles/site.css?v=20261214-5">
     <script src="./assets/scripts/site.js?v=20261213-1" defer></script>
     <script type="module" src="./assets/scripts/project-reader.js?v=20261206-b1"></script>
       <script src="./assets/scripts/lidar-car.js?v=20261206-b3" defer></script>
@@ -134,33 +134,53 @@
     </header>
     <script>
       (function () {
+        /* Opening, in three beats: the ℝℙ mark alone on a veil of sky colour; the veil dissolves as the sky behind comes into focus;
+           the initials travel to their places and the name, then the page, settle around them. */
         var root = document.documentElement;
         if (!root.classList.contains("intro-pending")) return;
         var name = document.querySelector(".hero__name"), initials = name.querySelectorAll("b");
-        var started = false, timers = [];
-        function end() {
+        var started = false, finished = false, timers = [];
+        var events = ["pointerdown", "keydown", "wheel", "touchstart"];
+        function clear() {
           timers.forEach(clearTimeout);
-          root.classList.remove("intro-pending", "intro-gather", "intro-play", "intro-late");
+          root.classList.remove("intro-pending", "intro-gather", "intro-play", "intro-late", "intro-skip");
           initials.forEach(function (b) { b.style.transform = ""; });
-          ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (t) { removeEventListener(t, end); });
+          root.style.removeProperty("--intro-rule-x"); root.style.removeProperty("--intro-rule-y"); root.style.removeProperty("--intro-rule-w");
         }
-        ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (t) { addEventListener(t, end, { passive: true }); });
+        function end(fast) {
+          if (finished) return; finished = true;
+          events.forEach(function (t) { removeEventListener(t, skip); });
+          if (!fast) { clear(); return; }
+          timers.forEach(clearTimeout);
+          root.classList.add("intro-gather", "intro-play", "intro-late", "intro-skip");
+          initials.forEach(function (b) { b.style.transform = ""; });
+          setTimeout(clear, 450);
+        }
+        function skip() { end(true); }
+        events.forEach(function (t) { addEventListener(t, skip, { passive: true }); });
         function start() {
           if (started) return; started = true;
-          /* Where the initials will rest, and where they gather first: side by side, as the ℝℙ mark, a little above the centre. */
           var rects = Array.prototype.map.call(initials, function (b) { return b.getBoundingClientRect(); });
-          var gap = rects[0].width * -0.08, total = rects[0].width + gap + rects[1].width, scale = Math.min(1.35, innerWidth * 0.5 / total);
-          var hero = document.querySelector(".hero").getBoundingClientRect(), cx = innerWidth / 2, cy = Math.max(0, hero.top) + (Math.min(innerHeight, hero.bottom) - Math.max(0, hero.top)) * 0.44;
-          var left = cx - total * scale / 2;
-          initials[0].style.transform = "translate(" + (left - rects[0].left) + "px," + (cy - rects[0].top - rects[0].height / 2) + "px) scale(" + scale + ")";
-          initials[1].style.transform = "translate(" + (left + (rects[0].width + gap) * scale - rects[1].left) + "px," + (cy - rects[1].top - rects[1].height / 2) + "px) scale(" + scale + ")";
-          root.classList.add("intro-gather");
+          var em = parseFloat(getComputedStyle(name).fontSize);
+          /* The mark: the two initials a generous quarter-em apart, about a third of the screen wide, centred in the viewport. */
+          var gap = em * 0.26, base = rects[0].width + gap + rects[1].width;
+          var scale = Math.max(0.9, Math.min(1.7, innerWidth * (innerWidth < 700 ? 0.56 : 0.3) / base));
+          var total = base * scale, cx = innerWidth / 2, cy = innerHeight * 0.47;
+          var left = cx - total / 2;
+          var place = function (b, r, x) { b.style.transform = "translate(" + (x - r.left) + "px," + (cy - r.top - r.height / 2) + "px) scale(" + scale + ")"; };
+          place(initials[0], rects[0], left);
+          place(initials[1], rects[1], left + (rects[0].width + gap) * scale);
+          /* A short pink hairline under the mark, the site's dotted trail in miniature. */
+          root.style.setProperty("--intro-rule-x", (cx - total * 0.32) + "px");
+          root.style.setProperty("--intro-rule-w", (total * 0.64) + "px");
+          root.style.setProperty("--intro-rule-y", (cy + rects[0].height * scale * 0.42) + "px");
+          requestAnimationFrame(function () { root.classList.add("intro-gather"); });
           timers.push(setTimeout(function () {
             root.classList.add("intro-play");
             initials.forEach(function (b) { b.style.transform = ""; });
-          }, 1150));
-          timers.push(setTimeout(function () { root.classList.add("intro-late"); }, 2350));
-          timers.push(setTimeout(end, 3600));
+          }, 1700));
+          timers.push(setTimeout(function () { root.classList.add("intro-late"); }, 2900));
+          timers.push(setTimeout(function () { end(false); }, 4300));
         }
         (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 900); })]) : Promise.resolve()).then(function () { requestAnimationFrame(start); });
       })();
