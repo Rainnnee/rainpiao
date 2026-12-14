@@ -75,4 +75,4 @@ The LiDAR project uses a canvas scene (`assets/scripts/lidar-car.js`) in the sam
 ## Icon and opening (December 14)
 
 - Favicon and touch icon: the ℝℙ monogram (FreeSerif double-struck glyphs as paths), pink ℝ and paper ℙ on navy. `assets/images/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`.
-- Opening: on the night sky, ℝℙ draws itself stroke by stroke, fills, a dotted pink trail runs under it, and the sky lifts away (about 3 s). It plays once per browser session, never on a project deep link, in Reading mode, or with Motion off. Click, scroll or any key skips it. Add `?intro=1` to replay it. Without JavaScript there is no overlay.
+- Opening (revised): no overlay. The real hero plays it. ℝ and ℙ gather at the centre as the monogram over a blurred sky, then glide to their places in the name while “ain” and “iao” unfold letter by letter. The sky comes into focus, and the lead, buttons, trail, photo cards and navigation follow. It works in day and night, about 3.5 s. It plays once per browser session, never on a project deep link, in Reading mode or with Motion off. Click, scroll or any key finishes it. `?intro=1` replays it.
