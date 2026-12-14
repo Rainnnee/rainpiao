@@ -49,11 +49,18 @@
       })();
     </script>
     <script>
-      /* Opening: the name is generated from noise. Once per visit; never on a deep link, in Reading mode or with Motion off. ?intro=1 replays it. */
+      /* Opening: the name is generated from noise. It plays on the first visit in a tab and on a hard refresh, but not on a normal
+         refresh, when coming back, when the page was scrolled away from the top, on a deep link, in Reading mode or with Motion off.
+         ?intro=1 always plays it. A browser does not say which kind of refresh it was; the closest signal is whether the page itself
+         was fetched again (hard refresh) or answered from cache (normal refresh), which is what "fresh" checks. */
       (function () {
-        var root = document.documentElement, q = new URLSearchParams(location.search), seen = false;
-        try { seen = sessionStorage.getItem("rainpiao-intro") === "seen"; } catch (e) {}
-        if (q.get("intro") !== "1" && (seen || root.dataset.motion === "off" || root.dataset.mode === "accessible" || q.has("project") || (location.hash && location.hash !== "#top"))) return;
+        var root = document.documentElement, q = new URLSearchParams(location.search), seen = false, y = 0;
+        try { seen = sessionStorage.getItem("rainpiao-intro") === "seen"; y = +sessionStorage.getItem("rainpiao-y") || 0; } catch (e) {}
+        addEventListener("pagehide", function () { try { sessionStorage.setItem("rainpiao-y", String(Math.round(scrollY))); } catch (e) {} });
+        var nav = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null, type = nav ? nav.type : "navigate";
+        var fresh = type === "reload" && nav && nav.encodedBodySize === 0;
+        var wanted = (type === "navigate" && !seen) || (fresh && y < 80);
+        if (q.get("intro") !== "1" && (!wanted || root.dataset.motion === "off" || root.dataset.mode === "accessible" || q.has("project") || (location.hash && location.hash !== "#top"))) return;
         try { sessionStorage.setItem("rainpiao-intro", "seen"); } catch (e) {}
         root.classList.add("intro-pending");
       })();
