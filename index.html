@@ -49,14 +49,13 @@
       })();
     </script>
     <script>
-      /* Opening: the page assembles itself from the ℝℙ monogram. Once per visit; never on a deep link, in Reading mode or with Motion off. ?intro=1 replays it. */
+      /* Opening: the name is generated from noise. Once per visit; never on a deep link, in Reading mode or with Motion off. ?intro=1 replays it. */
       (function () {
         var root = document.documentElement, q = new URLSearchParams(location.search), seen = false;
         try { seen = sessionStorage.getItem("rainpiao-intro") === "seen"; } catch (e) {}
-        if (!/^(1|a|b|c)$/.test(q.get("intro") || "") && (seen || root.dataset.motion === "off" || root.dataset.mode === "accessible" || q.has("project") || (location.hash && location.hash !== "#top"))) return;
+        if (q.get("intro") !== "1" && (seen || root.dataset.motion === "off" || root.dataset.mode === "accessible" || q.has("project") || (location.hash && location.hash !== "#top"))) return;
         try { sessionStorage.setItem("rainpiao-intro", "seen"); } catch (e) {}
         root.classList.add("intro-pending");
-        if (/^(a|b|c)$/.test(q.get("intro") || "")) root.classList.add("intro-concept");
       })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,7 +63,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&amp;family=Hanken+Grotesk:wght@400..700&amp;display=swap">
     <link rel="preload" as="image" href="./assets/images/sky-preview.jpg?v=20261013-7" fetchpriority="high">
     <link rel="stylesheet" href="./assets/styles/project-reader.css?v=20261206-b1">
-    <link rel="stylesheet" href="./assets/styles/site.css?v=20261214-7">
+    <link rel="stylesheet" href="./assets/styles/site.css?v=20261214-8">
     <script src="./assets/scripts/site.js?v=20261213-1" defer></script>
     <script type="module" src="./assets/scripts/project-reader.js?v=20261206-b1"></script>
       <script src="./assets/scripts/lidar-car.js?v=20261206-b3" defer></script>
@@ -133,22 +132,20 @@
         </div>
       </div>
     </header>
-    <script src="./assets/scripts/opening.js?v=20261214-3"></script>
+    <script src="./assets/scripts/opening.js?v=20261214-4"></script>
     <script>
       (function () {
-        /* Opening, in three beats: the ℝℙ mark alone on a veil of sky colour; the veil dissolves as the sky behind comes into focus;
-           the initials travel to their places and the name, then the page, settle around them. */
+        /* Opening: the name is denoised out of a screen of grain in place (assets/scripts/opening.js),
+           then the veil dissolves, the sky comes into focus and the rest of the page settles around the name. */
         var root = document.documentElement;
         if (!root.classList.contains("intro-pending")) return;
-        var name = document.querySelector(".hero__name"), initials = name.querySelectorAll("b");
+        var name = document.querySelector(".hero__name");
         var started = false, finished = false, timers = [];
         var events = ["pointerdown", "keydown", "wheel", "touchstart"];
         function clear() {
           timers.forEach(clearTimeout);
           if (window.RPOpening) window.RPOpening.stop();
-          root.classList.remove("intro-concept", "intro-pending", "intro-gather", "intro-play", "intro-late", "intro-skip");
-          initials.forEach(function (b) { b.style.transform = ""; });
-          root.style.removeProperty("--intro-rule-x"); root.style.removeProperty("--intro-rule-y"); root.style.removeProperty("--intro-rule-w");
+          root.classList.remove("intro-pending", "intro-name", "intro-play", "intro-late", "intro-skip");
         }
         function end(fast) {
           if (finished) return; finished = true;
@@ -156,8 +153,7 @@
           if (!fast) { clear(); return; }
           timers.forEach(clearTimeout);
           if (window.RPOpening) window.RPOpening.stop();
-          root.classList.add("intro-gather", "intro-play", "intro-late", "intro-skip");
-          initials.forEach(function (b) { b.style.transform = ""; });
+          root.classList.add("intro-name", "intro-play", "intro-late", "intro-skip");
           setTimeout(clear, 450);
         }
         function skip() { end(true); }
@@ -166,41 +162,14 @@
         setTimeout(function () { end(true); }, 10000);
         function start() {
           if (started) return; started = true;
-          var rects = Array.prototype.map.call(initials, function (b) { return b.getBoundingClientRect(); });
-          var em = parseFloat(getComputedStyle(name).fontSize);
-          /* The mark: the two initials a generous quarter-em apart, about a third of the screen wide, centred in the viewport. */
-          var gap = em * 0.26, base = rects[0].width + gap + rects[1].width;
-          var scale = Math.max(0.9, Math.min(1.7, innerWidth * (innerWidth < 700 ? 0.56 : 0.3) / base));
-          var total = base * scale, cx = innerWidth / 2, cy = innerHeight * 0.47;
-          var left = cx - total / 2;
-          var place = function (b, r, x) { b.style.transform = "translate(" + (x - r.left) + "px," + (cy - r.top - r.height / 2) + "px) scale(" + scale + ")"; };
-          place(initials[0], rects[0], left);
-          place(initials[1], rects[1], left + (rects[0].width + gap) * scale);
-          /* A short pink hairline under the mark, the site's dotted trail in miniature. */
-          root.style.setProperty("--intro-rule-x", (cx - total * 0.32) + "px");
-          root.style.setProperty("--intro-rule-w", (total * 0.64) + "px");
-          root.style.setProperty("--intro-rule-y", (cy + rects[0].height * scale * 0.42) + "px");
-          function settle(at) {
-            timers.push(setTimeout(function () {
-              root.classList.add("intro-play");
-              initials.forEach(function (b) { b.style.transform = ""; });
-            }, at));
-            timers.push(setTimeout(function () { root.classList.add("intro-late"); }, at + 1200));
-            timers.push(setTimeout(function () { end(false); }, at + 2600));
-          }
-          var kind = new URLSearchParams(location.search).get("intro");
-          if (root.classList.contains("intro-concept") && window.RPOpening) {
-            /* A drawn mark (diffusion, constellation or ink) takes the place of the plain fade, then hands over to the real initials. */
-            try {
-              window.RPOpening.play(kind, initials, function () {
-                root.classList.add("intro-gather");
-                settle(700);
-              });
-            } catch (e) { end(true); }
-            return;
-          }
-          requestAnimationFrame(function () { root.classList.add("intro-gather"); });
-          settle(1700);
+          if (!window.RPOpening) { end(true); return; }
+          try {
+            window.RPOpening.play(name, function () {
+              root.classList.add("intro-name", "intro-play");
+              timers.push(setTimeout(function () { root.classList.add("intro-late"); }, 1300));
+              timers.push(setTimeout(function () { end(false); }, 2700));
+            });
+          } catch (e) { end(true); }
         }
         (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 900); })]) : Promise.resolve()).then(function () { requestAnimationFrame(start); });
       })();
