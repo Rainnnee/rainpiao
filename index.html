@@ -133,7 +133,7 @@
         </div>
       </div>
     </header>
-    <script src="./assets/scripts/opening.js?v=20261214-2"></script>
+    <script src="./assets/scripts/opening.js?v=20261214-3"></script>
     <script>
       (function () {
         /* Opening, in three beats: the ℝℙ mark alone on a veil of sky colour; the veil dissolves as the sky behind comes into focus;
@@ -155,12 +155,15 @@
           events.forEach(function (t) { removeEventListener(t, skip); });
           if (!fast) { clear(); return; }
           timers.forEach(clearTimeout);
+          if (window.RPOpening) window.RPOpening.stop();
           root.classList.add("intro-gather", "intro-play", "intro-late", "intro-skip");
           initials.forEach(function (b) { b.style.transform = ""; });
           setTimeout(clear, 450);
         }
         function skip() { end(true); }
         events.forEach(function (t) { addEventListener(t, skip, { passive: true }); });
+        /* Never leave the page veiled: whatever happens, the opening is over within ten seconds. */
+        setTimeout(function () { end(true); }, 10000);
         function start() {
           if (started) return; started = true;
           var rects = Array.prototype.map.call(initials, function (b) { return b.getBoundingClientRect(); });
@@ -188,10 +191,12 @@
           var kind = new URLSearchParams(location.search).get("intro");
           if (root.classList.contains("intro-concept") && window.RPOpening) {
             /* A drawn mark (diffusion, constellation or ink) takes the place of the plain fade, then hands over to the real initials. */
-            window.RPOpening.play(kind, initials, function () {
-              root.classList.add("intro-gather");
-              settle(700);
-            });
+            try {
+              window.RPOpening.play(kind, initials, function () {
+                root.classList.add("intro-gather");
+                settle(700);
+              });
+            } catch (e) { end(true); }
             return;
           }
           requestAnimationFrame(function () { root.classList.add("intro-gather"); });
