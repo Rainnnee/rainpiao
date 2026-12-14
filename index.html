@@ -6,6 +6,9 @@
     <meta name="theme-color" content="#14324d">
     <meta name="description" content="Rain Piao — UCLA Statistics &amp; Data Science and Applied Mathematics. Data science, research and ML projects you can try, original music, and life outside class.">
     <title>Rain Piao</title>
+    <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="./assets/images/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="./assets/images/apple-touch-icon.png">
     <script>
       document.documentElement.classList.add("js");
       try {
@@ -57,6 +60,27 @@
   </head>
   <body data-mode="animated">
     <script>document.body.dataset.mode = document.documentElement.dataset.mode || "animated";</script>
+    <script>
+    (function () {
+      /* Opening: the ℝℙ mark draws itself on the night sky, then the sky lifts. Once per visit; click, scroll or any key skips it. */
+      var root = document.documentElement, q = new URLSearchParams(location.search), force = q.get("intro") === "1";
+      var seen = false; try { seen = sessionStorage.getItem("rainpiao-intro") === "seen"; } catch (e) {}
+      if (!force && (seen || root.dataset.motion === "off" || root.dataset.mode === "accessible" || q.has("project") || (location.hash && location.hash !== "#top"))) return;
+      try { sessionStorage.setItem("rainpiao-intro", "seen"); } catch (e) {}
+      root.classList.add("intro-on");
+      document.body.insertAdjacentHTML("afterbegin", '<div class="intro" aria-hidden="true"><svg class="intro__stars" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><g fill="#fffdfb"><circle cx="120" cy="140" r="1.6"/><circle cx="300" cy="80" r="1.1"/><circle cx="520" cy="210" r="1.3"/><circle cx="760" cy="70" r="1.6"/><circle cx="980" cy="170" r="1.1"/><circle cx="1180" cy="90" r="1.4"/><circle cx="1330" cy="230" r="1"/><circle cx="210" cy="640" r="1.2"/><circle cx="1240" cy="700" r="1.2"/><circle cx="640" cy="760" r="1"/><circle cx="60" cy="400" r="1"/><circle cx="1400" cy="480" r="1.3"/></g></svg>' + '<svg class="intro__mark" viewBox="-20 -20 1262 696" aria-hidden="true" focusable="false"><g transform="scale(1 -1) translate(0 -656)"><path class="intro__r" pathLength="1" d="M357 656Q465 656 539.0 609.0Q613 562 613 477Q613 340 446 310Q620 37 667 37Q683 37 683 19Q683 0 667 0H501Q493 0 489 7L300 299H269V89Q269 54 281 44Q291 37 325 37Q354 37 354 19Q354 0 337 0H42Q26 0 26 19Q26 37 54 37Q92 37 102 46Q111 55 111 91V567Q111 599 99.5 609.0Q88 619 54 619Q26 619 26 638Q26 656 42 656ZM576 477Q576 575 448 608Q483 564 483 477Q483 388 452 348Q576 376 576 477ZM446 477Q446 552 419.0 585.5Q392 619 322 619Q269 619 269 583V335H291Q383 335 412 360Q446 388 446 477ZM601 37Q530 102 400 312Q378 304 343 300L514 37ZM243 619H138Q147 600 147 567V91Q147 58 139 37H241Q232 57 232 89V583Q232 602 243 619Z"/><path class="intro__p" pathLength="1" transform="translate(639 0)" d="M333 656Q447 656 515.0 610.5Q583 565 583 474Q583 388 511.5 340.0Q440 292 333 292Q329 292 312.0 292.5Q295 293 291 293H263V89Q263 51 279 42Q291 37 331 37Q348 37 348 19Q348 0 331 0H42Q26 0 26 19Q26 37 45 37Q85 37 95 45Q104 52 104 91V567Q104 602 96 610Q87 619 50 619Q26 619 26 638Q26 656 42 656ZM547 474Q547 580 425 609Q454 571 454 474Q454 383 423 340Q547 374 547 474ZM314 330Q374 330 395.5 366.0Q417 402 417 474Q417 550 396.5 584.5Q376 619 314 619Q294 619 278.5 609.0Q263 599 263 583V330ZM237 619H133Q141 600 141 567V91Q141 55 134 37H235Q226 56 226 89V583Q226 602 237 619Z"/></g></svg>' + '<svg class="intro__trail" viewBox="0 0 600 40"><path pathLength="1" d="M4 24C120 8 220 34 330 20S500 6 596 18" fill="none"/></svg></div>');
+      var intro = document.body.firstElementChild, done = false;
+      function finish(fast) {
+        if (done) return; done = true;
+        intro.classList.add(fast ? "intro--skip" : "intro--lift");
+        setTimeout(function () { intro.remove(); root.classList.remove("intro-on"); }, fast ? 420 : 1000);
+        ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (t) { removeEventListener(t, skip); });
+      }
+      function skip() { finish(true); }
+      ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (t) { addEventListener(t, skip, { passive: true }); });
+      setTimeout(function () { finish(false); }, 2500);
+    })();
+    </script>
     <a class="skip-link" href="#main-content">Skip to content</a>
 
     <nav class="nav" aria-label="Main navigation">

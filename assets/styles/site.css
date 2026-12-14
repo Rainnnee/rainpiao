@@ -548,3 +548,26 @@ body[data-mode="accessible"] .work-doc { margin-top: .5rem; padding: .3rem 0; bo
 body[data-mode="accessible"] .work-doc__icon, body[data-mode="accessible"] .work-doc__kind { display: none; }
 body[data-mode="accessible"] .work-doc__title { font-size: .95rem; text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) { .work-doc, .work-doc * { transition: none; } }
+
+/* Opening animation */
+html.intro-on { overflow: hidden; }
+.intro { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: radial-gradient(120% 90% at 50% 110%, #6b4a74 0%, #2a3f63 38%, var(--night, #0f2740) 78%); cursor: pointer; }
+.intro__stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+.intro__stars circle { animation: intro-twinkle 2.4s ease-in-out infinite alternate; }
+.intro__stars circle:nth-child(3n) { animation-delay: -.8s; } .intro__stars circle:nth-child(3n+1) { animation-delay: -1.6s; }
+.intro__mark { position: relative; width: min(46vw, 420px); overflow: visible; }
+.intro__mark path { fill-opacity: 0; stroke-width: 7; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: intro-draw 1.25s cubic-bezier(.65,0,.35,1) forwards, intro-fill .6s .95s ease forwards; }
+.intro__r { fill: #efacd0; stroke: #efacd0; }
+.intro__p { fill: #fffdfb; stroke: #fffdfb; animation-delay: .22s, 1.12s !important; }
+.intro__trail { position: absolute; left: 50%; top: calc(50% + min(14vw, 128px)); width: min(52vw, 480px); transform: translateX(-50%); overflow: visible; }
+.intro__trail path { stroke: #efacd0; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0 .02; opacity: 0; animation: intro-trail 1s .9s var(--ease) forwards; }
+.intro--lift { animation: intro-lift 1s cubic-bezier(.7,0,.2,1) forwards; }
+.intro--lift .intro__mark { animation: intro-mark-out .8s cubic-bezier(.5,0,.2,1) forwards; }
+.intro--skip { animation: intro-fade .4s ease forwards; }
+@keyframes intro-draw { to { stroke-dashoffset: 0; } }
+@keyframes intro-fill { to { fill-opacity: 1; stroke-width: 0; } }
+@keyframes intro-trail { from { opacity: 0; stroke-dasharray: 0 .02; clip-path: inset(0 100% 0 0); } to { opacity: .9; clip-path: inset(0 0 0 0); } }
+@keyframes intro-twinkle { from { opacity: .25; } to { opacity: 1; } }
+@keyframes intro-mark-out { to { transform: translateY(-14vh) scale(.82); opacity: 0; } }
+@keyframes intro-lift { 0% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 100% 0); } }
+@keyframes intro-fade { to { opacity: 0; } }

@@ -71,3 +71,8 @@ The LiDAR project uses a canvas scene (`assets/scripts/lidar-car.js`) in the sam
 - The NSDC slider glides from 0 to 1 h once on first view to show that it moves.
 - Fix: the Seyond mark filled the whole banner when the LiDAR project opened in the reader.
 - Each project carries one highlight line (pink rule, serif): the single thing to remember. Interactive controls use verb-first labels: "Slide bedtime later", "Compare forecasts", "Compare scans".
+
+## Icon and opening (December 14)
+
+- Favicon and touch icon: the ℝℙ monogram (FreeSerif double-struck glyphs as paths), pink ℝ and paper ℙ on navy. `assets/images/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`.
+- Opening: on the night sky, ℝℙ draws itself stroke by stroke, fills, a dotted pink trail runs under it, and the sky lifts away (about 3 s). It plays once per browser session, never on a project deep link, in Reading mode, or with Motion off. Click, scroll or any key skips it. Add `?intro=1` to replay it. Without JavaScript there is no overlay.
