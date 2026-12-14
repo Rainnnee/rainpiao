@@ -553,27 +553,29 @@ body[data-mode="accessible"] .work-doc__title { font-size: .95rem; text-decorati
    the name is drawn from noise on a canvas above it, then the real title takes over in place. */
 .hero__name .word { display: inline-block; white-space: nowrap; }
 .hero__name b, .hero__name .tail { display: inline-block; }
-.intro-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 62; pointer-events: none; transition: opacity .9s ease; }
-.intro-canvas.is-done { opacity: 0; }
+.intro-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 62; pointer-events: none; }
 html.intro-pending .hero__name { position: relative; z-index: 61; }
 html.intro-pending body::before { content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; background: radial-gradient(120% 80% at 50% 115%, #4d3c63 0%, #233a5c 42%, #0d2236 82%); }
 html.intro-pending[data-sky="day"] body::before { background: linear-gradient(180deg, #a8d3f1 0%, #c9e2f5 46%, #ead9ec 78%, #f6d3e4 100%); }
+/* The veil opens as a widening circle from the name (the script sets the circle); without the script it simply fades. */
+html.intro-pending body::before { -webkit-mask-image: radial-gradient(circle at var(--veil-x, 50%) var(--veil-y, 50%), transparent var(--veil-a, 0px), #000 var(--veil-b, 0px)); mask-image: radial-gradient(circle at var(--veil-x, 50%) var(--veil-y, 50%), transparent var(--veil-a, 0px), #000 var(--veil-b, 0px)); }
 html.intro-pending .hero__name :is(b, .tail) { opacity: 0; }
 html.intro-pending :is(.hero__lead, .hero__links, .nav, .hero__trail) { opacity: 0; transform: translateY(14px); }
 html.intro-pending .hero__photo { transform: scale(1.06); filter: blur(12px) brightness(.36) saturate(1.2); }
 html.intro-pending[data-sky="day"] .hero__photo { filter: blur(12px) brightness(1.04) saturate(.85); }
 html.intro-pending .photo-card, html.intro-pending .diary-card { animation-play-state: paused !important; }
+/* While the name forms, the sky behind it comes into focus. */
+html.intro-reveal .hero__photo { transform: none; filter: brightness(.42) saturate(1.35) contrast(1.05); transition: transform 2.6s var(--ease), filter 1.8s ease; }
+html.intro-reveal[data-sky="day"] .hero__photo { filter: none; }
 /* The denoised name hands over to the real one, which fades in exactly underneath. */
-html.intro-name .hero__name :is(b, .tail) { opacity: 1; transition: opacity .8s ease; }
-/* Then the veil dissolves, the sky sharpens and the page settles. */
-html.intro-play body::before { opacity: 0; transition: opacity 1.4s ease .2s; }
-html.intro-play .hero__photo { transform: none; filter: brightness(.42) saturate(1.35) contrast(1.05); transition: transform 2.6s var(--ease), filter 1.8s ease; }
-html.intro-play[data-sky="day"] .hero__photo { filter: none; }
+html.intro-name .hero__name :is(b, .tail) { opacity: 1; transition: opacity .45s ease; }
+/* Then whatever is left of the veil goes and the page settles. */
+html.intro-play body::before { opacity: 0; transition: opacity .9s ease; }
 html.intro-play :is(.hero__lead, .hero__links, .nav, .hero__trail) { opacity: 1; transform: none; transition: opacity .8s ease, transform 1s var(--ease); }
-html.intro-play .hero__lead { transition-delay: .6s; }
-html.intro-play .hero__links { transition-delay: .75s; }
-html.intro-play .hero__trail { transition-delay: .9s; }
-html.intro-play .nav { transition-delay: 1.05s; }
+html.intro-play .hero__lead { transition-delay: .05s; }
+html.intro-play .hero__links { transition-delay: .18s; }
+html.intro-play .hero__trail { transition-delay: .3s; }
+html.intro-play .nav { transition-delay: .4s; }
 html.intro-play .photo-card, html.intro-play .diary-card { animation-play-state: paused !important; }
 html.intro-play.intro-late .photo-card, html.intro-play.intro-late .diary-card { animation-play-state: running !important; }
 /* A click, key or scroll finishes everything quickly. */

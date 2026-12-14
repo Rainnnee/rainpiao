@@ -63,7 +63,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&amp;family=Hanken+Grotesk:wght@400..700&amp;display=swap">
     <link rel="preload" as="image" href="./assets/images/sky-preview.jpg?v=20261013-7" fetchpriority="high">
     <link rel="stylesheet" href="./assets/styles/project-reader.css?v=20261206-b1">
-    <link rel="stylesheet" href="./assets/styles/site.css?v=20261214-8">
+    <link rel="stylesheet" href="./assets/styles/site.css?v=20261214-9">
     <script src="./assets/scripts/site.js?v=20261213-1" defer></script>
     <script type="module" src="./assets/scripts/project-reader.js?v=20261206-b1"></script>
       <script src="./assets/scripts/lidar-car.js?v=20261206-b3" defer></script>
@@ -132,7 +132,7 @@
         </div>
       </div>
     </header>
-    <script src="./assets/scripts/opening.js?v=20261214-4"></script>
+    <script src="./assets/scripts/opening.js?v=20261214-5"></script>
     <script>
       (function () {
         /* Opening: the name is denoised out of a screen of grain in place (assets/scripts/opening.js),
@@ -145,7 +145,7 @@
         function clear() {
           timers.forEach(clearTimeout);
           if (window.RPOpening) window.RPOpening.stop();
-          root.classList.remove("intro-pending", "intro-name", "intro-play", "intro-late", "intro-skip");
+          root.classList.remove("intro-pending", "intro-reveal", "intro-name", "intro-play", "intro-late", "intro-skip");
         }
         function end(fast) {
           if (finished) return; finished = true;
@@ -153,7 +153,7 @@
           if (!fast) { clear(); return; }
           timers.forEach(clearTimeout);
           if (window.RPOpening) window.RPOpening.stop();
-          root.classList.add("intro-name", "intro-play", "intro-late", "intro-skip");
+          root.classList.add("intro-reveal", "intro-name", "intro-play", "intro-late", "intro-skip");
           setTimeout(clear, 450);
         }
         function skip() { end(true); }
@@ -166,9 +166,9 @@
           try {
             window.RPOpening.play(name, function () {
               root.classList.add("intro-name", "intro-play");
-              timers.push(setTimeout(function () { root.classList.add("intro-late"); }, 1300));
-              timers.push(setTimeout(function () { end(false); }, 2700));
-            });
+              timers.push(setTimeout(function () { root.classList.add("intro-late"); }, 700));
+              timers.push(setTimeout(function () { end(false); }, 1600));
+            }, function () { root.classList.add("intro-reveal"); });
           } catch (e) { end(true); }
         }
         (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 900); })]) : Promise.resolve()).then(function () { requestAnimationFrame(start); });
