@@ -53,9 +53,10 @@
       (function () {
         var root = document.documentElement, q = new URLSearchParams(location.search), seen = false;
         try { seen = sessionStorage.getItem("rainpiao-intro") === "seen"; } catch (e) {}
-        if (q.get("intro") !== "1" && (seen || root.dataset.motion === "off" || root.dataset.mode === "accessible" || q.has("project") || (location.hash && location.hash !== "#top"))) return;
+        if (!/^(1|a|b|c)$/.test(q.get("intro") || "") && (seen || root.dataset.motion === "off" || root.dataset.mode === "accessible" || q.has("project") || (location.hash && location.hash !== "#top"))) return;
         try { sessionStorage.setItem("rainpiao-intro", "seen"); } catch (e) {}
         root.classList.add("intro-pending");
+        if (/^(a|b|c)$/.test(q.get("intro") || "")) root.classList.add("intro-concept");
       })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -63,7 +64,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&amp;family=Hanken+Grotesk:wght@400..700&amp;display=swap">
     <link rel="preload" as="image" href="./assets/images/sky-preview.jpg?v=20261013-7" fetchpriority="high">
     <link rel="stylesheet" href="./assets/styles/project-reader.css?v=20261206-b1">
-    <link rel="stylesheet" href="./assets/styles/site.css?v=20261214-6">
+    <link rel="stylesheet" href="./assets/styles/site.css?v=20261214-7">
     <script src="./assets/scripts/site.js?v=20261213-1" defer></script>
     <script type="module" src="./assets/scripts/project-reader.js?v=20261206-b1"></script>
       <script src="./assets/scripts/lidar-car.js?v=20261206-b3" defer></script>
@@ -132,6 +133,7 @@
         </div>
       </div>
     </header>
+    <script src="./assets/scripts/opening.js?v=20261214-2"></script>
     <script>
       (function () {
         /* Opening, in three beats: the ℝℙ mark alone on a veil of sky colour; the veil dissolves as the sky behind comes into focus;
@@ -143,7 +145,8 @@
         var events = ["pointerdown", "keydown", "wheel", "touchstart"];
         function clear() {
           timers.forEach(clearTimeout);
-          root.classList.remove("intro-pending", "intro-gather", "intro-play", "intro-late", "intro-skip");
+          if (window.RPOpening) window.RPOpening.stop();
+          root.classList.remove("intro-concept", "intro-pending", "intro-gather", "intro-play", "intro-late", "intro-skip");
           initials.forEach(function (b) { b.style.transform = ""; });
           root.style.removeProperty("--intro-rule-x"); root.style.removeProperty("--intro-rule-y"); root.style.removeProperty("--intro-rule-w");
         }
@@ -174,13 +177,25 @@
           root.style.setProperty("--intro-rule-x", (cx - total * 0.32) + "px");
           root.style.setProperty("--intro-rule-w", (total * 0.64) + "px");
           root.style.setProperty("--intro-rule-y", (cy + rects[0].height * scale * 0.42) + "px");
+          function settle(at) {
+            timers.push(setTimeout(function () {
+              root.classList.add("intro-play");
+              initials.forEach(function (b) { b.style.transform = ""; });
+            }, at));
+            timers.push(setTimeout(function () { root.classList.add("intro-late"); }, at + 1200));
+            timers.push(setTimeout(function () { end(false); }, at + 2600));
+          }
+          var kind = new URLSearchParams(location.search).get("intro");
+          if (root.classList.contains("intro-concept") && window.RPOpening) {
+            /* A drawn mark (diffusion, constellation or ink) takes the place of the plain fade, then hands over to the real initials. */
+            window.RPOpening.play(kind, initials, function () {
+              root.classList.add("intro-gather");
+              settle(700);
+            });
+            return;
+          }
           requestAnimationFrame(function () { root.classList.add("intro-gather"); });
-          timers.push(setTimeout(function () {
-            root.classList.add("intro-play");
-            initials.forEach(function (b) { b.style.transform = ""; });
-          }, 1700));
-          timers.push(setTimeout(function () { root.classList.add("intro-late"); }, 2900));
-          timers.push(setTimeout(function () { end(false); }, 4300));
+          settle(1700);
         }
         (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 900); })]) : Promise.resolve()).then(function () { requestAnimationFrame(start); });
       })();

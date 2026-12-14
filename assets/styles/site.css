@@ -586,3 +586,10 @@ html.intro-play .photo-card, html.intro-play .diary-card { animation-play-state:
 html.intro-play.intro-late .photo-card, html.intro-play.intro-late .diary-card { animation-play-state: running !important; }
 /* A click, key or scroll finishes everything quickly. */
 html.intro-skip body::before, html.intro-skip body::after, html.intro-skip .hero__name b, html.intro-skip .hero__name .tail, html.intro-skip .hero__photo, html.intro-skip :is(.hero__lead, .hero__links, .nav, .hero__trail) { transition-duration: .4s !important; transition-delay: 0s !important; }
+
+/* Opening concepts (?intro=a|b|c): the mark is drawn on a canvas over the veil, then the real initials take over. */
+.intro-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 62; pointer-events: none; transition: opacity .9s ease; }
+.intro-canvas.is-done { opacity: 0; }
+html.intro-concept body::after { display: none; }
+html.intro-concept.intro-pending .hero__name b { filter: none; }
+html.intro-concept.intro-gather .hero__name b, html.intro-concept.intro-gather .hero__name .word + .word b { transition: opacity .8s ease, transform 1.3s cubic-bezier(.65, 0, .2, 1); transition-delay: 0s; }
