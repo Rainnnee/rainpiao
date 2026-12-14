@@ -3,34 +3,68 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#d8edfa">
+    <meta name="theme-color" content="#f2f7fb">
     <meta name="description" content="Pusheng is Rain Piao’s ongoing project for converting printed sheet-music PDFs into MIDI and editable MusicXML.">
     <title>PDF to MIDI · Pusheng — Rain Piao</title>
+    <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/images/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
     <script>
+      document.documentElement.classList.add("js");
       try {
         document.documentElement.dataset.mode = localStorage.getItem("rainpiao-mode") === "accessible" ? "accessible" : "animated";
       } catch {
         document.documentElement.dataset.mode = "animated";
       }
     </script>
-    <link rel="stylesheet" href="../assets/styles/main.css?v=20261023-2">
-    <link rel="stylesheet" href="../assets/styles/project-pages.css?v=20261029-2">
-    <link rel="stylesheet" href="../assets/styles/portfolio-update.css?v=20261109-1">
-    <script type="module" src="../assets/scripts/project-detail.js?v=20261109-1"></script>
+    <script>
+      /* Day or night: ?sky= in the URL, then the visitor's saved choice, then the local clock (06:00–17:59 is day). */
+      (function () {
+        var root = document.documentElement;
+        var asked = new URLSearchParams(location.search).get("sky");
+        var hour = new Date().getHours();
+        var saved = null;
+        try { saved = localStorage.getItem("rainpiao-sky"); } catch (e) {}
+        var sky = asked === "day" || asked === "night" ? asked : saved === "day" || saved === "night" ? saved : (hour >= 6 && hour < 18 ? "day" : "night");
+        root.dataset.sky = sky;
+        /* Drawings move unless the visitor turns Motion off (saved as rainpiao-motion); then still copies load. */
+        var still = false;
+        try { still = localStorage.getItem("rainpiao-motion") === "off"; } catch (e) {}
+        root.dataset.motion = still ? "off" : "on";
+        var folder = (sky === "day" ? "day/" : "") + (still ? "still/" : "");
+        if (!folder) return;
+        var swap = function (img) {
+          var src = img.getAttribute("src") || "";
+          if (/scenes\/[\w-]+\.svg/.test(src)) img.setAttribute("src", src.replace(/scenes\/([\w-]+)\.svg/, "scenes/" + folder + "$1.svg"));
+        };
+        new MutationObserver(function (records) {
+          records.forEach(function (record) {
+            record.addedNodes.forEach(function (node) {
+              if (node.nodeType !== 1) return;
+              if (node.tagName === "IMG") swap(node);
+              else node.querySelectorAll('img[src*="scenes/"]').forEach(swap);
+            });
+          });
+        }).observe(root, { childList: true, subtree: true });
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&amp;family=Hanken+Grotesk:wght@400..700&amp;display=swap">
+    <link rel="stylesheet" href="../assets/styles/site.css?v=20261214-9">
+    <script type="module" src="../assets/scripts/project-detail.js?v=20261206-b1"></script>
   </head>
   <body class="project-page" data-mode="animated">
     <script>document.body.dataset.mode = document.documentElement.dataset.mode || "animated";</script>
-    <img class="sky-background" src="../assets/images/sky-full.png?v=20261013-7" alt="" width="3344" height="1880" decoding="async">
     <header class="project-detail-nav">
       <a class="project-detail-nav__back" href="../index.html#software">← Back to Software</a>
       <a class="project-detail-nav__name" href="../index.html" aria-label="Rain Piao">ℝain ℙiao</a>
-      <button class="mode-toggle" type="button" role="switch" aria-checked="false" aria-label="Switch to Reading mode" hidden>
-        <span class="mode-toggle__option mode-toggle__option--immersive">Immersive</span>
-        <span class="mode-toggle__track" aria-hidden="true"><span class="mode-toggle__thumb"></span></span>
-        <span class="mode-toggle__option mode-toggle__option--reading">Reading</span>
-      </button>
+      <div class="mode-switch" role="group" aria-label="Page style" hidden>
+        <button type="button" data-set-mode="animated" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.2a6 6 0 1 0 3.3 9.6 5 5 0 0 1-3.3-9.6z" fill="currentColor"/></svg>Explore</button>
+        <button type="button" data-set-mode="accessible" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h10v11H3z M5.5 5.5h5M5.5 8h5M5.5 10.5h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Reading</button>
+      </div>
     </header>
-    <main class="project-detail content-width"><article><figure class="project-detail__art"><img src="../assets/images/concepts/pusheng.svg" alt="A printed music score translated into editable notes on a piano roll." width="760" height="420" decoding="async" fetchpriority="high"></figure><div class="project-detail__hero"><div><p class="project-detail__eyebrow">谱生 · Pusheng · Independent project · Ongoing</p><h1><span class="immersive-title">Turning sheet music into MIDI.</span><span class="reading-title">PDF-to-MIDI Conversion — Pusheng</span></h1><p class="project-detail__summary">I’m building a tool to turn printed sheet music into playable MIDI and editable MusicXML, starting with piano and standard single-instrument scores.</p></div></div>
+    <main class="project-detail content-width"><article><figure class="project-detail__art"><img src="../assets/images/scenes/pusheng.svg" alt="A printed music score translated into editable notes on a piano roll." width="760" height="420" decoding="async" fetchpriority="high"></figure><div class="project-detail__hero"><div><p class="project-detail__eyebrow">谱生 · Pusheng · Independent project · Ongoing</p><h1><span class="immersive-title">Turning sheet music into MIDI.</span><span class="reading-title">PDF-to-MIDI Conversion — Pusheng</span></h1><p class="project-detail__summary">I’m building a tool to turn printed sheet music into playable MIDI and editable MusicXML, starting with piano and standard single-instrument scores.</p></div></div>
       <dl class="project-detail__facts"><div><dt>Status</dt><dd>In development</dd></div><div><dt>Current work</dt><dd>Recognition &amp; evaluation</dd></div><div><dt>Formats</dt><dd>PDF → MusicXML → MIDI</dd></div></dl>
       <section class="project-detail__section" aria-labelledby="detail-0"><h2 id="detail-0">Where I am now</h2><p>An offline pipeline runs optical music recognition, compares recognized notes with reference scores, and exports MIDI. I’m comparing Audiveris and HOMR and checking pitch, note placement, duration, and score structure separately. Clean examples work; real scores still expose substantial recognition errors.</p></section>
       <section class="project-detail__section" aria-labelledby="detail-1"><h2 id="detail-1">The musician’s side</h2><p>The goal is to put the original score beside the recognized notation, let musicians review and correct mistakes, then listen and export their work. That upload-and-review interface is still ahead. I also want the eventual playback to account for dynamics, articulation, and tempo markings, with uncertainty made visible.</p></section>

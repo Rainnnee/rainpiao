@@ -19,9 +19,10 @@ HTML, CSS, and a small amount of JavaScript, hosted on GitHub Pages. No build st
 ```text
 index.html                 Page structure and metadata
 projects/                   Detail pages for selected projects
-assets/styles/main.css     Layout, typography, and color theme
-assets/styles/project-pages.css Detail-page layout
-assets/scripts/main.js     Intro animation and display preference
+assets/styles/site.css     Layout, type, palette, project pages, Reading mode
+assets/styles/project-reader.css In-page project panel
+assets/scripts/site.js     Display mode, navigation state, music players
+assets/scripts/project-reader.js In-page project panel behavior
 assets/scripts/project-detail.js Mode switch on project pages
 assets/images/sky-full.png Pixel-preserving supplied skyline
 assets/images/sky-preview.jpg Fast-loading skyline preview

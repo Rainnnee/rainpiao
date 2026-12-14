@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-labelledby="title desc"><title id="title">Stage</title><desc id="desc">A small stage at dusk with pink curtains, a spotlight cone and a silhouette in its pool of light.</desc>
+<defs>
+<linearGradient id="th-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14324d"/><stop offset=".55" stop-color="#3c5f8f"/><stop offset=".86" stop-color="#c98bb6"/><stop offset="1" stop-color="#efacd0"/></linearGradient>
+<radialGradient id="th-night" cx=".3" cy=".4" r=".75"><stop offset="0" stop-color="#1d4467"/><stop offset="1" stop-color="#0d2236"/></radialGradient>
+<linearGradient id="th-day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0f6"/><stop offset=".7" stop-color="#d8edfa"/><stop offset="1" stop-color="#f4f9fd"/></linearGradient>
+<pattern id="th-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d8edfa" stroke-opacity="0.07" stroke-width="1"/></pattern>
+<pattern id="th-gridd" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#14324d" stroke-opacity=".06" stroke-width="1"/></pattern>
+<filter id="th-sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0d2236" flood-opacity=".3"/></filter>
+<filter id="th-shl" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#14324d" flood-opacity=".16"/></filter>
+</defs>
+<rect width="480" height="260" fill="url(#th-dusk)"/>
+<path d="M240 0 150 210H330Z" fill="#d8edfa" fill-opacity=".22"/>
+<ellipse cx="240" cy="214" rx="96" ry="16" fill="#d8edfa" fill-opacity=".45"/>
+<path d="M0 214H480V260H0Z" fill="#0d2236" fill-opacity=".55"/>
+<path d="M0 0H130C120 60 110 150 120 260H0Z" fill="#efacd0"/><path d="M30 0C40 90 36 180 26 260M70 0C80 90 76 180 70 260" stroke="#c98bb6" stroke-width="3" fill="none"/><g transform="translate(480 0) scale(-1 1)"><path d="M0 0H130C120 60 110 150 120 260H0Z" fill="#efacd0"/><path d="M30 0C40 90 36 180 26 260M70 0C80 90 76 180 70 260" stroke="#c98bb6" stroke-width="3" fill="none"/></g>
+<path d="M0 0H480V22C400 34 320 26 240 34 160 26 80 34 0 22Z" fill="#c98bb6"/>
+<g transform="translate(240 150)"><circle cy="-34" r="12" fill="#14324d"/><path d="M-16 60V-6c0-10 6-16 16-16s16 6 16 16v66" fill="#14324d"/></g>
+</svg>

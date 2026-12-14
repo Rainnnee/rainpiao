@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img" aria-labelledby="title desc"><title id="title">When bedtime slips</title><desc id="desc">A night sky over an overnight clock dial. A dashed hand marks a planned bedtime and a solid hand a later actual bedtime, with the gap between them shaded; beside it, a diary page and a strip of nightly bars. The marks are decorative and do not plot the study's data.</desc>
+<defs>
+<linearGradient id="sl-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14324d"/><stop offset=".55" stop-color="#3c5f8f"/><stop offset=".85" stop-color="#c98bb6"/><stop offset="1" stop-color="#efacd0"/></linearGradient>
+<radialGradient id="sl-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#d8edfa" stop-opacity=".55"/><stop offset="1" stop-color="#d8edfa" stop-opacity="0"/></radialGradient>
+<filter id="sl-shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#0d2236" flood-opacity=".3"/></filter>
+</defs>
+<rect width="760" height="420" fill="url(#sl-sky)"/>
+<g fill="#fffdfb"><circle cx="64" cy="48" r="1.6"/><circle cx="132" cy="92" r="1.1"/><circle cx="214" cy="38" r="1.4"/><circle cx="300" cy="70" r="1"/><circle cx="372" cy="30" r="1.6"/><circle cx="448" cy="84" r="1.1"/><circle cx="520" cy="44" r="1.3"/><circle cx="690" cy="58" r="1.6"/><circle cx="728" cy="120" r="1"/><circle cx="40" cy="150" r="1"/><circle cx="610" cy="22" r="1"/><circle cx="258" cy="128" r="1"/></g>
+<circle cx="640" cy="96" r="80" fill="url(#sl-glow)"/>
+<path d="M664 70a34 34 0 1 0 6 52 28 28 0 1 1-6-52z" fill="#fffdfb"/>
+<g transform="translate(70 150)" filter="url(#sl-shadow)">
+<g transform="rotate(-5 110 120)"><rect x="0" y="0" width="220" height="250" rx="10" fill="#e9dff0"/></g>
+<rect x="12" y="-6" width="220" height="250" rx="10" fill="#fffdfb"/>
+<rect x="12" y="-6" width="220" height="34" rx="10" fill="#d8edfa"/>
+<rect x="12" y="18" width="220" height="10" fill="#d8edfa"/>
+<g stroke="#14324d" stroke-opacity=".14" stroke-width="2" stroke-linecap="round"><path d="M34 58H210M34 86H210M34 114H210M34 142H210M34 170H210M34 198H210"/></g>
+<g fill="#14324d" fill-opacity=".55"><rect x="34" y="51" width="62" height="8" rx="4"/><rect x="34" y="79" width="88" height="8" rx="4"/><rect x="34" y="107" width="48" height="8" rx="4"/><rect x="34" y="135" width="74" height="8" rx="4"/><rect x="34" y="163" width="56" height="8" rx="4"/><rect x="34" y="191" width="96" height="8" rx="4"/></g>
+<g fill="#efacd0"><circle cx="196" cy="55" r="7"/><circle cx="182" cy="83" r="7"/><circle cx="200" cy="139" r="7"/></g>
+<g fill="none" stroke="#4ba3dc" stroke-width="2.5"><circle cx="176" cy="111" r="6.5"/><circle cx="190" cy="167" r="6.5"/><circle cx="168" cy="195" r="6.5"/></g>
+</g>
+<g transform="translate(470 238)">
+<circle r="124" fill="#0d2236" fill-opacity=".55" stroke="#d8edfa" stroke-opacity=".35" stroke-width="2"/>
+<circle r="104" fill="none" stroke="#d8edfa" stroke-opacity=".15" stroke-width="1"/>
+<g stroke="#d8edfa" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"><path d="M0-112v14M0 98v14M-112 0h14M98 0h14"/></g>
+<g stroke="#d8edfa" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"><path d="M56-97l-6 10M97-56l-10 6M97 56l-10-6M56 97l-6-10M-56 97l6-10M-97 56l10-6M-97-56l10 6M-56-97l6 10"/></g>
+<path d="M0 0L-78.3-69A104 104 0 0 1-13-103.2Z" fill="#efacd0" fill-opacity=".35"/>
+<path d="M0 0-13-103.2" stroke="#efacd0" stroke-width="5" stroke-linecap="round"/>
+<path d="M0 0-78.3-69" stroke="#d8edfa" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round"/>
+<path d="M0 0 52 58" stroke="#fffdfb" stroke-width="4" stroke-linecap="round" stroke-opacity=".85"/>
+<circle r="9" fill="#fffdfb"/><circle r="3.5" fill="#14324d"/>
+<path d="M-118-30A122 122 0 0 1-30-118" fill="none" stroke="#efacd0" stroke-width="2" stroke-opacity=".7" stroke-dasharray="2 6" stroke-linecap="round"/>
+</g>
+<g transform="translate(640 270)">
+<g fill="#d8edfa" fill-opacity=".85"><rect x="0" y="20" width="12" height="90" rx="6"/><rect x="20" y="40" width="12" height="70" rx="6"/><rect x="40" y="8" width="12" height="102" rx="6"/><rect x="60" y="50" width="12" height="60" rx="6"/></g>
+<g fill="#efacd0"><rect x="80" y="30" width="12" height="80" rx="6"/></g>
+<path d="M-6 120H100" stroke="#fffdfb" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+</g>
+</svg>

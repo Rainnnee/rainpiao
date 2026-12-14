@@ -2,8 +2,9 @@
 
 ## Projects and research
 
-Work has four visible categories, classified by the entry’s primary purpose:
+Work has five visible categories, classified by the entry’s primary purpose:
 
+- Data science (`#data-science`): the NSDC sleep-diary study and the DataLearn Tier 1 CS2 predictor. These are team analyses of real-world records, centered on measurement, validation, and fair baselines. NSDC’s first place lives here rather than being duplicated under Competitions.
 - Research (`#research`): the BruinML rollout-ranking study and completed CLIP detection study. These entries ask research questions and describe study or manuscript status.
 - ML projects (`#machine-learning`): Zisheng and PocketSolver. These are implemented model projects, with a pilot or evaluated scorer as the central artifact.
 - Software projects (`#software`): Pusheng and the LiDAR pipeline. These entries center on a usable workflow, system, or application.
@@ -60,7 +61,7 @@ Reviewed all five current v3.13.0 resume sources (General, ML, SWE, Data Analyti
 
 - Education now uses expected June 2028, the Computing specialization, GPA 3.983/4.00, and the expanded coursework.
 - CLIP: three personal Monte Carlo studies, a 225-configuration sweep, clipping relative to the original unclipped scan, uncertainty estimates, and three manuscript figures. The 19.9%→97.7% result is one Gaussian-mixture simulation at a 5% false-positive target. The ALT 2027 manuscript is submitted, not accepted. The individual CLIP project ended in October; the BruinML affiliation continues through the separate ranking project.
-- PocketSolver: personal paired-input MiniLM scorer and wrapper contribution. Audited source size 563,200; development modeling pool 10,000. Five-fold scenario-grouped CV gave 65.20% accuracy and log loss 0.713931 versus linear 69.69% and 1.002538. A 28.8% loss reduction is not an accuracy improvement or official final-test result. Keep the unpolished team demo URL off the page, as requested in the resume work.
+- PocketSolver: personal paired-input MiniLM scorer and wrapper contribution. Audited source size 563,200; development modeling pool 10,000. Five-fold scenario-grouped CV gave 65.20% accuracy and log loss 0.713931 versus linear 69.69% and 1.002538. A 28.8% loss reduction is not an accuracy improvement or official final-test result. Rain asked on December 6, 2026 to embed the team's live PocketSolver demo (nmokey's Streamlit app); Version B does so on request, with a new-tab fallback.
 - DataFest: patient-level aggregation, care-gap features, Spearman/BH, cohort tests, exploratory age-bin-adjusted logistic models, and reporting/presentation. No proprietary records or unpublished clinical coefficients are included.
 - Prosperity: all five rounds, 20+ backtest variants, event-driven state, options, flow, and pair/basket methods. Top 16% describes qualification, not final standings; no profitability claim.
 - Zisheng leads Machine learning as an ongoing Honors visual pilot. It is not a completed recognition or generalization study. Existing older software entries remain as portfolio history.
@@ -70,3 +71,10 @@ Reading mode expands supported project work into professional bullets; Immersive
 ## Browsing behavior — November 9, 2026
 
 Each visible category has its own rail. Native swipe/trackpad scrolling, previous/next buttons, and focused-gallery arrow keys or Home/End operate only that row. Arrow navigation wraps at the ends; native scrolling and Home/End remain finite. Nothing auto-advances or intercepts vertical scrolling. Detail panels preserve each row’s position when closed. Reading retains the complete grouped list without gallery controls.
+
+## Data science entries — December 6, 2026
+
+Both entries follow the dossiers Rain supplied on December 2, 2026 (kept outside the repository).
+
+- NSDC “When bedtime slips”: Rain was project lead of the four-person time.sleep() team, which won first place in NSDC UCLA’s Fall 2026 Open Project Competition. Methods and deliverables are credited as team work. Numbers come from the final corrected release (after the organizers’ stress-scale clarification): 609 nights, 44 inferred trajectories, wake-time slope 0.346 h per hour (95% CI 0.228–0.465), personal-baseline MAE 1.285 vs pooled 1.851 on 262 nights (−31%), habits model 1.248 with an interval including zero. Keep the observational, non-causal framing. Do not link the private ChatGPT library files.
+- DataLearn CS2 predictor: four-person team (Rain, William, Bryan, Ellie). Rain led Part II modeling and the shared data/evaluation template; teammates’ contributions are listed on the detail page. Results are development validation on 1,008 maps (Ridge 60.62%, log loss 0.6641; 50% baseline 0.6931; form 0.6691). The 623-map holdout has not been scored; update the card status and detail page only when Rain supplies holdout results. The public team repository is https://github.com/Q1ngX1/26-fall-datalearn-cs2. No betting returns were measured.

@@ -158,3 +158,25 @@ At 320px, the theatre credit grid initially split Chinese play titles and the ac
 ## Feature proportions — November 12, 2026
 
 The ML feature's caption spacing and forced illustration minimum height made the card taller than the SVG's natural composition. This follow-up reduces caption padding, heading size, and paragraph spacing, and removes that minimum height. The complete vector drawing retains its proportions; the phone layout still stacks artwork above text. This adjustment follows the November 9 release.
+
+## Bold editorial redesign — December 6, 2026
+
+Rain asked for a bolder, more elegant site that keeps the palette (sky blue `#d8edfa`, pink `#efacd0`, navy) and all existing content. The redesign lives on `feat/bold-redesign` for local review.
+
+- **Type:** Instrument Serif for display and headings, Geist for body text, and Geist Mono for small labels and numbers, loaded from Google Fonts (all SIL OFL). Reading mode falls back to Georgia.
+- **Hero:** the supplied skyline now fills the first screen with a large navy “ℝain ℙiao” wordmark (pink double-struck initials) and the README’s “ℝ for the real numbers, ℙ for probability” gloss. The wordmark resolves from blur in about 1.6 seconds without blocking scrolling or input. A navy “Now” ticker lists current work; it pauses on hover and stops under reduced motion. The full PNG fades in over the preview.
+- **Structure:** About, a four-number highlights strip (GPA, NSDC first place, USACO Gold, Prosperity top 16%), Education, Work, Toolkit, Music, Personal, and a sky-framed “See you around.” ending. All copy from the previous version is retained.
+- **Work:** five lettered categories (Data science, ML projects, Research, Software projects, Competitions & distinctions) with a sticky section index. Data science uses wide feature cards with three headline numbers each; other categories use two- or three-column card grids with the original vector covers. Detail pages open in the existing project panel.
+- **Reading mode:** still a plain CV: white page, Georgia, no imagery except the golden-hour portrait, CV bullets in place of summaries, and no Music or Personal sections. The preference key (`rainpiao-mode`) is unchanged and shared with project pages.
+- **Files:** `assets/styles/site.css` and `assets/scripts/site.js` replace the previous six stylesheets, `main.js`, and `work-library.js`. All project pages now use `site.css`.
+
+New artwork: `assets/images/concepts/sleep.svg` (an overnight clock with planned and actual bedtime hands, a diary page, and nightly bars) and `assets/images/concepts/cs2.svg` (an abstract top-down tactical map, a probability bar, and a round tally) are original hand-written SVGs. They are decorative and do not plot study data; the CS2 map is generic and uses no game logos or real map layouts.
+
+### Calmer pass — December 6, 2026
+
+Rain found the first version overly “interesting” and asked to tone it down while keeping a static background with content scrolling over it, plus an intro.
+
+- The skyline is again one fixed layer behind the whole page. Content sits on a single translucent paper sheet (rounded, lightly blurred) that scrolls over it; the sky stays clear above and below the sheet, ending on “See you around.” Project pages use the same sky and sheet.
+- Quieter type and colour: a smaller navy wordmark without pink initials, no kicker pill, smaller section headings, navy rather than pink italics, plainer category headings without letters, no hover lifts or zooms, pale tints instead of saturated personal tiles, and a flat navy music band. The moving “Now” ticker and scroll-reveal animations were removed.
+- Data science cards now use the same two-column grid as other work, so their SVG covers are shown whole.
+- Intro: a soft paper veil over the sky; “ℝain ℙiao” settles in letter by letter, a thin rule draws beneath it with “Los Angeles · UCLA”, and the veil lifts after about 3.3 seconds as the hero name appears. It is CSS-only, never blocks the page, fades out within 0.35 s on any key, wheel, touch or click, and is skipped in Reading mode, on Back/Forward, when returning from a project page, and for `?project=` links. Reduced motion shortens it to simple fades.

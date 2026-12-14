@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-labelledby="title desc"><title id="title">Climbing ranks</title><desc id="desc">Three stacked pink chevrons inside a diamond outline on a dark grid, suggesting a competitive rank.</desc>
+<defs>
+<linearGradient id="ra-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14324d"/><stop offset=".55" stop-color="#3c5f8f"/><stop offset=".86" stop-color="#c98bb6"/><stop offset="1" stop-color="#efacd0"/></linearGradient>
+<radialGradient id="ra-night" cx=".3" cy=".4" r=".75"><stop offset="0" stop-color="#1d4467"/><stop offset="1" stop-color="#0d2236"/></radialGradient>
+<linearGradient id="ra-day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0f6"/><stop offset=".7" stop-color="#d8edfa"/><stop offset="1" stop-color="#f4f9fd"/></linearGradient>
+<pattern id="ra-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d8edfa" stroke-opacity="0.07" stroke-width="1"/></pattern>
+<pattern id="ra-gridd" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#14324d" stroke-opacity=".06" stroke-width="1"/></pattern>
+<filter id="ra-sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0d2236" flood-opacity=".3"/></filter>
+<filter id="ra-shl" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#14324d" flood-opacity=".16"/></filter>
+</defs>
+<rect width="480" height="260" fill="url(#ra-night)"/><rect width="480" height="260" fill="url(#ra-grid)"/>
+<g transform="translate(240 130)"><path d="M0-84 72 0 0 84-72 0Z" fill="#d8edfa" fill-opacity=".08" stroke="#d8edfa" stroke-opacity=".4" stroke-width="2"/><path d="M0-56 48 0 0 56-48 0Z" fill="#efacd0" fill-opacity=".2" stroke="#efacd0" stroke-width="2"/></g>
+<path d="M211.2 150l28.799999999999997 -21.599999999999998 28.799999999999997 21.599999999999998" fill="none" stroke="#efacd0" stroke-opacity="1" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M211.2 124l28.799999999999997 -21.599999999999998 28.799999999999997 21.599999999999998" fill="none" stroke="#efacd0" stroke-opacity="0.7" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M211.2 98l28.799999999999997 -21.599999999999998 28.799999999999997 21.599999999999998" fill="none" stroke="#efacd0" stroke-opacity="0.4" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g stroke="#d8edfa" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"><path d="M60 130h80M340 130h80"/></g>
+</svg>
